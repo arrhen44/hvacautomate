@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Static page — auth is checked client-side via /api/me on page load
+// member/tier are populated by JS after auth check
+const tier = 'starter'; // placeholder — overridden by JS
+
+// Template library — all 5 core + Pro extras
+const templates = [
+  {
+    id: 'lead-response',
+    title: 'Lead Response — 60 Seconds',
+    category: 'Lead Generation',
+    icon: '⚡',
+    description: 'Auto-reply to every new inbound lead in under 60 seconds. Works while you\'re on a job, after hours, and on weekends.',
+    impact: 'Increases lead conversion by up to 391%',
+    time: '15 min setup',
+    tiers: ['starter','pro','agency'],
+    tools: ['Zapier', 'Google Forms', 'Twilio SMS'],
+    steps: ['Connect your lead source (Google Business, website form, etc.)', 'Customize the auto-reply message', 'Test with a real lead submission'],
+  },
+  {
+    id: 'appointment-reminder',
+    title: 'Appointment Reminder Sequence',
+    category: 'Operations',
+    icon: '📅',
+    description: '2-touch SMS reminder at 24h and 2h before every job. Cuts no-shows by up to 60% and saves wasted drive time.',
+    impact: 'Reduces no-shows by 40–60%',
+    time: '20 min setup',
+    tiers: ['starter','pro','agency'],
+    tools: ['Zapier', 'Twilio SMS', 'Google Calendar / ServiceTitan'],
+    steps: ['Connect your scheduling tool', 'Set reminder timing (24h and 2h defaults)', 'Customize the message with your business name'],
+  },
+  {
+    id: 'review-request',
+    title: 'Post-Job Review Request',
+    category: 'Reputation',
+    icon: '⭐',
+    description: 'Triggers 20 minutes after job close — the peak satisfaction moment. Direct link to your Google profile.',
+    impact: 'Average 3× more reviews per month',
+    time: '15 min setup',
+    tiers: ['starter','pro','agency'],
+    tools: ['Zapier', 'Twilio SMS', 'Google Business Profile'],
+    steps: ['Get your Google review short link (search your business → "Write a review" → copy URL)', 'Connect your job management software', 'Set the 20-minute delay trigger'],
+  },
+  {
+    id: 'estimate-followup',
+    title: 'Estimate Follow-Up (3-Touch)',
+    category: 'Sales',
+    icon: '💰',
+    description: 'Automatically follows up on sent estimates at Day 2, Day 5, and Day 10. Recovers 20–35% of cold quotes.',
+    impact: 'Recovers 20–35% of cold estimates',
+    time: '25 min setup',
+    tiers: ['starter','pro','agency'],
+    tools: ['Zapier', 'Gmail / Twilio SMS'],
+    steps: ['Connect your estimate tool (or use a spreadsheet trigger)', 'Customize the 3 follow-up messages', 'Set delays: Day 2, Day 5, Day 10'],
+  },
+  {
+    id: 'seasonal-campaign',
+    title: 'Seasonal Maintenance Campaign',
+    category: 'Revenue',
+    icon: '❄️🔥',
+    description: 'Spring AC and fall heat check campaigns sent automatically to your past customer list. Set once, runs every year.',
+    impact: '15–40 booked maintenance calls per send',
+    time: '30 min setup',
+    tiers: ['starter','pro','agency'],
+    tools: ['Zapier', 'Gmail / Twilio SMS', 'Google Sheets (customer list)'],
+    steps: ['Export your past customer list to Google Sheets', 'Customize the seasonal message templates', 'Set triggers: March 1 (spring) and September 1 (fall)'],
+  },
+  {
+    id: 'invoice-nudge',
+    title: 'Invoice Follow-Up Nudge',
+    category: 'Operations',
+    icon: '💵',
+    description: 'Automatic nudge on Day 3 and Day 7 after invoice is sent. Reduces outstanding AR without awkward calls.',
+    impact: 'Cuts average payment time by 40%',
+    time: '20 min setup',
+    tiers: ['pro','agency'],
+    tools: ['Zapier', 'QuickBooks / ServiceTitan', 'Gmail'],
+    steps: ['Connect your invoicing tool', 'Set the day 3 and day 7 triggers', 'Customize the payment reminder message'],
+  },
+  {
+    id: 'missed-call',
+    title: 'Missed Call Text-Back',
+    category: 'Lead Generation',
+    icon: '📞',
+    description: 'When you miss a call, automatically text the caller within 2 minutes. Captures leads before they call a competitor.',
+    impact: 'Saves 60–80% of missed inbound calls',
+    time: '20 min setup',
+    tiers: ['pro','agency'],
+    tools: ['Zapier', 'Twilio', 'Google Voice / RingCentral'],
+    steps: ['Set up a Twilio number forwarding', 'Connect missed call trigger to Zapier', 'Customize the text-back message'],
+  },
+  {
+    id: 'maintenance-reminder',
+    title: 'Annual Maintenance Reminder',
+    category: 'Revenue',
+    icon: '🔧',
+    description: 'Sends each customer a maintenance reminder exactly 12 months after their last service. Pure recurring revenue on autopilot.',
+    impact: 'Generates 30–50% repeat bookings',
+    time: '25 min setup',
+    tiers: ['pro','agency'],
+    tools: ['Zapier', 'Google Sheets / Airtable', 'Twilio SMS'],
+    steps: ['Log service dates in a tracking sheet', 'Set up a date-based Zapier trigger (12 months after last service)', 'Customize the reminder message'],
+  },
+];
+
+const accessible = templates.filter(t => t.tiers.includes(tier));
+const locked      = templates.filter(t => !t.tiers.includes(tier));
+
+const categoryColors: Record<string,string> = {
+  'Lead Generation': '#f97316',
+  'Operations':      '#3b82f6',
+  'Reputation':      '#f59e0b',
+  'Sales':           '#10b981',
+  'Revenue':         '#8b5cf6',
+};
+---
+<Layout
+  title="Dashboard — HVACAutomate"
+  description="Your HVAC automation template library."
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span id="nav-email" style="font-size:0.8rem;color:rgba(255,255,255,0.5);"></span>
+      <span id="nav-tier" style="background:var(--accent);color:#fff;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;"></span>
+      <form method="POST" action="/api/auth/logout" style="margin:0;">
+        <button type="submit" style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:0.78rem;cursor:pointer;padding:4px 8px;border-radius:4px;">Log out</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- Loading spinner shown while /api/me check runs -->
+<div id="dash-loading" style="min-height:calc(100vh - 68px);background:var(--surface);">
+  <div style="display:flex;align-items:center;justify-content:center;height:60vh;">
+    <div style="text-align:center;">
+      <div style="width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 16px;"></div>
+      <p style="color:var(--muted);font-size:0.9rem;">Loading your dashboard...</p>
+    </div>
+  </div>
+</div>
+
+<div id="dash-content">
+<main style="min-height:calc(100vh - 68px); background:var(--surface); padding:48px 0 80px;">
+  <div class="container">
+
+    <!-- Header -->
+    <div style="margin-bottom:40px;">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Your Template Library</p>
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:var(--primary);margin-bottom:8px;">
+        Welcome back<span id="dash-name"></span>.
+      </h1>
+      <p style="color:var(--muted);">
+        {accessible.length} templates ready to deploy. Pick one and be live in under 30 minutes.
+      </p>
+    </div>
+
+    <!-- Quick start banner -->
+    <div style="background:var(--primary);border-radius:16px;padding:28px 32px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Recommended first template</p>
+        <h3 style="color:#fff;margin-bottom:4px;">Start with Lead Response — 60 Seconds</h3>
+        <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;">15 minutes to set up. Starts recovering leads immediately.</p>
+      </div>
+      <a href="#lead-response" class="btn btn-primary">Set It Up →</a>
+    </div>
+
+    <!-- Template grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;">
+
+      {accessible.map(t => (
+        <div id={t.id} style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.08);border:1px solid var(--border);display:flex;flex-direction:column;">
+
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style={`width:44px;height:44px;border-radius:10px;background:${categoryColors[t.category]}20;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;`}>
+                {t.icon}
+              </div>
+              <div>
+                <span style={`font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${categoryColors[t.category]};`}>{t.category}</span>
+                <h3 style="font-size:1rem;margin:2px 0 0;line-height:1.3;">{t.title}</h3>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.65;margin-bottom:14px;flex:1;">{t.description}</p>
+
+          <div style="background:var(--surface);border-radius:8px;padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">📈 {t.impact}</span>
+            <span style="font-size:0.78rem;color:var(--muted);">⏱ {t.time}</span>
+          </div>
+
+          <!-- Setup steps -->
+          <div style="margin-bottom:18px;">
+            <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;">Setup steps</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              {t.steps.map((step, i) => (
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span style="width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;margin-top:1px;">{i+1}</span>
+                  <p style="font-size:0.85rem;color:var(--text);margin:0;line-height:1.5;">{step}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tools needed -->
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;">
+            {t.tools.map(tool => (
+              <span style="background:var(--surface);border:1px solid var(--border);padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:600;color:var(--muted);">{tool}</span>
+            ))}
+          </div>
+
+          <a
+            href={`/templates/${t.id}`}
+            class="btn btn-primary btn-full"
+            style="text-align:center;"
+          >
+            View Full Setup Guide →
+          </a>
+        </div>
+      ))}
+
+      <!-- Locked templates (upgrade prompt) -->
+      {locked.map(t => (
+        <div style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.05);border:1px dashed var(--border);opacity:0.6;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:12px;right:12px;background:var(--muted);color:#fff;padding:3px 10px;border-radius:99px;font-size:0.7rem;font-weight:700;">PRO</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div style="width:44px;height:44px;border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.3rem;filter:grayscale(1);">{t.icon}</div>
+            <div>
+              <span style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">{t.category}</span>
+              <h3 style="font-size:1rem;margin:2px 0 0;color:var(--muted);">{t.title}</h3>
+            </div>
+          </div>
+          <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;margin-bottom:16px;">{t.description}</p>
+          <a href="https://buy.stripe.com/9B6eVdfe44DZc4MafLcjS04" class="btn btn-outline btn-full" style="text-align:center;">
+            Upgrade to Pro to Unlock →
+          </a>
+        </div>
+      ))}
+
+    </div>
+
+    <!-- Support callout -->
+    <div style="margin-top:48px;background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <h3 style="margin-bottom:6px;">Need help setting something up?</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin:0;">Reply to your welcome email and I'll walk you through it personally.</p>
+      </div>
+      <a href="mailto:hello@hvacautomate.com" class="btn btn-outline">Email Support</a>
+    </div>
+
+  </div>
+</main>
+</div><!-- end #dash-content -->
+
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/">Home</a>
+      <a href="/#pricing">Upgrade Plan</a>
+      <a href="mailto:hello@hvacautomate.com">Support</a>
+    </nav>
+    <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
+  </div>
+</footer>
+
+<style>
+  @import '/src/styles/global.css';
+  @media (max-width: 768px) {
+    div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  }
+  #dash-loading { display:flex; align-items:center; justify-content:center; min-height:60vh; }
+  #dash-content { display:none; }
+</style>
+
+<script>
+(async () => {
+  try {
+    const res  = await fetch('/api/me');
+    if (res.status === 401) { location.href = '/login'; return; }
+    if (res.status === 403) {
+      const { error } = await res.json();
+      location.href = `/login?error=${error}`;
+      return;
+    }
+    const user = await res.json();
+
+    // Populate nav
+    const navEmail = document.getElementById('nav-email');
+    const navTier  = document.getElementById('nav-tier');
+    const dashName = document.getElementById('dash-name');
+    if (navEmail) navEmail.textContent = user.email;
+    if (navTier)  {
+      navTier.textContent = user.trial ? `Trial — ${user.tier}` : user.tier;
+      if (user.trial) {
+        navTier.style.background = 'rgba(249,115,22,0.25)';
+        navTier.style.border     = '1px solid rgba(249,115,22,0.5)';
+      }
+    }
+    if (dashName && user.name) dashName.textContent = `, ${user.name}`;
+
+    // Show/hide locked templates based on tier
+    const tier = user.tier;
+    document.querySelectorAll('[data-tier]').forEach(el => {
+      const required = el.getAttribute('data-tier');
+      const tiers = ['starter','pro','agency'];
+      const userIdx  = tiers.indexOf(tier);
+      const reqIdx   = tiers.indexOf(required);
+      if (userIdx < reqIdx) {
+        el.classList.add('locked-template');
+      }
+    });
+
+    // Show dashboard, hide loading
+    const loading = document.getElementById('dash-loading');
+    const content = document.getElementById('dash-content');
+    if (loading) loading.style.display = 'none';
+    if (content) content.style.display = 'block';
+
+  } catch (e) {
+    location.href = '/login';
+  }
+})();
+</script>
+
+</Layout>

@@ -1,0 +1,263 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const description = 'White-label AI receptionist, missed-call recovery, estimate follow-up, review automation, and customer reactivation infrastructure for HVAC marketing agencies.';
+---
+<Layout
+  title="White-Label HVAC AI Infrastructure For Agencies - HVACAutomate"
+  description={description}
+  canonical="https://hvacautomate.com/agencies"
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="#offer">Offer</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#apply">Apply</a></li>
+      <li class="nav-cta"><a href="#apply" class="btn btn-primary">Apply For Access</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="section--dark agency-hero">
+  <div class="container">
+    <div class="grid-2" style="gap: 72px;">
+      <div>
+        <p class="section-label section-label--white">For HVAC marketing agencies</p>
+        <h1>White-Label AI Infrastructure For HVAC Marketing Agencies</h1>
+        <p class="agency-sub">Add AI receptionist, missed-call recovery, estimate follow-up, review automation, and customer reactivation to every HVAC client without building the tech yourself.</p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn btn-primary btn-lg">Apply For Agency Access</a>
+          <a href="#offer" class="btn btn-outline-white btn-lg">See What You Can Resell</a>
+        </div>
+      </div>
+      <div class="agency-stack">
+        <div>
+          <span>Client offer</span>
+          <strong>AI Front Desk + Revenue Recovery</strong>
+        </div>
+        <div>
+          <span>Your layer</span>
+          <strong>White-label dashboard, reporting, deployment</strong>
+        </div>
+        <div>
+          <span>Client outcomes</span>
+          <strong>More booked jobs, recovered estimates, more reviews</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label">Why agencies need this</p>
+      <h2>HVAC Clients Do Not Just Want Leads. They Want Revenue They Can See.</h2>
+      <p class="mt-12 text-muted">Agencies lose clients when calls are missed, follow-up is slow, estimates go cold, and ROI is hard to prove. HVACAutomate turns your service into a measurable AI operations layer.</p>
+    </div>
+    <div class="grid-3">
+      {[
+        ['Lead vendors get blamed', 'If the client does not answer fast enough, your leads still look bad. AI missed-call recovery protects the result.'],
+        ['Follow-up is manual', 'Most HVAC clients do not have enough office staff to chase every lead, review, estimate, and old customer.'],
+        ['Proof is thin', 'Monthly reports look stronger when you can show calls answered, jobs booked, estimates recovered, and reviews requested.']
+      ].map(([title, copy]) => (
+        <article class="feature-card">
+          <h3>{title}</h3>
+          <p class="mt-8">{copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="offer">
+  <div class="container">
+    <div class="grid-2" style="gap: 64px; align-items: start;">
+      <div>
+        <p class="section-label">What you can add</p>
+        <h2>Give Every HVAC Client A 24/7 AI Revenue Recovery Layer</h2>
+        <p class="mt-16 text-muted">Package HVACAutomate under your brand and sell it alongside SEO, PPC, websites, GHL, reputation management, or local service funnels.</p>
+      </div>
+      <div class="agency-offer-list">
+        {[
+          'AI receptionist resale',
+          'Missed-call text-back',
+          'Estimate follow-up',
+          'Review automation',
+          'Customer reactivation',
+          'Seasonal campaign playbooks',
+          'Client reporting',
+          'White-label dashboard',
+          'Agency admin portal',
+          'Dedicated onboarding'
+        ].map(item => <div>{item}</div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label section-label--white">Agency promise</p>
+      <h2 style="color: var(--white);">Help Every HVAC Client Respond Faster, Recover More Estimates, Generate More Reviews, And Prove ROI Every Month.</h2>
+    </div>
+    <div class="agency-metrics">
+      {[
+        ['Calls answered', 'Show after-hours and overflow coverage'],
+        ['Jobs booked', 'Track appointments created from AI intake'],
+        ['Estimates recovered', 'Show quote follow-up activity and wins'],
+        ['Reviews requested', 'Connect reputation work to completed jobs']
+      ].map(([label, copy]) => (
+        <article>
+          <strong>{label}</strong>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="pricing">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label">Pricing</p>
+      <h2>Built For Agency Margin</h2>
+      <p class="mt-12 text-muted">Use the structure below as the default commercial model. Final terms depend on client volume, white-label requirements, and AI receptionist usage.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="pricing-card">
+        <div class="pricing-name">Setup</div>
+        <div class="pricing-price">$10K<span>+</span></div>
+        <p class="pricing-desc">White-label setup, onboarding, account structure, and initial deployment playbooks.</p>
+        <ul class="pricing-features">
+          {['White-label configuration', 'Agency admin portal', 'Dashboard setup', 'Initial HVAC playbooks', 'Launch support'].map(f => <li class="pricing-feature">{f}</li>)}
+        </ul>
+      </article>
+      <article class="pricing-card pricing-card--featured">
+        <div class="popular-badge">Platform</div>
+        <div class="pricing-name">Monthly Platform</div>
+        <div class="pricing-price">$1K-$5K<span>/mo</span></div>
+        <p class="pricing-desc">Platform fee based on client count, call volume, reporting needs, and support level.</p>
+        <ul class="pricing-features">
+          {['Client deployments', 'Revenue recovery workflows', 'AI receptionist resale', 'Monthly reporting', 'Optimization support'].map(f => <li class="pricing-feature">{f}</li>)}
+        </ul>
+      </article>
+      <article class="pricing-card">
+        <div class="pricing-name">Upside</div>
+        <div class="pricing-price">Share<span></span></div>
+        <p class="pricing-desc">Optional per-client fees or revenue share for agencies that want flexible scaling.</p>
+        <ul class="pricing-features">
+          {['Per-client fee option', 'Revenue-share option', 'Volume discounts', 'Custom enterprise terms', 'Dedicated onboarding'].map(f => <li class="pricing-feature">{f}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="container" style="max-width: 760px;">
+    <div class="section-header--center mb-48">
+      <p class="section-label">Apply</p>
+      <h2>Apply For White-Label Access</h2>
+      <p class="mt-12 text-muted">Tell us about your agency, how many HVAC clients you serve, and what you want to add to your offer.</p>
+    </div>
+    <form name="agency-contact" method="POST" action="/api/agency-contact" class="agency-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="first">First Name</label>
+          <input type="text" id="first" name="first_name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="last">Last Name</label>
+          <input type="text" id="last" name="last_name" placeholder="Last name" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="agency">Agency Name</label>
+          <input type="text" id="agency" name="agency_name" placeholder="Your agency" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@agency.com" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="message">How many HVAC clients do you serve?</label>
+          <textarea id="message" name="message" placeholder="Tell us about your client base, current services, and what you want to resell."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg btn-full mt-16">Apply For Agency Access</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/">Home</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="footer-copy">
+      © {new Date().getFullYear()} HVACAutomate. White-label AI infrastructure for HVAC agencies.
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  h1, h2, h3 { letter-spacing: 0; }
+  .agency-hero { padding: 90px 0; background: radial-gradient(circle at 80% 10%, rgba(249,115,22,0.2), transparent 34%), linear-gradient(135deg, #071827 0%, #0f2540 60%, #173f3a 100%); }
+  .agency-sub { color: rgba(255,255,255,0.8); font-size: 1.15rem; margin-top: 20px; max-width: 650px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .agency-stack { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-xl); display: grid; gap: 14px; }
+  .agency-stack div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 20px; }
+  .agency-stack span { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.76rem; }
+  .agency-stack strong { display: block; color: var(--white); margin-top: 8px; font-size: 1.08rem; }
+  .agency-offer-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .agency-offer-list div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; font-weight: 800; color: var(--primary); }
+  .agency-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .agency-metrics article { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 22px; }
+  .agency-metrics strong { color: var(--accent); font-size: 1.05rem; }
+  .agency-metrics p { color: rgba(255,255,255,0.68); font-size: 0.9rem; margin-top: 8px; }
+  .pricing-price span { font-size: 1rem; font-weight: 700; }
+  .agency-form { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); padding: 32px; }
+  @media (max-width: 900px) {
+    .agency-metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr !important; gap: 28px !important; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn { width: 100%; white-space: normal; }
+    .agency-offer-list, .agency-metrics { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+const toggle = document.getElementById('navToggle') as HTMLButtonElement | null;
+const links = document.getElementById('navLinks') as HTMLElement | null;
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open.toString());
+  });
+  links.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+</script>
+
+</Layout>

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The HVAC Revenue Leak Audit — HVACAutomate</title>
+<style>
+  /* ── Print setup ── */
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1e293b;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── Cover page ── */
+  .cover {
+    width: 100%;
+    min-height: 100vh;
+    background: #0f2540;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 72px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.08);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: 60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.05);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(249,115,22,0.15);
+    border: 1px solid rgba(249,115,22,0.4);
+    color: #f97316;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .cover h1 {
+    font-size: 32pt;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+  .cover h1 span { color: #f97316; }
+  .cover-sub {
+    font-size: 12pt;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .cover-promise {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 24px 28px;
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+  .cover-promise p {
+    color: rgba(255,255,255,0.85);
+    font-size: 10pt;
+    line-height: 1.7;
+  }
+  .cover-promise strong { color: #f97316; }
+  .cover-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .cover-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    font-size: 9.5pt;
+    list-style: none;
+  }
+  .cover-list li::before {
+    content: '→';
+    color: #f97316;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cover-footer {
+    position: absolute;
+    bottom: 36px; left: 72px; right: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cover-logo {
+    font-size: 13pt;
+    font-weight: 900;
+    color: #fff;
+  }
+  .cover-logo span { color: #f97316; }
+  .cover-url {
+    font-size: 8.5pt;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── Content pages ── */
+  .page {
+    width: 100%;
+    padding: 56px 64px 48px;
+    page-break-after: always;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  /* Section header */
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .num-badge {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    font-size: 12pt;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .num-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f97316;
+  }
+
+  .section-title {
+    font-size: 21pt;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: #0f2540;
+    margin-bottom: 6px;
+  }
+  .section-title span { color: #f97316; }
+
+  .section-tagline {
+    font-size: 10pt;
+    color: #64748b;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 2px solid #f1f5f9;
+    margin: 20px 0;
+  }
+
+  /* Stat callout */
+  .stat-box {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .stat-box .stat-num {
+    font-size: 20pt;
+    font-weight: 900;
+    color: #f97316;
+    line-height: 1;
+  }
+  .stat-box .stat-label {
+    font-size: 9pt;
+    color: #92400e;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  /* Body text */
+  .body-text {
+    font-size: 10pt;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 16px;
+  }
+
+  /* Cost callout */
+  .cost-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cost-icon { font-size: 14pt; flex-shrink: 0; }
+  .cost-text { font-size: 9.5pt; color: #991b1b; font-weight: 600; line-height: 1.5; }
+
+  /* Template block */
+  .template-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .template-badge {
+    background: #0f2540;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .template-name {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f2540;
+  }
+  .template-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .template-box::before {
+    content: 'COPY & PASTE';
+    position: absolute;
+    top: -9px; right: 14px;
+    background: #f97316;
+    color: #fff;
+    font-size: 6.5pt;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .template-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .template-content {
+    font-size: 9.5pt;
+    line-height: 1.7;
+    color: #1e293b;
+    white-space: pre-wrap;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .template-content strong { color: #f97316; font-weight: 700; }
+  .template-note {
+    font-size: 8.5pt;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* Tips */
+  .tip-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 16px;
+  }
+  .tip-box p {
+    font-size: 9pt;
+    color: #166534;
+    line-height: 1.6;
+  }
+  .tip-box strong { color: #15803d; }
+
+  /* Page footer */
+  .page-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .page-footer .pf-logo {
+    font-size: 9pt;
+    font-weight: 900;
+    color: #0f2540;
+  }
+  .page-footer .pf-logo span { color: #f97316; }
+  .page-footer .pf-page {
+    font-size: 8pt;
+    color: #94a3b8;
+  }
+  .page-footer .pf-url {
+    font-size: 8pt;
+    color: #94a3b8;
+  }
+
+  /* Final CTA page */
+  .cta-page {
+    background: #0f2540;
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .cta-page h2 {
+    font-size: 24pt;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+    max-width: 480px;
+  }
+  .cta-page h2 span { color: #f97316; }
+  .cta-page p {
+    color: rgba(255,255,255,0.7);
+    font-size: 10.5pt;
+    line-height: 1.75;
+    max-width: 500px;
+    margin-bottom: 32px;
+  }
+  .cta-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .cta-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .step-num-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    font-size: 10pt;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta-step-body h4 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .cta-step-body p {
+    font-size: 9pt;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+  .cta-url-box {
+    display: inline-block;
+    background: #f97316;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .cta-sub {
+    font-size: 8.5pt;
+    color: rgba(255,255,255,0.4);
+    margin-top: 12px;
+  }
+
+  /* Utility */
+  .flex { display: flex; }
+  .gap-16 { gap: 16px; }
+  .mt-8  { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-20 { margin-top: 20px; }
+  .mb-8  { margin-bottom: 8px; }
+
+  /* Screen only styles */
+  @media screen {
+    body { max-width: 816px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,0.1); }
+    .cover, .page, .cta-page { min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Free Resource — HVACAutomate</div>
+
+  <h1>The HVAC Revenue<br/>Leak Audit<span>.</span></h1>
+
+  <p class="cover-sub">
+    5 places your HVAC business is losing jobs and revenue right now —
+    plus 5 copy-paste SMS and email templates to fix each one today.
+  </p>
+
+  <div class="cover-promise">
+    <p><strong>What you'll walk away with:</strong></p>
+    <ul class="cover-list">
+      <li>A clear picture of exactly where revenue is slipping through the cracks</li>
+      <li>5 ready-to-use templates you can deploy before you finish reading</li>
+      <li>A simple framework for which fix to prioritize first</li>
+    </ul>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-logo">Service<span>Flow</span></div>
+    <div class="cover-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — Lead Response Gap
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="section-num">
+    <div class="num-badge">1</div>
+    <div class="num-label">Revenue Leak #1</div>
+  </div>
+
+  <h2 class="section-title">The Lead Response <span>Gap</span></h2>
+  <p class="section-tagline">The job goes to whoever calls back first. Not whoever does better work.</p>
+
+  <hr class="divider"/>
+
+  <div class="stat-box">
+    <div class="stat-num">391%</div>
+    <div class="stat-label">Higher conversion rate when a lead is contacted within 1 minute vs. 5+ minutes</div>
+  </div>
+
+  <p class="body-text">
+    A homeowner's AC dies on a Tuesday afternoon. They Google "HVAC near me," find three companies, and submit a contact form on all three. Whoever calls back first gets the job. That's it. That's the entire decision.
+  </p>
+  <p class="body-text">
+    Most HVAC owners call back when they get out of the crawlspace. That's 2–4 hours later. By then, the customer has already scheduled with a competitor. They're not comparing prices or reviews at that point. They just want someone who showed up.
+  </p>
+  <p class="body-text">
+    The average HVAC emergency job runs $800–$4,800. If you're losing 2 of these a week to slow response, that's $80K–$480K a year — to competitors who aren't better than you, just faster.
+  </p>
+
+  <div class="cost-box">
+    <div class="cost-icon">💸</div>
+    <div class="cost-text">Estimated cost per missed lead: $800–$4,800 per job. If you miss 2 leads/week: $83K–$499K/year in lost revenue.</div>
+  </div>
+
+  <div class="template-header">
+    <div class="template-badge">Template 1</div>
+    <div class="template-name">60-Second Lead Auto-Response (SMS)</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Send immediately when a new lead comes in</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, this is <strong>[Your Name]</strong> from <strong>[Company Name]</strong>. Got your message — we're on it. A team member will call you within the next 15 minutes to get you scheduled. In the meantime, is there anything specific we should know about the issue?</div>
+  </div>
+
+  <div class="template-note">
+    Set this up in your CRM or Google Business to fire automatically the moment a form is submitted or a call is missed. The goal is to be in their inbox before your competitor even sees the lead.
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Pro tip:</strong> Add your first available time slot to the message — "We have openings tomorrow at 9am and 2pm — want me to hold one of those for you?" Giving them a choice eliminates the back-and-forth and closes the appointment in one exchange.</p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 2 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — No-Show Drain
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="section-num">
+    <div class="num-badge">2</div>
+    <div class="num-label">Revenue Leak #2</div>
+  </div>
+
+  <h2 class="section-title">The No-Show <span>Drain</span></h2>
+  <p class="section-tagline">Every no-show is a blocked time slot, a wasted drive, and a job you didn't get paid for.</p>
+
+  <hr class="divider"/>
+
+  <div class="stat-box">
+    <div class="stat-num">60%</div>
+    <div class="stat-label">Reduction in no-shows with a 2-touch reminder sequence (24h + 2h before appointment)</div>
+  </div>
+
+  <p class="body-text">
+    The average HVAC no-show costs you 2–3 hours of billable time. That's the tech's drive time, the blocked slot nobody else could book, and the fuel. At $150/hour, one no-show a week is $7,800/year — and most HVAC businesses see 2–4 per week in busy season.
+  </p>
+  <p class="body-text">
+    Most no-shows aren't malicious. The customer forgot. Or they meant to reschedule and didn't want to call. A reminder 24 hours out and another 2 hours before the appointment solves 60% of the problem without you doing anything.
+  </p>
+  <p class="body-text">
+    The key is the 2-hour reminder — it's close enough that they either confirm or reschedule. That gives you time to fill the slot with someone on your waitlist instead of sending a tech to an empty driveway.
+  </p>
+
+  <div class="cost-box">
+    <div class="cost-icon">💸</div>
+    <div class="cost-text">At 2 no-shows/week: ~$15,600/year in lost labor, fuel, and blocked slots. That's before factoring in the jobs you couldn't book in those time slots.</div>
+  </div>
+
+  <div class="template-header">
+    <div class="template-badge">Template 2</div>
+    <div class="template-name">2-Touch Appointment Reminder (SMS)</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Send 24 hours before the appointment</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, just a reminder that <strong>[Tech Name]</strong> from <strong>[Company Name]</strong> is scheduled to arrive tomorrow between <strong>[Time Window]</strong>. Reply YES to confirm or call <strong>[Phone]</strong> if you need to reschedule. See you tomorrow!</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Send 2 hours before the appointment</div>
+    <div class="template-content">Hey <strong>[First Name]</strong>, <strong>[Tech Name]</strong> is on his way and should arrive around <strong>[Arrival Time]</strong>. You can track his ETA or call us at <strong>[Phone]</strong> if anything comes up. See you soon!</div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Pro tip:</strong> If the 24-hour message gets no response, have someone call or text manually before dispatching. A "confirm or reschedule" reply requirement on the first message gives you a clear signal on who's showing up and who isn't.</p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 3 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — Review Graveyard
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="section-num">
+    <div class="num-badge">3</div>
+    <div class="num-label">Revenue Leak #3</div>
+  </div>
+
+  <h2 class="section-title">The Review <span>Graveyard</span></h2>
+  <p class="section-tagline">Your customers were happy. They just never told Google. And now a newer competitor with 300 reviews is getting calls that should be yours.</p>
+
+  <hr class="divider"/>
+
+  <div class="stat-box">
+    <div class="stat-num">88%</div>
+    <div class="stat-label">of consumers trust online reviews as much as personal recommendations. Your review count is your first impression.</div>
+  </div>
+
+  <p class="body-text">
+    Here's the math nobody talks about: a customer who got great service from you has a 10-minute window after the job where they'd happily leave a review. After that, life takes over. They forget. The moment passes. You never see that review.
+  </p>
+  <p class="body-text">
+    The HVAC business down the street with 300 Google reviews isn't doing better work than you. They're just asking at the right moment — immediately after job close — with a direct link that takes 30 seconds to use.
+  </p>
+  <p class="body-text">
+    Timing is everything. A review request sent 20 minutes after job completion captures peak satisfaction. Sent the next day, the response rate drops by 70%. Most HVAC owners send it days later, if at all.
+  </p>
+
+  <div class="cost-box">
+    <div class="cost-icon">💸</div>
+    <div class="cost-text">Every 10 Google reviews you're missing costs you ~3 inbound calls/month from local search. At $1,200 average job value, that's $3,600/month left on the table.</div>
+  </div>
+
+  <div class="template-header">
+    <div class="template-badge">Template 3</div>
+    <div class="template-name">Post-Job Review Request (SMS — send 20 min after close)</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Send 20 minutes after the technician marks the job complete</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, it's <strong>[Your Name]</strong> from <strong>[Company Name]</strong>. Hope everything's running great! If <strong>[Tech Name]</strong> took good care of you today, we'd really appreciate a quick Google review — it takes about 30 seconds and means the world to a small business like ours.
+
+<strong>[Your Google Review Link]</strong>
+
+Thank you!</div>
+  </div>
+
+  <div class="template-note">
+    Get your Google review link: search your business on Google → click "Write a review" → copy the URL. Shorten it with bit.ly so it fits cleanly in an SMS.
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Pro tip:</strong> Personalize with the tech's name. "Did Marcus take good care of you?" performs 40% better than generic requests. People review people, not companies.</p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 4 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — Cold Estimate File
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="section-num">
+    <div class="num-badge">4</div>
+    <div class="num-label">Revenue Leak #4</div>
+  </div>
+
+  <h2 class="section-title">The Cold Estimate <span>File</span></h2>
+  <p class="section-tagline">You sent the quote. They went quiet. Most HVAC businesses assume they lost the job. Usually they didn't — they just stopped following up too soon.</p>
+
+  <hr class="divider"/>
+
+  <div class="stat-box">
+    <div class="stat-num">80%</div>
+    <div class="stat-label">of sales require 5 follow-up attempts. 44% of HVAC businesses give up after just one.</div>
+  </div>
+
+  <p class="body-text">
+    A customer requests a quote, you show up, you send the estimate, and then — silence. Most HVAC owners follow up once, don't hear back, and write it off. The customer gets busy, the quote sits in their inbox, and they eventually book whoever follows up next.
+  </p>
+  <p class="body-text">
+    That could be you. Or it could be the competitor who sent a reminder 3 days later, then a "just checking in" a week after that, and finally closed the job you diagnosed and priced.
+  </p>
+  <p class="body-text">
+    A 3-touch follow-up sequence over 7 days recovers 20–35% of cold estimates. That's jobs already priced, already in your pipeline, already half-closed — just waiting for someone to ask again.
+  </p>
+
+  <div class="cost-box">
+    <div class="cost-icon">💸</div>
+    <div class="cost-text">If you send 10 estimates/week and convert 30%, a 3-touch follow-up recovering 25% of the remaining 70% adds 1.75 additional jobs/week — roughly $2,100–$8,400/week in recovered revenue.</div>
+  </div>
+
+  <div class="template-header">
+    <div class="template-badge">Template 4</div>
+    <div class="template-name">3-Touch Estimate Follow-Up Sequence</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Touch 1 — Day 2 after estimate sent (SMS)</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, just wanted to make sure you received the estimate I sent for your <strong>[System/Job Type]</strong>. Happy to answer any questions or walk you through the scope. What works best for you?</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Touch 2 — Day 5 (SMS or email)</div>
+    <div class="template-content">Hey <strong>[First Name]</strong>, following up on the quote for <strong>[Job Type]</strong>. A few things have come up on our end — we have an opening next week that I could hold for you if you're ready to move forward. Otherwise no pressure, just let me know either way.</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Touch 3 — Day 10 (final check-in)</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, last check-in on the estimate from <strong>[Date]</strong>. If the timing isn't right or you went another direction, totally understand — just reply "no thanks" and I'll close it out. If you still need the work done, I'm here.</div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Pro tip:</strong> Touch 3 works because it gives permission to say no. Counterintuitively, this dramatically increases response rates — and often the response is "sorry, yes, let's do it."</p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 5 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — Silent Season
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="section-num">
+    <div class="num-badge">5</div>
+    <div class="num-label">Revenue Leak #5</div>
+  </div>
+
+  <h2 class="section-title">The <span>Silent</span> Season</h2>
+  <p class="section-tagline">You have a list of past customers worth thousands of dollars a year. Most HVAC businesses never contact them again after the job closes.</p>
+
+  <hr class="divider"/>
+
+  <div class="stat-box">
+    <div class="stat-num">5×</div>
+    <div class="stat-label">It costs 5x more to acquire a new customer than to re-activate a past one. Your best leads already trust you.</div>
+  </div>
+
+  <p class="body-text">
+    The average HVAC business owner has 200–500 past customers sitting in their job history. These are people who already paid you, already liked your work, and will need service again. Most HVAC businesses never contact them outside of an emergency response.
+  </p>
+  <p class="body-text">
+    Two seasonal touch points — a spring AC tune-up campaign in March/April and a fall heating prep campaign in September/October — reliably fill slow weeks. You're not cold calling strangers. You're reminding people who already trust you that it's time for a check-up.
+  </p>
+  <p class="body-text">
+    This single template, sent twice a year to your past customer list, generates 15–40 maintenance calls per campaign for most HVAC businesses. At $150–$300 per tune-up, that's $2,250–$12,000 per send — from a list you already own.
+  </p>
+
+  <div class="cost-box">
+    <div class="cost-icon">💸</div>
+    <div class="cost-text">Not sending seasonal campaigns to 300 past customers costs ~$6,750–$36,000/year in maintenance revenue that goes to competitors who bother to ask.</div>
+  </div>
+
+  <div class="template-header">
+    <div class="template-badge">Template 5</div>
+    <div class="template-name">Seasonal Maintenance Campaign (SMS — send March and September)</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Spring version — send first 2 weeks of March</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, it's <strong>[Your Name]</strong> from <strong>[Company Name]</strong>. Summer's coming fast — is your AC ready? We're booking spring tune-ups now before the rush hits. Past customers get priority scheduling. Want me to grab you a spot?
+
+Reply YES and I'll send you our available times.</div>
+  </div>
+
+  <div class="template-box">
+    <div class="template-label">Fall version — send first 2 weeks of September</div>
+    <div class="template-content">Hi <strong>[First Name]</strong>, <strong>[Your Name]</strong> here from <strong>[Company Name]</strong>. Cold weather's on the way — is your heating system ready? We're running fall tune-ups now before the first freeze. Spots fill up fast. Want me to lock one in for you?
+
+Reply YES or call <strong>[Phone]</strong> to get scheduled.</div>
+  </div>
+
+  <div class="template-note">
+    Send to every customer who had service in the past 2 years. Filter out anyone who already booked this season. A "YES" reply gets a human follow-up call to schedule.
+  </div>
+
+  <div class="tip-box">
+    <p><strong>Pro tip:</strong> Set a calendar reminder every February and August to run this campaign. 10 minutes of setup, 2 weeks of booked appointments. This alone pays for most software tools HVAC businesses use.</p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 6 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SUMMARY PAGE
+══════════════════════════════════════ -->
+<div class="page">
+  <div style="margin-bottom: 24px;">
+    <div class="num-label" style="margin-bottom: 8px;">Your Action Plan</div>
+    <h2 class="section-title">The 5 Leaks — <span>Prioritized</span></h2>
+    <p class="section-tagline">Start with #1. It's the fastest fix with the highest immediate ROI.</p>
+  </div>
+
+  <hr class="divider"/>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px;">
+    <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #f97316;">
+      <div style="width: 28px; height: 28px; background: #f97316; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11pt; flex-shrink: 0;">1</div>
+      <div>
+        <div style="font-weight: 700; font-size: 10pt; color: #0f2540; margin-bottom: 3px;">The Lead Response Gap — <span style="color: #f97316;">Do This Today</span></div>
+        <div style="font-size: 9pt; color: #64748b; line-height: 1.5;">Set up Template 1 in your CRM or Google Business auto-reply. Costs nothing. Takes 10 minutes. Every new lead gets a response in under 60 seconds, even when you're on a job.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #0f2540;">
+      <div style="width: 28px; height: 28px; background: #0f2540; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11pt; flex-shrink: 0;">2</div>
+      <div>
+        <div style="font-weight: 700; font-size: 10pt; color: #0f2540; margin-bottom: 3px;">The Review Graveyard — <span style="color: #0f2540;">Do This This Week</span></div>
+        <div style="font-size: 9pt; color: #64748b; line-height: 1.5;">Get your Google review link. Set up Template 3 to fire 20 minutes after job close. This one compounds — every review makes the next lead easier to close.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #64748b;">
+      <div style="width: 28px; height: 28px; background: #64748b; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11pt; flex-shrink: 0;">3</div>
+      <div>
+        <div style="font-weight: 700; font-size: 10pt; color: #0f2540; margin-bottom: 3px;">The No-Show Drain — <span style="color: #64748b;">Set Up This Week</span></div>
+        <div style="font-size: 9pt; color: #64748b; line-height: 1.5;">Schedule Templates 2a and 2b as automatic reminders for every booked appointment. Immediate impact on show rates and wasted drive time.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #64748b;">
+      <div style="width: 28px; height: 28px; background: #64748b; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11pt; flex-shrink: 0;">4</div>
+      <div>
+        <div style="font-weight: 700; font-size: 10pt; color: #0f2540; margin-bottom: 3px;">The Cold Estimate File — <span style="color: #64748b;">Set Up This Week</span></div>
+        <div style="font-size: 9pt; color: #64748b; line-height: 1.5;">Go through your last 30 days of sent estimates. Send Templates 4a, 4b, 4c manually this week. Then automate for all future estimates.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #64748b;">
+      <div style="width: 28px; height: 28px; background: #64748b; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11pt; flex-shrink: 0;">5</div>
+      <div>
+        <div style="font-weight: 700; font-size: 10pt; color: #0f2540; margin-bottom: 3px;">The Silent Season — <span style="color: #64748b;">Schedule for March + September</span></div>
+        <div style="font-size: 9pt; color: #64748b; line-height: 1.5;">Pull your past customer list. Set a reminder to send Template 5 in the first two weeks of March and September every year. This is your highest ROI campaign.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 10px; padding: 18px 22px;">
+    <p style="font-size: 9.5pt; color: #92400e; line-height: 1.7;">
+      <strong>The manual version works.</strong> These 5 templates, copied and pasted by hand, will recover significant revenue this month. The automated version — where every template fires at exactly the right moment without you touching your phone — is what HVACAutomate does. Try it free at <strong>hvacautomate.com</strong>
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-logo">Service<span>Flow</span></div>
+    <div class="pf-page">Page 7 of 8</div>
+    <div class="pf-url">hvacautomate.com</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     CTA PAGE
+══════════════════════════════════════ -->
+<div class="cta-page">
+  <div style="font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(249,115,22,0.8); margin-bottom: 16px;">The Automated Version</div>
+
+  <h2>These Templates Are the<br/><span>Manual Version.</span></h2>
+
+  <p>HVACAutomate automates all 5 — plus 15 more — so they fire at exactly the right moment, every time, without you touching your phone.</p>
+
+  <div class="cta-steps">
+    <div class="cta-step">
+      <div class="step-num-badge">1</div>
+      <div class="cta-step-body">
+        <h4>Pick your templates</h4>
+        <p>Choose the workflows your business needs from the HVAC library.</p>
+      </div>
+    </div>
+    <div class="cta-step">
+      <div class="step-num-badge">2</div>
+      <div class="cta-step-body">
+        <h4>Connect your existing tools</h4>
+        <p>Works with ServiceTitan, Housecall Pro, Google, Twilio, and more.</p>
+      </div>
+    </div>
+    <div class="cta-step">
+      <div class="step-num-badge">3</div>
+      <div class="cta-step-body">
+        <h4>Go live in under 2 hours</h4>
+        <p>Automations run in the background. You focus on the work.</p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cta-url-box">Start Free at hvacautomate.com</div>
+    <div class="cta-sub">14-day free trial. No credit card. No code. Cancel anytime.</div>
+  </div>
+
+  <div style="margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div style="font-size: 8pt; color: rgba(255,255,255,0.3);">© 2025 HVACAutomate — Automation built for HVAC pros — hvacautomate.com</div>
+  </div>
+</div>
+
+</body>
+</html>

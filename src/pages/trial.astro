@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+const error = Astro.url.searchParams.get('error');
+const errorMessages: Record<string, string> = {
+  missing:        'Please fill in all required fields.',
+  short_password: 'Password must be at least 8 characters.',
+  already_exists: 'An account with that email already exists. Log in instead.',
+  server:         'Something went wrong. Try again.',
+};
+---
+<Layout
+  title="Start Free Trial — HVACAutomate"
+  description="14-day free trial. No credit card. Full access to all HVAC automation templates."
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <a href="/login" style="color:rgba(255,255,255,0.6);font-size:0.88rem;">Already have an account? Log in</a>
+  </div>
+</nav>
+
+<section style="min-height:calc(100vh - 68px);background:var(--primary);display:flex;align-items:center;padding:64px 0;">
+  <div class="container">
+    <div class="trial-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:960px;margin:0 auto;">
+
+      <!-- Left: value prop -->
+      <div>
+        <p class="section-label section-label--white">14-day free trial</p>
+        <h1 style="color:var(--white);font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px;line-height:1.15;">
+          Full access.<br/>No credit card.
+        </h1>
+        <p style="color:rgba(255,255,255,0.7);font-size:1.05rem;line-height:1.75;margin-bottom:32px;">
+          Create your account and get instant access to your automation template library. Log in anytime with your email and password — no links, no hassle.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          {[
+            { icon: '⚡', text: 'Lead Response — 60-second auto-reply to every lead' },
+            { icon: '📅', text: 'Appointment Reminders — 24h + 2h before every job' },
+            { icon: '⭐', text: 'Review Request — triggered 20 min after job close' },
+            { icon: '💰', text: 'Estimate Follow-Up — 3-touch sequence over 10 days' },
+            { icon: '❄️🔥', text: 'Seasonal Campaign — spring and fall maintenance blast' },
+          ].map(item => (
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:1.1rem;flex-shrink:0;">{item.icon}</span>
+              <span style="color:rgba(255,255,255,0.8);font-size:0.9rem;">{item.text}</span>
+            </div>
+          ))}
+        </div>
+        <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <div class="badge">✓ No credit card</div>
+            <div class="badge">✓ 14 days free</div>
+            <div class="badge">✓ Cancel anytime</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: signup form -->
+      <div style="background:var(--white);border-radius:var(--radius-xl);padding:40px;">
+        <h2 style="font-size:1.35rem;font-weight:800;color:var(--primary);margin-bottom:6px;">Create your account</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:24px;">You'll use your email + password to log in every time.</p>
+
+        {error && (
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;margin-bottom:20px;">
+            <p style="color:#dc2626;font-size:0.88rem;margin:0;">{errorMessages[error] || 'Something went wrong. Try again.'}
+              {error === 'already_exists' && <span> <a href="/login" style="color:#dc2626;font-weight:700;">Log in →</a></span>}
+            </p>
+          </div>
+        )}
+
+        <form method="POST" action="/api/auth/signup" style="display:flex;flex-direction:column;gap:13px;">
+          <div class="form-grid" style="gap:12px;">
+            <div class="form-group">
+              <label for="first_name">First Name *</label>
+              <input type="text" id="first_name" name="first_name" placeholder="Mike" required />
+            </div>
+            <div class="form-group">
+              <label for="last_name">Last Name</label>
+              <input type="text" id="last_name" name="last_name" placeholder="Thompson" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="business_name">Business Name *</label>
+            <input type="text" id="business_name" name="business_name" placeholder="Thompson Heating & Cooling" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="mike@thompsonhvac.com" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" placeholder="Min. 8 characters" required minlength="8" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-top:4px;">
+            Create Account & Start Free Trial →
+          </button>
+        </form>
+
+        <p style="text-align:center;color:var(--muted);font-size:0.78rem;margin-top:14px;line-height:1.6;">
+          14-day free trial. No credit card. After 14 days we'll email you to upgrade — no automatic charges.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
+  </div>
+</footer>
+
+<style>
+  @import '/src/styles/global.css';
+  @media (max-width: 768px) {
+    .trial-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  }
+</style>
+
+</Layout>

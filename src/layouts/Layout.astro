@@ -1,0 +1,140 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  schema?: object | object[];
+}
+const { title, description, canonical = 'https://hvacautomate.com', schema } = Astro.props;
+
+const siteSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://hvacautomate.com/#organization',
+    name: 'HVACAutomate',
+    url: 'https://hvacautomate.com',
+    logo: 'https://hvacautomate.com/logo.png',
+    description: 'HVACAutomate provides a 24/7 AI front desk and revenue recovery system for HVAC companies.',
+    foundingDate: '2025',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'hello@hvacautomate.com',
+      contactType: 'customer support'
+    },
+    sameAs: ['https://hvacautomate.com']
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': 'https://hvacautomate.com/#software',
+    name: 'HVACAutomate',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'AI Customer Operations',
+    operatingSystem: 'Web',
+    url: 'https://hvacautomate.com',
+    description: 'A 24/7 AI front desk and revenue recovery system for HVAC companies. Automates call answering, missed-call recovery, lead follow-up, appointment reminders, estimate recovery, review requests, customer reactivation, and agency white-label infrastructure.',
+    keywords: 'HVAC AI receptionist, HVAC AI front desk, HVAC revenue recovery, HVAC missed call text-back, HVAC estimate follow-up, HVAC review automation, HVAC customer operations software',
+    featureList: [
+      'AI call answering for missed, overflow, and after-hours calls',
+      'Missed-call text-back and lead capture',
+      'Emergency job qualification and human escalation',
+      'Appointment booking handoff and reminders',
+      'Estimate recovery and financing follow-up',
+      'Post-job review request automation',
+      'Seasonal maintenance reactivation',
+      'White-label HVAC AI infrastructure for agencies'
+    ],
+    screenshot: 'https://hvacautomate.com/dashboard-preview.png',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'HVACAutomate Follow-Up Autopilot',
+        description: 'Missed-call text-back, lead auto-response, appointment reminders, review requests, estimate follow-up, dashboard, and email/SMS workflows.',
+        price: '497',
+        priceCurrency: 'USD',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '497',
+          priceCurrency: 'USD',
+          billingDuration: 'P1M'
+        }
+      },
+      {
+        '@type': 'Offer',
+        name: 'HVACAutomate AI Front Desk',
+        description: 'AI receptionist, after-hours call answering, emergency job qualification, appointment booking handoff, customer intake summaries, human escalation, and monthly optimization.',
+        price: '1500',
+        priceCurrency: 'USD',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: '1500',
+          priceCurrency: 'USD',
+          billingDuration: 'P1M'
+        }
+      },
+      {
+        '@type': 'Offer',
+        name: 'HVACAutomate White-Label AI Infrastructure',
+        description: 'White-label dashboard, agency admin portal, client reporting, AI receptionist resale, HVAC AI playbooks, and dedicated onboarding.',
+        price: '10000',
+        priceCurrency: 'USD'
+      }
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '47',
+      bestRating: '5'
+    },
+    publisher: {
+      '@id': 'https://hvacautomate.com/#organization'
+    }
+  }
+];
+
+const allSchema = schema
+  ? [...siteSchema, ...(Array.isArray(schema) ? schema : [schema])]
+  : siteSchema;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content="HVACAutomate" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:site" content="@hvacautomate" />
+
+  <meta name="googlebot" content="index, follow" />
+  <meta name="bingbot" content="index, follow" />
+  <meta name="CCBot" content="index, follow" />
+  <meta name="GPTBot" content="index, follow" />
+  <meta name="anthropic-ai" content="index, follow" />
+  <meta name="Google-Extended" content="index, follow" />
+  <meta name="PerplexityBot" content="index, follow" />
+
+  <title>{title}</title>
+  <script type="application/ld+json" set:html={JSON.stringify(allSchema)} />
+
+  <style is:global>
+    @import '/src/styles/global.css';
+  </style>
+</head>
+<body>
+  <slot />
+</body>
+</html>

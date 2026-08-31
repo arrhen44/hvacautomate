@@ -1,0 +1,23 @@
+{
+  "name": "serviceflow-landing",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "generate-pdf": "node scripts/generate-pdf.mjs"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^8.2.11",
+    "astro": "^4.15.0",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.3",
+    "resend": "^4.0.0",
+    "stripe": "^16.0.0"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.0.2"
+  }
+}

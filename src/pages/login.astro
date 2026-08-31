@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+const error = Astro.url.searchParams.get('error');
+const errorMessages: Record<string, string> = {
+  not_found:       "No account found with that email. Start a free trial to create one.",
+  wrong_password:  "Incorrect password. Try again or contact hello@hvacautomate.com.",
+  no_password:     "Your account was created with a magic link. Email hello@hvacautomate.com to set a password.",
+  trial_expired:   "Your 14-day trial has ended. Upgrade to keep your automations running.",
+  no_subscription: "Your account doesn't have an active plan.",
+  missing:         "Please enter your email and password.",
+  server:          "Something went wrong. Try again or email hello@hvacautomate.com.",
+};
+---
+<Layout
+  title="Log In — HVACAutomate"
+  description="Log in to your HVACAutomate account."
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <a href="/trial" style="color:rgba(255,255,255,0.6);font-size:0.88rem;">No account? Start free trial</a>
+  </div>
+</nav>
+
+<section style="min-height:calc(100vh - 68px);background:var(--primary);display:flex;align-items:center;justify-content:center;padding:64px 24px;">
+  <div style="width:100%;max-width:420px;">
+
+    <div style="text-align:center;margin-bottom:36px;">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Member Access</p>
+      <h1 style="color:var(--white);font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px;">Log in to your account</h1>
+      <p style="color:rgba(255,255,255,0.55);font-size:0.92rem;">Enter your email and password.</p>
+    </div>
+
+    {error && (
+      <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:14px 18px;margin-bottom:24px;">
+        <p style="color:#fca5a5;font-size:0.88rem;margin:0 0 8px;">{errorMessages[error] || 'Something went wrong.'}</p>
+        {(error === 'not_found') && (
+          <a href="/trial" style="display:inline-block;background:var(--accent);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">Start Free Trial →</a>
+        )}
+        {(error === 'trial_expired' || error === 'no_subscription') && (
+          <a href="/#pricing" style="display:inline-block;background:var(--accent);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">View Plans →</a>
+        )}
+      </div>
+    )}
+
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px;">
+      <form method="POST" action="/api/auth/login" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label for="email" style="color:rgba(255,255,255,0.8);">Email address</label>
+          <input
+            type="email" id="email" name="email"
+            placeholder="you@yourhvacbusiness.com"
+            required
+            style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:var(--white);"
+          />
+        </div>
+        <div class="form-group">
+          <label for="password" style="color:rgba(255,255,255,0.8);">Password</label>
+          <input
+            type="password" id="password" name="password"
+            placeholder="Your password"
+            required
+            style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:var(--white);"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-top:4px;">
+          Log In →
+        </button>
+      </form>
+    </div>
+
+    <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:0.82rem;margin-top:20px;">
+      Don't have an account? <a href="/trial" style="color:var(--accent);font-weight:600;">Start free trial →</a>
+    </p>
+    <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:0.78rem;margin-top:8px;">
+      Forgot your password? Email <a href="mailto:hello@hvacautomate.com" style="color:rgba(255,255,255,0.4);">hello@hvacautomate.com</a>
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
+  </div>
+</footer>
+
+<style>
+  @import '/src/styles/global.css';
+  input::placeholder { color: rgba(255,255,255,0.3) !important; }
+  input:focus { border-color: var(--accent) !important; background: rgba(255,255,255,0.12) !important; }
+</style>
+
+</Layout>

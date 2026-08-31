@@ -1,0 +1,179 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'HVACAutomate — HVAC Call Answering Service Alternative',
+  applicationCategory: 'BusinessApplication',
+  url: 'https://hvacautomate.com/call-answering-service-alternative',
+  description: 'A better alternative to HVAC call answering services. HVACAutomate answers calls in under 10 seconds, qualifies the job, writes the CRM ticket, and escalates emergencies — for less than most answering services charge.',
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'What\'s the problem with traditional HVAC answering services?', acceptedAnswer: { '@type': 'Answer', text: 'Traditional answering services use generic scripts, high per-minute billing, inconsistent quality, and send you an email PDF. They can\'t update your CRM, qualify job type, or escalate emergencies via SMS. And their quality drops at 2am or on holidays.' } },
+    { '@type': 'Question', name: 'Is HVACAutomate cheaper than an answering service?', acceptedAnswer: { '@type': 'Answer', text: 'Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate is $497/month flat — with no overage, no per-call fees, and it does far more than just answer calls.' } },
+    { '@type': 'Question', name: 'Can HVACAutomate update my CRM automatically?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Unlike answering services that email you a PDF, HVACAutomate writes a structured intake ticket directly to your CRM — ServiceTitan, Housecall Pro, or any tool you use.' } },
+    { '@type': 'Question', name: 'What happens to emergency calls?', acceptedAnswer: { '@type': 'Answer', text: 'HVACAutomate identifies emergency language (no heat, no AC, gas leak, carbon monoxide) and immediately pages your on-call tech via SMS — rather than just taking a message.' } },
+  ],
+};
+---
+
+<Layout
+  title="HVAC Call Answering Service Alternative — HVACAutomate"
+  description="A better alternative to HVAC answering services. AI that answers in under 10 seconds, qualifies jobs, writes CRM tickets, and escalates emergencies — at a flat monthly rate."
+  canonical="https://hvacautomate.com/call-answering-service-alternative"
+  schema={[schema, faqSchema]}
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <div style="display:flex;gap:16px;align-items:center;">
+      <a href="/trial" class="btn btn-primary" style="font-size:0.88rem;padding:8px 20px;">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="section--dark" style="padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;text-align:center;">
+      <p class="section-label section-label--white">HVAC Call Answering Service Alternative</p>
+      <h1 style="color:var(--white);margin-bottom:20px;">
+        HVAC call answering service alternative —<br/>
+        <span class="highlight">an AI that actually does something.</span>
+      </h1>
+      <p style="color:rgba(255,255,255,0.72);font-size:clamp(1rem,2.5vw,1.18rem);max-width:56ch;margin:0 auto 36px;line-height:1.7;">
+        An HVAC call answering service alternative from HVACAutomate doesn't just take a message — it qualifies the job, writes the ticket, escalates emergencies, and sends the customer a confirmation, all automatically.
+      </p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial</a>
+        <a href="#comparison" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">See the Comparison</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEMS WITH ANSWERING SERVICES ── -->
+<section class="section">
+  <div class="container">
+    <div style="max-width:800px;margin:0 auto;">
+      <p class="section-label">Why HVAC Companies Leave Answering Services</p>
+      <h2 style="margin-bottom:40px;">The 5 problems with traditional answering services for HVAC</h2>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        {[
+          { title: 'Generic scripts that sound wrong for your business', body: 'Answering services use one script for plumbers, electricians, and HVAC companies. They don\'t know the difference between an emergency no-heat call and a routine tune-up inquiry — and customers can tell.' },
+          { title: 'Per-minute billing that adds up fast', body: 'A 3-minute call at $1.50/minute is $4.50. During HVAC season, 50 calls per week is $900/month in overage alone. Flat-rate plans cap call volume in ways that hurt you during peak months.' },
+          { title: 'No CRM integration — just email PDFs', body: 'Your dispatcher gets an email with a poorly formatted intake form. Someone has to re-enter it into your CRM. That\'s two points of failure before the customer is even in your system.' },
+          { title: 'Quality drops on nights, weekends, and holidays', body: 'That\'s exactly when HVAC emergencies happen. The answering service you hired for Christmas Eve at 11pm is a different team than the one you vetted.' },
+          { title: 'They can\'t escalate an emergency the way you need', body: 'When a homeowner says "my boiler just flooded the basement," the answering service takes a message. HVACAutomate immediately SMS\'s your on-call tech with the full intake.' },
+        ].map((s, i) => (
+          <div style={`display:flex;gap:20px;padding:28px 0;${i > 0 ? 'border-top:1px solid var(--border);' : ''}`}>
+            <span style="color:var(--red);font-size:1.3rem;flex-shrink:0;margin-top:2px;">✗</span>
+            <div>
+              <h3 style="margin-bottom:8px;font-size:1.05rem;">{s.title}</h3>
+              <p style="color:var(--muted);font-size:0.93rem;line-height:1.65;">{s.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON TABLE ── -->
+<section id="comparison" class="section section--surface">
+  <div class="container">
+    <div style="max-width:800px;margin:0 auto;">
+      <p class="section-label">Side-by-Side Comparison</p>
+      <h2 style="margin-bottom:40px;">HVACAutomate vs. traditional answering service</h2>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.93rem;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border);">
+              <th style="text-align:left;padding:14px 16px;color:var(--muted);font-weight:600;min-width:220px;"></th>
+              <th style="text-align:center;padding:14px 16px;color:var(--primary);font-weight:800;">HVACAutomate</th>
+              <th style="text-align:center;padding:14px 16px;color:var(--muted);font-weight:600;">Answering Service</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Response time', 'Under 10 seconds', '30–120 seconds hold'],
+              ['Qualifies job type', '✓ Always', 'Inconsistent / generic'],
+              ['Updates CRM automatically', '✓', '✗ (email PDF)'],
+              ['Emergency escalation via SMS', '✓', '✗ (calls you)'],
+              ['Sends customer confirmation SMS', '✓', '✗'],
+              ['Available 24/7/365', '✓ Always', 'Mostly — quality varies'],
+              ['Pricing', 'Flat $497/mo', '$200–600 + overage'],
+              ['No per-call fees', '✓', 'Often no'],
+              ['Seasonal / HVAC-specific scripts', '✓ Customizable', '✗ Generic'],
+              ['Works with ServiceTitan / HCP', '✓', '✗ (manual entry needed)'],
+            ].map(([feat, a, b], i) => (
+              <tr style={`border-bottom:1px solid var(--border);${i % 2 === 1 ? 'background:var(--surface);' : 'background:var(--white);'}`}>
+                <td style="padding:13px 16px;color:var(--text);font-weight:500;">{feat}</td>
+                <td style="padding:13px 16px;text-align:center;color:#16a34a;font-weight:700;">{a}</td>
+                <td style="padding:13px 16px;text-align:center;color:var(--muted);">{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section">
+  <div class="container">
+    <div style="max-width:700px;margin:0 auto;">
+      <p class="section-label">FAQ</p>
+      <h2 style="margin-bottom:40px;">Common questions</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        {[
+          { q: 'What\'s the problem with traditional HVAC answering services?', a: 'Traditional answering services use generic scripts, high per-minute billing, inconsistent quality, and send you an email PDF. They can\'t update your CRM, qualify job type, or escalate emergencies via SMS. Quality also drops on nights and holidays — exactly when HVAC emergencies happen.' },
+          { q: 'Is HVACAutomate cheaper than an answering service?', a: 'Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate is $497/month flat — with no overage, no per-call fees, and it does far more than just answer calls.' },
+          { q: 'Can HVACAutomate update my CRM automatically?', a: 'Yes. Unlike answering services that email you a PDF, HVACAutomate writes a structured intake ticket directly to your CRM — ServiceTitan, Housecall Pro, or any tool you use.' },
+          { q: 'What happens to emergency calls?', a: 'HVACAutomate identifies emergency language (no heat, no AC, gas leak, carbon monoxide) and immediately pages your on-call tech via SMS — rather than just taking a message and hoping they see it.' },
+        ].map(({ q, a }) => (
+          <details style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+            <summary style="cursor:pointer;padding:18px 20px;font-weight:700;font-size:0.97rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+              <span>{q}</span><span style="color:var(--accent);font-size:1.2rem;">+</span>
+            </summary>
+            <p style="padding:0 20px 18px;color:var(--muted);font-size:0.93rem;line-height:1.7;">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section--dark" style="padding:clamp(4rem,8vw,6rem) 0;text-align:center;">
+  <div class="container">
+    <div style="max-width:580px;margin:0 auto;">
+      <h2 style="color:var(--white);margin-bottom:16px;">Stop paying for a PDF delivery service</h2>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:36px;">Start your 14-day free trial and see what actually happens when the phone rings after hours.</p>
+      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial — No Credit Card</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/hvac-ai-receptionist">AI Receptionist</a>
+      <a href="/vs-answering-service">Full Comparison</a>
+      <a href="/hvac-missed-call-text-back">Missed Call Text Back</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
+  </div>
+</footer>
+
+</Layout>

@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://hvacautomate.com/about",
+  "name": "About HVACAutomate",
+  "description": "HVACAutomate builds no-code workflow automation templates for HVAC businesses. We help HVAC contractors automate appointment reminders, review requests, lead follow-up, and seasonal campaigns without writing code.",
+  "mainEntity": {
+    "@id": "https://hvacautomate.com/#organization"
+  }
+};
+---
+<Layout
+  title="About HVACAutomate — Automation Built for HVAC Pros"
+  description="HVACAutomate builds no-code automation templates specifically for HVAC businesses. Learn who we are, what we do, and why HVAC contractors choose us over generic tools like Zapier and GoHighLevel."
+  canonical="https://hvacautomate.com/about"
+  schema={aboutSchema}
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <a href="/" style="color:rgba(255,255,255,0.6);font-size:0.88rem;">← Back to home</a>
+  </div>
+</nav>
+
+<main style="background:var(--surface);padding:64px 0 80px;">
+  <div class="container" style="max-width:760px;">
+
+    <!-- Hero -->
+    <div style="margin-bottom:56px;">
+      <p class="section-label">About HVACAutomate</p>
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem);font-weight:900;color:var(--primary);margin-bottom:16px;line-height:1.15;">
+        Automation built specifically for HVAC businesses
+      </h1>
+      <p style="font-size:1.1rem;color:var(--muted);line-height:1.75;">
+        HVACAutomate is a workflow automation platform for HVAC contractors. We build industry-specific templates that replace the admin work HVAC business owners do manually, so they can focus on the work, not the follow-up.
+      </p>
+    </div>
+
+    <!-- What we do -->
+    <section style="background:#fff;border-radius:16px;padding:36px;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:14px;">What HVACAutomate Does</h2>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;">
+        HVACAutomate provides pre-built automation templates designed specifically for how HVAC businesses operate. Unlike generic automation tools like Zapier or Make.com, every template is built with HVAC-specific logic: seasonal timing, emergency call flows, multi-tech dispatch, and service-specific messaging.
+      </p>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;">
+        HVAC business owners use HVACAutomate to:
+      </p>
+      <ul style="color:var(--muted);line-height:1.9;padding-left:20px;">
+        <li>Auto-reply to new leads in under 60 seconds (before competitors call back)</li>
+        <li>Send appointment reminders 24 hours and 2 hours before every job</li>
+        <li>Request Google reviews automatically 20 minutes after job completion</li>
+        <li>Follow up on sent estimates over 10 days with a 3-touch SMS sequence</li>
+        <li>Run spring AC tune-up and fall heating check campaigns to past customers</li>
+        <li>Text back missed calls automatically within 2 minutes</li>
+        <li>Send invoice payment nudges on Day 3 and Day 7</li>
+        <li>Remind customers of annual maintenance at their 12-month service anniversary</li>
+      </ul>
+    </section>
+
+    <!-- Who we serve -->
+    <section style="background:#fff;border-radius:16px;padding:36px;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:14px;">Who Uses HVACAutomate</h2>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;">
+        HVACAutomate is built for owner-operated HVAC businesses with 1–25 employees doing $300K–$5M in annual revenue. These businesses have the most to gain from automation. They're past the "one man with a truck" stage, but they don't have a full-time office manager to handle follow-up, reminders, and customer communication.
+      </p>
+      <p style="color:var(--muted);line-height:1.75;">
+        Our customers typically use scheduling and dispatch software like <strong>ServiceTitan</strong>, <strong>Housecall Pro</strong>, or <strong>Jobber</strong>, and already have a Google Business Profile. HVACAutomate integrates with their existing tools rather than replacing them.
+      </p>
+    </section>
+
+    <!-- How it's different -->
+    <section style="background:#fff;border-radius:16px;padding:36px;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:14px;">How HVACAutomate Differs from Generic Automation Tools</h2>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr style="background:var(--primary);color:#fff;">
+              <th style="padding:12px 16px;text-align:left;border-radius:8px 0 0 0;font-weight:700;">Feature</th>
+              <th style="padding:12px 16px;text-align:center;font-weight:700;">HVACAutomate</th>
+              <th style="padding:12px 16px;text-align:center;font-weight:700;">Zapier / Make.com</th>
+              <th style="padding:12px 16px;text-align:center;border-radius:0 8px 0 0;font-weight:700;">GoHighLevel</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Built for HVAC', '✓', '✗', '✗'],
+              ['No-code setup', '✓', '✓', '✓'],
+              ['HVAC-specific templates', '✓', '✗', '✗'],
+              ['Setup time', '2 hours', '2–8 hours', '1–4 weeks'],
+              ['Monthly cost', '$99–$299', '$20–$100+', '$97–$297'],
+              ['Seasonal logic built in', '✓', 'Manual build', '✗'],
+              ['Integrates with ServiceTitan', '✓', '✓', '✓'],
+              ['White-label for agencies', '✓ (Agency plan)', '✗', '✓'],
+            ].map((row, i) => (
+              <tr style={`background:${i % 2 === 0 ? 'var(--surface)' : '#fff'};`}>
+                {row.map((cell, j) => (
+                  <td style={`padding:11px 16px;border-bottom:1px solid var(--border);color:${j === 1 ? 'var(--accent)' : 'var(--text)'};font-weight:${j === 1 ? '700' : '400'};`}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- The problem we solve -->
+    <section style="background:#fff;border-radius:16px;padding:36px;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:14px;">The Problem HVACAutomate Solves</h2>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:14px;">
+        The average HVAC business loses <strong>$80,000–$150,000 per year</strong> in recoverable revenue from four specific problems:
+      </p>
+      <ol style="color:var(--muted);line-height:1.9;padding-left:20px;margin-bottom:16px;">
+        <li><strong>Slow lead response:</strong> 78% of customers book with the first company that responds. Most HVAC owners call back 2–4 hours later.</li>
+        <li><strong>No-shows:</strong> Without reminders, the industry average show rate is 68–71%. With automated 24h + 2h reminders, it rises to 88–94%.</li>
+        <li><strong>Missed reviews:</strong> Happy customers don't leave reviews unless asked at the right moment. The peak window is 20 minutes after job close.</li>
+        <li><strong>Cold estimates:</strong> Estimates go unanswered when there's no follow-up system. A 3-touch sequence recovers 20–35% of cold quotes.</li>
+      </ol>
+      <p style="color:var(--muted);line-height:1.75;">
+        HVACAutomate solves all four with pre-built automation templates that deploy in under 2 hours.
+      </p>
+    </section>
+
+    <!-- Integrations -->
+    <section style="background:#fff;border-radius:16px;padding:36px;margin-bottom:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+      <h2 style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:14px;">Integrations</h2>
+      <p style="color:var(--muted);line-height:1.75;margin-bottom:16px;">HVACAutomate templates integrate with the tools HVAC businesses already use:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        {['ServiceTitan','Housecall Pro','Jobber','Google Business Profile','Zapier','Make.com','Twilio (SMS)','Gmail','Outlook','Google Sheets','Google Calendar','QuickBooks'].map(t => (
+          <span style="background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:99px;font-size:0.88rem;font-weight:600;color:var(--text);">{t}</span>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div style="background:var(--primary);border-radius:16px;padding:36px;text-align:center;">
+      <h2 style="color:#fff;margin-bottom:12px;">Try HVACAutomate free for 14 days</h2>
+      <p style="color:rgba(255,255,255,0.7);margin-bottom:24px;">No credit card. Full access. Cancel anytime.</p>
+      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:hello@hvacautomate.com">Contact</a>
+    </nav>
+    <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
+  </div>
+</footer>
+
+<style>@import '/src/styles/global.css';</style>
+</Layout>

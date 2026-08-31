@@ -1,0 +1,691 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageDescription = 'HVACAutomate is a 24/7 AI front desk and revenue recovery system for HVAC companies. Automate call answering, lead follow-up, appointment reminders, estimate recovery, review requests, and customer reactivation.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is HVACAutomate?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'HVACAutomate is a 24/7 AI front desk and revenue recovery system for HVAC companies. It answers calls, captures leads, books appointments, sends reminders, follows up on estimates, requests reviews, and reactivates old customers across the tools HVAC teams already use.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Does HVACAutomate replace ServiceTitan or Housecall Pro?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. HVACAutomate sits on top of your CRM, phone, SMS, email, calendar, and review tools. It becomes the AI follow-up and revenue recovery layer while your existing system remains the source of truth.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can HVACAutomate answer calls after hours?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. HVACAutomate can support missed, overflow, and after-hours call answering. The AI receptionist qualifies the job, captures customer details, summarizes the intake, and escalates urgent or high-value opportunities to your team.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How does HVACAutomate recover revenue?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'HVACAutomate recovers revenue by instantly texting missed callers, responding to new leads, following up with unsold estimates, reducing no-shows, requesting reviews after completed jobs, and reactivating old customers before seasonal demand spikes.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What compliance controls are included?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'HVACAutomate supports opt-out handling, business-hour rules, human handoff, call and workflow logs, emergency escalation rules, and CRM visibility so your team can review what the AI handled.'
+      }
+    }
+  ]
+};
+
+const revenueLeaks = [
+  {
+    title: 'Missed Calls',
+    copy: 'Homeowners with no heat or no AC do not wait. If you miss the call, they call the next company.'
+  },
+  {
+    title: 'Slow Follow-Up',
+    copy: 'If a lead waits three hours for a response, there is a strong chance they already booked someone else.'
+  },
+  {
+    title: 'Unsold Estimates',
+    copy: 'Every unsold estimate sitting in your CRM is money that could be followed up automatically.'
+  },
+  {
+    title: 'Forgotten Reviews',
+    copy: 'Happy customers leave without reviewing you because nobody asked at the right time.'
+  },
+  {
+    title: 'After-Hours Leads',
+    copy: 'Emergency HVAC buyers search at night, on weekends, and during weather spikes. Your office is not always open.'
+  }
+];
+
+const frontDeskFeatures = [
+  ['Answers Calls', 'AI answers missed, overflow, and after-hours calls so urgent buyers never hit a dead end.'],
+  ['Qualifies The Job', 'It asks about AC repair, furnace repair, install, maintenance, emergency service, or estimates.'],
+  ['Books Appointments', 'It collects name, address, service type, urgency, callback number, and preferred time.'],
+  ['Sends Reminders', 'It reduces no-shows with SMS and email reminders before the job.'],
+  ['Follows Up', 'It follows up after estimates, missed appointments, completed jobs, and seasonal windows.'],
+  ['Hands Off To Humans', 'Urgent or high-value jobs can be escalated to your team with a clean intake summary.']
+];
+
+const playbooks = [
+  ['New Lead Speed-To-Contact', 'Responds to new leads in under 60 seconds.'],
+  ['Missed Call Text-Back', 'Texts missed callers instantly and captures job details.'],
+  ['AI Receptionist', 'Answers calls, qualifies jobs, and books appointments.'],
+  ['Estimate Recovery', 'Follows up with unsold quotes until they book or decline.'],
+  ['Appointment Reminders', 'Cuts no-shows with SMS and email reminders.'],
+  ['Review Autopilot', 'Requests Google reviews at the right moment.'],
+  ['Seasonal Maintenance Campaigns', 'Reactivates customers before AC and furnace season.'],
+  ['Membership Upsells', 'Promotes maintenance plans after service calls.'],
+  ['Financing Follow-Up', 'Nurtures big-ticket replacements that require financing.'],
+  ['After-Hours Emergency Intake', 'Captures urgent jobs while your office is closed.']
+];
+
+const pricing = [
+  {
+    name: 'Follow-Up Autopilot',
+    price: '$497',
+    period: '/mo',
+    note: 'For small HVAC shops ready to recover missed opportunities.',
+    cta: 'Start Follow-Up Autopilot',
+    href: '/trial',
+    features: ['Missed-call text-back', 'Lead auto-response', 'Appointment reminders', 'Review requests', 'Estimate follow-up', 'Basic dashboard', 'Email and SMS workflows']
+  },
+  {
+    name: 'AI Front Desk',
+    price: '$1,500+',
+    period: '/mo',
+    note: 'For growing HVAC companies that need 24/7 call answering and booking.',
+    cta: 'Book AI Front Desk Demo',
+    href: '#contact',
+    featured: true,
+    features: ['Everything in Follow-Up Autopilot', 'AI receptionist', 'After-hours call answering', 'Emergency job qualification', 'Appointment booking handoff', 'Customer intake summaries', 'Human escalation', 'Monthly optimization']
+  },
+  {
+    name: 'HVAC Operating System',
+    price: 'Custom',
+    period: '',
+    note: 'For multi-tech or multi-location HVAC teams.',
+    cta: 'Talk To Sales',
+    href: '#contact',
+    features: ['Everything in AI Front Desk', 'Dispatch intelligence beta', 'Membership reactivation', 'Financing follow-up', 'Multi-location reporting', 'Revenue analytics', 'Custom workflows', 'Dedicated support']
+  },
+  {
+    name: 'White-Label AI Infrastructure',
+    price: '$10K+',
+    period: '/setup',
+    note: 'For agencies selling AI operations to HVAC clients.',
+    cta: 'Apply For Agency Access',
+    href: '/agencies',
+    features: ['White-label dashboard', 'Agency admin portal', 'Client reporting', 'Prebuilt HVAC AI playbooks', 'AI receptionist resale', 'Revenue recovery workflows', 'Dedicated onboarding']
+  }
+];
+---
+<Layout
+  title="HVAC Automation Software — Capture Every Lead, Call, and Review | HVACAutomate"
+  description={pageDescription}
+  schema={faqSchema}
+>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#ai-front-desk">AI Front Desk</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/agencies">Agencies</a></li>
+      <li><a href="/login">Login</a></li>
+      <li><a href="tel:8000000000" style="font-weight:700;">(800) 000-0000</a></li>
+      <li class="nav-cta"><a href="#contact" class="btn btn-primary">Book Demo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="section--dark hero-ai">
+  <div class="container">
+    <div class="grid-2 hero-grid">
+      <div>
+        <p class="section-label section-label--white">AI workforce for HVAC customer operations</p>
+        <h1>HVAC Automation Software That Books Jobs While You're On The Job</h1>
+        <p class="hero-copy">
+          HVACAutomate is HVAC automation software that answers calls, follows up with leads, books appointments, sends reminders, recovers unsold estimates, requests reviews, and reactivates old customers, all automatically, 24/7.
+        </p>
+        <div class="hero-actions">
+          <a href="#ai-front-desk" class="btn btn-primary btn-lg">See The AI Front Desk In Action</a>
+          <a href="#calculator" class="btn btn-outline-white btn-lg">Calculate Lost Revenue</a>
+        </div>
+        <div class="trust-badges">
+          <div class="badge">AI call answering</div>
+          <div class="badge">Missed-call text-back</div>
+          <div class="badge">Estimate recovery</div>
+          <div class="badge">Review automation</div>
+          <div class="badge">Works with your CRM</div>
+        </div>
+      </div>
+
+      <div class="command-center" aria-label="HVACAutomate command center preview">
+        <div class="command-top">
+          <span>Live AI Front Desk</span>
+          <strong>$14,800 recovered this month</strong>
+        </div>
+        <div class="call-card active">
+          <div>
+            <span class="status-dot"></span>
+            Incoming call
+          </div>
+          <strong>No AC - emergency</strong>
+          <p>AI answered, qualified emergency repair, captured address and system type.</p>
+        </div>
+        <div class="pipeline-grid">
+          <div><span>Booked</span><strong>Tomorrow 8-10 AM</strong></div>
+          <div><span>Reminder</span><strong>Queued</strong></div>
+          <div><span>Review</span><strong>Ready after job</strong></div>
+          <div><span>Estimate</span><strong>Follow-up 1 of 6</strong></div>
+        </div>
+        <div class="activity-list">
+          <p><span>12:04 PM</span> Dispatch summary sent to office</p>
+          <p><span>12:06 PM</span> Customer confirmation text delivered</p>
+          <p><span>12:07 PM</span> CRM note created for technician</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="integration-bar">
+      <p>HVACAutomate sits on top of your CRM, phone, SMS, email, calendar, and review tools.</p>
+      <div class="logo-strip">
+        {['ServiceTitan', 'Housecall Pro', 'Jobber', 'GoHighLevel', 'Google Business Profile', 'Twilio', 'Gmail / Outlook', 'Zapier', 'Make', 'Calendly', 'HubSpot'].map(item => (
+          <span class="logo-pill">{item}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="problem">
+  <div class="container">
+    <div class="section-header mb-48">
+      <p class="section-label">The revenue leak</p>
+      <h2>Your HVAC Company Is Leaking Revenue Every Day</h2>
+      <p>HVAC companies do not lose jobs because they are bad at HVAC. They lose jobs because calls get missed, leads wait too long, estimates go cold, reviews never get requested, and old customers never hear from them again.</p>
+    </div>
+    <div class="leak-grid">
+      {revenueLeaks.map((item) => (
+        <article class="leak-card">
+          <h3>{item.title}</h3>
+          <p>{item.copy}</p>
+        </article>
+      ))}
+    </div>
+    <div class="section-cta">
+      <div>
+        <p class="section-label section-label--white">Find the leak</p>
+        <h3>Most shops already paid for the leads. HVACAutomate helps recover the ones slipping away.</h3>
+      </div>
+      <a href="#calculator" class="btn btn-primary btn-lg">Find Where Revenue Is Leaking</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ai-front-desk">
+  <div class="container">
+    <div class="grid-2" style="gap: 64px; align-items: start;">
+      <div>
+        <p class="section-label">Main product</p>
+        <h2>Meet Your 24/7 AI HVAC Front Desk</h2>
+        <p class="mt-16 text-muted">HVACAutomate connects to your phone, CRM, email, SMS, and review tools, then runs the customer operations work your team does not have time to chase manually.</p>
+        <div class="voice-demo mt-32">
+          <div class="voice-header">
+            <span>Listen To The AI HVAC Receptionist</span>
+            <strong>3 live audio examples</strong>
+          </div>
+          <div class="voice-row">
+            <div>
+              <strong>Emergency AC Call</strong>
+              <p>"My AC stopped working and it is 90 degrees in my house."</p>
+              <audio controls preload="metadata" src="/voice-demos/emergency-ac.mp3">
+                <a href="/voice-demos/emergency-ac.mp3">Play the emergency AC call demo</a>
+              </audio>
+            </div>
+          </div>
+          <div class="voice-row">
+            <div>
+              <strong>Furnace Tune-Up Call</strong>
+              <p>AI books a seasonal maintenance appointment.</p>
+              <audio controls preload="metadata" src="/voice-demos/furnace-tune-up.mp3">
+                <a href="/voice-demos/furnace-tune-up.mp3">Play the furnace tune-up demo</a>
+              </audio>
+            </div>
+          </div>
+          <div class="voice-row">
+            <div>
+              <strong>Replacement Estimate Follow-Up</strong>
+              <p>AI follows up after a quote and offers to schedule the next step.</p>
+              <audio controls preload="metadata" src="/voice-demos/replacement-estimate-follow-up.mp3">
+                <a href="/voice-demos/replacement-estimate-follow-up.mp3">Play the estimate follow-up demo</a>
+              </audio>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-lg mt-32">Watch The AI Receptionist Demo</a>
+      </div>
+      <div class="feature-list">
+        {frontDeskFeatures.map(([title, copy]) => (
+          <article class="feature-row">
+            <span></span>
+            <div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="revenue-recovery">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label section-label--white">Revenue recovery engine</p>
+      <h2 style="color: var(--white);">Recover The Jobs Your Team Does Not Have Time To Chase</h2>
+      <p style="color: rgba(255,255,255,0.68);">Turn missed calls, cold estimates, review opportunities, maintenance reminders, and financing decisions into automated follow-up sequences.</p>
+    </div>
+    <div class="recovery-grid">
+      <article>
+        <span>Missed Call Recovery</span>
+        <h3>Instant text-back when nobody answers</h3>
+        <p>"Hey, this is Thompson Heating & Cooling. Sorry we missed you. Do you need AC, heat, maintenance, or an estimate?"</p>
+      </article>
+      <article>
+        <span>Estimate Follow-Up</span>
+        <h3>Unsold quotes stop gathering dust</h3>
+        <p>"Hey John, checking in on your furnace replacement estimate. Want us to help you get that scheduled before the cold front hits?"</p>
+      </article>
+      <article>
+        <span>Review Recovery</span>
+        <h3>Ask at the peak satisfaction moment</h3>
+        <p>Review requests go out after completed jobs while the customer still remembers the service experience.</p>
+      </article>
+      <article>
+        <span>Maintenance Reactivation</span>
+        <h3>Old customers hear from you before the season</h3>
+        <p>Reactivation campaigns text past customers before AC and furnace demand spikes.</p>
+      </article>
+      <article>
+        <span>Financing Follow-Up</span>
+        <h3>Big-ticket replacements get nurtured</h3>
+        <p>Homeowners who need financing get timely next steps before the decision goes cold.</p>
+      </article>
+      <article>
+        <span>Human Handoff</span>
+        <h3>Your team sees what matters</h3>
+        <p>Urgent, complex, or high-value opportunities get routed to humans with full context.</p>
+      </article>
+    </div>
+    <div class="text-center mt-48">
+      <a href="#contact" class="btn btn-primary btn-lg">Turn On Revenue Recovery</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="command-center">
+  <div class="container">
+    <div class="grid-2" style="gap: 64px;">
+      <div>
+        <p class="section-label">Command center</p>
+        <h2>One Command Center For HVAC Customer Operations</h2>
+        <p class="mt-16 text-muted">HVACAutomate gives your team one place to see what the AI handled, what needs human attention, and where revenue is being recovered.</p>
+        <div class="tabs-preview mt-24">
+          {['Leads', 'Calls', 'Estimates', 'Appointments', 'Reviews', 'Reactivation', 'Dispatch', 'Reports'].map(tab => (
+            <span>{tab}</span>
+          ))}
+        </div>
+      </div>
+      <div class="ops-grid">
+        {[
+          ['Calls answered', '184'],
+          ['Leads captured', '63'],
+          ['Jobs booked', '28'],
+          ['Estimates followed up', '91'],
+          ['Reviews requested', '44'],
+          ['No-shows prevented', '12'],
+          ['Customers reactivated', '37'],
+          ['Revenue recovered', '$14.8K']
+        ].map(([label, value]) => (
+          <div>
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="calculator">
+  <div class="container">
+    <div class="grid-2" style="gap: 56px; align-items: start;">
+      <div>
+        <p class="section-label">Lost revenue calculator</p>
+        <h2>How Much HVAC Revenue Are You Losing To Missed Calls And Slow Follow-Up?</h2>
+        <p class="mt-16 text-muted">Use rough numbers. The goal is not accounting precision. It is to show how quickly missed calls, slow lead response, and unsold estimates turn into real money.</p>
+      </div>
+      <form class="calculator-card" id="revenueCalculator">
+        <label>Average job value <input type="number" name="jobValue" value="1200" min="0" /></label>
+        <label>Leads per month <input type="number" name="leads" value="80" min="0" /></label>
+        <label>Missed calls per week <input type="number" name="missedCalls" value="10" min="0" /></label>
+        <label>Unsold estimates per month <input type="number" name="unsoldEstimates" value="18" min="0" /></label>
+        <label>Average replacement/install value <input type="number" name="installValue" value="8500" min="0" /></label>
+        <label>Estimate recovery rate <input type="number" name="recoveryRate" value="15" min="0" max="100" /></label>
+        <div class="calculator-output">
+          <span>Estimated monthly revenue leakage</span>
+          <strong id="leakageResult">$0</strong>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-full">Recover This With HVACAutomate</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="playbooks">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label">AI playbooks</p>
+      <h2>AI Playbooks Built For HVAC Revenue</h2>
+      <p class="mt-12 text-muted">The old template library becomes the operating playbook behind your AI workforce.</p>
+    </div>
+    <div class="playbook-grid">
+      {playbooks.map(([title, copy]) => (
+        <article class="playbook-card">
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="pricing">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label">Pricing</p>
+      <h2>Packages Built Around Recovered Revenue</h2>
+      <p class="mt-12 text-muted">Start with follow-up recovery, then add AI call answering and the full HVAC operating system as your team grows.</p>
+    </div>
+    <div class="pricing-grid high-ticket">
+      {pricing.map(plan => (
+        <article class:list={['pricing-card', plan.featured && 'pricing-card--featured']}>
+          {plan.featured && <div class="popular-badge">Main offer</div>}
+          <div class="pricing-name">{plan.name}</div>
+          <div class="pricing-price">{plan.price}<span>{plan.period}</span></div>
+          <p class="pricing-desc">{plan.note}</p>
+          <ul class="pricing-features">
+            {plan.features.map(feature => <li class="pricing-feature">{feature}</li>)}
+          </ul>
+          <a href={plan.href} class:list={['btn', plan.featured ? 'btn-primary' : 'btn-outline', 'btn-full']}>{plan.cta}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="agency">
+  <div class="container">
+    <div class="grid-2" style="gap: 56px;">
+      <div>
+        <p class="section-label section-label--white">For agencies</p>
+        <h2 style="color: var(--white);">White-Label AI Infrastructure For HVAC Marketing Agencies</h2>
+        <p style="color: rgba(255,255,255,0.7); margin-top: 16px;">Add AI receptionist, missed-call recovery, estimate follow-up, review automation, and customer reactivation to every HVAC client under your own brand.</p>
+      </div>
+      <div class="agency-panel">
+        <h3>Help every HVAC client respond faster, recover more estimates, generate more reviews, and prove ROI every month.</h3>
+        <a href="/agencies" class="btn btn-primary btn-lg mt-24">Apply For Agency Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-header--center mb-48">
+      <p class="section-label">Coming soon for beta partners</p>
+      <h2>Dispatch Intelligence</h2>
+      <p class="mt-12 text-muted">The next layer helps larger HVAC teams prioritize emergency calls, route jobs by location, flag high-ticket opportunities, predict seasonal demand, track technician performance, and optimize maintenance routes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="faq">
+  <div class="container" style="max-width: 760px;">
+    <div class="section-header--center mb-48">
+      <p class="section-label">FAQ</p>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list">
+      {[
+        ['Does this replace my CRM?', 'No. HVACAutomate does not replace ServiceTitan, Housecall Pro, Jobber, or your existing CRM. It becomes the AI follow-up and revenue recovery layer on top of them.'],
+        ['Can humans review what the AI did?', 'Yes. Your team can review call transcripts, workflow logs, summaries, escalations, and CRM notes so the AI remains visible and accountable.'],
+        ['What happens with emergencies?', 'Emergency and high-value jobs can be escalated to your team based on rules you define, such as service type, urgency, location, or call content.'],
+        ['What about SMS compliance?', 'HVACAutomate supports opt-out handling, business-hour rules, message logs, and configurable workflow rules. Your team remains responsible for approved use and customer consent practices.'],
+        ['Can we still get the free playbooks?', 'Yes. The free HVAC automation plan remains available as a lead magnet, but the core product is now the AI front desk and revenue recovery system.']
+      ].map(([q, a]) => (
+        <details class="faq-item">
+          <summary>{q}</summary>
+          <div class="faq-answer">{a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section--accent">
+  <div class="container cta-strip">
+    <p class="section-label" style="color: rgba(255,255,255,0.75);">Ready to recover more calls?</p>
+    <h2>Deploy A 24/7 AI Workforce For Your HVAC Office</h2>
+    <p>Start with missed-call recovery and AI receptionist. Add estimate follow-up, reviews, reactivation, and operations intelligence as you grow.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-primary btn-xl" style="background: var(--white); color: var(--accent);">Book A Demo</a>
+      <a href="#calculator" class="btn btn-outline-white btn-xl">Calculate Lost Revenue</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="contact">
+  <div class="container" style="max-width: 720px;">
+    <div class="section-header--center mb-48" style="color: var(--white);">
+      <p class="section-label section-label--white">Book a demo</p>
+      <h2 style="color: var(--white);">See The AI Front Desk For Your HVAC Company</h2>
+      <p style="color: rgba(255,255,255,0.65);">Tell us where calls, estimates, or follow-up are slipping through. We will show how HVACAutomate would recover them.</p>
+    </div>
+    <form name="ai-front-desk-demo" method="POST" action="/api/agency-contact" class="demo-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="first" style="color: rgba(255,255,255,0.8);">First Name</label>
+          <input type="text" id="first" name="first_name" placeholder="Mike" required />
+        </div>
+        <div class="form-group">
+          <label for="last" style="color: rgba(255,255,255,0.8);">Last Name</label>
+          <input type="text" id="last" name="last_name" placeholder="Thompson" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="company" style="color: rgba(255,255,255,0.8);">Company</label>
+          <input type="text" id="company" name="agency_name" placeholder="Thompson Heating & Cooling" required />
+        </div>
+        <div class="form-group">
+          <label for="phone" style="color: rgba(255,255,255,0.8);">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required />
+        </div>
+        <div class="form-group">
+          <label for="email" style="color: rgba(255,255,255,0.8);">Email</label>
+          <input type="email" id="email" name="email" placeholder="mike@thompsonhvac.com" required />
+        </div>
+        <div class="form-group form-full">
+          <label for="message" style="color: rgba(255,255,255,0.8);">Where are you losing revenue?</label>
+          <textarea id="message" name="message" placeholder="Missed calls, after-hours calls, unsold estimates, reviews, old customers..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg btn-full mt-16">Book My AI Front Desk Demo</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">HVAC<span>Automate</span></div>
+    <nav class="footer-links">
+      <a href="/about">About</a>
+      <a href="#ai-front-desk">AI Front Desk</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/agencies">Agencies</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+    <div class="footer-copy">
+      © {new Date().getFullYear()} HVACAutomate. AI customer operations for HVAC companies. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  h1, h2, h3 { letter-spacing: 0; }
+  .hero-ai { padding: 86px 0 42px; background: radial-gradient(circle at 80% 20%, rgba(249,115,22,0.22), transparent 34%), linear-gradient(135deg, #071827 0%, #0f2540 58%, #163f3b 100%); }
+  .hero-grid { gap: 72px; align-items: center; }
+  .hero-copy { color: rgba(255,255,255,0.82); font-size: 1.15rem; margin-top: 20px; max-width: 650px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .command-center { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-xl); backdrop-filter: blur(16px); }
+  .command-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; color: rgba(255,255,255,0.72); font-size: 0.8rem; }
+  .command-top strong { color: #4ade80; }
+  .call-card { background: #ffffff; color: var(--text); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 14px; }
+  .call-card > div { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .call-card strong { display: block; font-size: 1.45rem; margin-top: 8px; }
+  .call-card p { color: var(--muted); margin-top: 6px; font-size: 0.92rem; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 6px rgba(34,197,94,0.14); }
+  .pipeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pipeline-grid div, .ops-grid div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 14px; }
+  .pipeline-grid span, .ops-grid span { display: block; color: rgba(255,255,255,0.56); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pipeline-grid strong, .ops-grid strong { display: block; color: var(--white); margin-top: 4px; font-size: 0.95rem; }
+  .activity-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .activity-list p { color: rgba(255,255,255,0.78); font-size: 0.83rem; background: rgba(0,0,0,0.16); border-radius: var(--radius); padding: 8px 10px; }
+  .activity-list span { color: var(--accent); font-weight: 800; margin-right: 8px; }
+  .integration-bar { margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
+  .integration-bar p { color: rgba(255,255,255,0.58); font-size: 0.9rem; font-weight: 700; }
+  .leak-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .leak-card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); }
+  .leak-card h3 { font-size: 1.02rem; }
+  .leak-card p { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+  .section-cta { background: var(--primary); color: var(--white); border-radius: var(--radius-xl); padding: 34px; margin-top: 42px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .section-cta h3 { color: var(--white); max-width: 720px; }
+  .voice-demo { border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
+  .voice-header { display: flex; justify-content: space-between; gap: 16px; background: var(--primary); color: var(--white); padding: 14px 18px; font-size: 0.86rem; font-weight: 800; }
+  .voice-header strong { color: var(--accent); }
+  .voice-row { display: block; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+  .voice-row:last-child { border-bottom: none; }
+  .voice-row p { color: var(--muted); font-size: 0.88rem; }
+  .voice-row audio { width: 100%; margin-top: 10px; display: block; }
+  .feature-list { display: grid; gap: 14px; }
+  .feature-row { display: grid; grid-template-columns: 14px 1fr; gap: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; background: var(--white); }
+  .feature-row > span { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); margin-top: 7px; }
+  .feature-row p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+  .recovery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .recovery-grid article { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 24px; }
+  .recovery-grid span { color: var(--accent); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
+  .recovery-grid h3 { color: var(--white); margin-top: 10px; }
+  .recovery-grid p { color: rgba(255,255,255,0.68); font-size: 0.9rem; margin-top: 8px; }
+  .tabs-preview { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs-preview span { background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 8px 13px; font-size: 0.82rem; font-weight: 800; color: var(--primary); }
+  .ops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ops-grid div { background: var(--primary); }
+  .ops-grid strong { color: var(--accent); font-size: 1.5rem; }
+  .calculator-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); padding: 28px; display: grid; gap: 14px; }
+  .calculator-card label { display: grid; gap: 6px; color: var(--text); font-weight: 800; font-size: 0.86rem; }
+  .calculator-card input { border: 2px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font: inherit; }
+  .calculator-card input:focus { outline: none; border-color: var(--accent); }
+  .calculator-output { background: var(--primary); border-radius: var(--radius-lg); color: var(--white); padding: 20px; margin-top: 4px; }
+  .calculator-output span { color: rgba(255,255,255,0.68); display: block; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .calculator-output strong { display: block; color: var(--accent); font-size: 2.4rem; line-height: 1; margin-top: 8px; }
+  .playbook-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .playbook-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: var(--white); }
+  .playbook-card h3 { font-size: 0.98rem; }
+  .playbook-card p { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+  .high-ticket { grid-template-columns: repeat(4, 1fr); }
+  .high-ticket .pricing-card { padding: 30px 22px; }
+  .pricing-price span { font-size: 1rem; font-weight: 700; }
+  .agency-panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 32px; }
+  .agency-panel h3 { color: var(--white); }
+  .demo-form { display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 1100px) {
+    .leak-grid, .playbook-grid, .high-ticket { grid-template-columns: repeat(2, 1fr); }
+    .recovery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .hero-ai { padding-top: 56px; }
+    .hero-grid, .grid-2 { grid-template-columns: 1fr !important; gap: 28px !important; }
+    .hero-actions, .section-cta, .voice-header { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; white-space: normal; text-align: center; }
+    .command-center { padding: 16px; }
+    .leak-grid, .recovery-grid, .playbook-grid, .high-ticket, .ops-grid { grid-template-columns: 1fr; }
+    .pipeline-grid { grid-template-columns: 1fr; }
+    .section-cta { padding: 24px; }
+  }
+</style>
+
+<script>
+const toggle = document.getElementById('navToggle') as HTMLButtonElement | null;
+const links = document.getElementById('navLinks') as HTMLElement | null;
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open.toString());
+  });
+  links.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+const calculator = document.getElementById('revenueCalculator') as HTMLFormElement | null;
+const result = document.getElementById('leakageResult');
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+function updateLeakage() {
+  if (!calculator || !result) return;
+  const data = new FormData(calculator);
+  const jobValue = Number(data.get('jobValue')) || 0;
+  const leads = Number(data.get('leads')) || 0;
+  const missedCalls = Number(data.get('missedCalls')) || 0;
+  const unsoldEstimates = Number(data.get('unsoldEstimates')) || 0;
+  const installValue = Number(data.get('installValue')) || 0;
+  const recoveryRate = (Number(data.get('recoveryRate')) || 0) / 100;
+  const missedCallLeak = missedCalls * 4.3 * jobValue * 0.35;
+  const slowFollowUpLeak = leads * jobValue * 0.08;
+  const estimateLeak = unsoldEstimates * installValue * recoveryRate;
+  result.textContent = currency.format(missedCallLeak + slowFollowUpLeak + estimateLeak);
+}
+
+if (calculator) {
+  calculator.addEventListener('input', updateLeakage);
+  updateLeakage();
+}
+</script>
+
+</Layout>
