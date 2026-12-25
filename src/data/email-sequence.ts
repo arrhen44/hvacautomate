@@ -1,5 +1,5 @@
-// HVACAutomate — 5-email nurture sequence
-// Day 0: Welcome (sent by Resend on opt-in — already built in api/subscribe.js)
+// HVACAutomate, 5-email nurture sequence
+// Day 0: Welcome (sent by Resend on opt-in, already built in api/subscribe.js)
 // Day 2: Belief Breaker
 // Day 4: Value Drop
 // Day 6: Story Bridge
@@ -43,7 +43,7 @@ export const sequence = [
     <p>You're losing those jobs before you even know they came in.</p>
     <p>The fix isn't working faster. It's automating the response so you don't have to.</p>
     <p>Talk soon,<br/><strong>The HVACAutomate Team</strong></p>
-    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The Lead Response template in your audit sets up exactly this — a 60-second auto-reply to every new lead. If you haven't done it yet, tonight's a good night. <a href="https://hvacautomate.com/templates/lead-response" style="color:#f97316;">Set it up here →</a></p>
+    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The Lead Response template in your audit sets up exactly this, a 60-second auto-reply to every new lead. If you haven't done it yet, tonight's a good night. <a href="https://hvacautomate.com/templates/lead-response" style="color:#f97316;">Set it up here →</a></p>
   </div>
   <div class="footer"><p>© 2025 HVACAutomate · hvacautomate.com · <a href="{{unsubscribe}}" style="color:rgba(255,255,255,0.35);">Unsubscribe</a></p></div>
 </div>
@@ -84,14 +84,14 @@ export const sequence = [
     <p>1. Gave you a 5-star review (or said "great job" in person)<br/>2. Has a system that's 2-3 years old<br/>3. You haven't heard from in more than 60 days</p>
     <p>Send them this text:</p>
     <div class="box">
-      <p>"Hey [Name], it's [Your Name] from [Company]. It's been a few months since we serviced your system — just checking in. We're offering a quick tune-up special this month. Want me to grab you a time slot before the rush hits?"</p>
+      <p>"Hey [Name], it's [Your Name] from [Company]. It's been a few months since we serviced your system, just checking in. We're offering a quick tune-up special this month. Want me to grab you a time slot before the rush hits?"</p>
     </div>
     <p>That's it.</p>
     <p>Most HVAC owners have 50–200 past customers sitting in a job file. That list is a revenue source. It just needs a nudge.</p>
     <p>20 minutes. One text. Jobs booked.</p>
     <p>The automated version of this is a maintenance reminder campaign that runs on its own every spring and fall. But you can start doing this manually today.</p>
     <p>Talk soon,<br/><strong>The HVACAutomate Team</strong></p>
-    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The Seasonal Campaign template automates exactly this — your past customer list gets a message every March and September without you touching it. <a href="https://hvacautomate.com/templates/seasonal-campaign" style="color:#f97316;">Set it up here →</a></p>
+    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The Seasonal Campaign template automates exactly this, your past customer list gets a message every March and September without you touching it. <a href="https://hvacautomate.com/templates/seasonal-campaign" style="color:#f97316;">Set it up here →</a></p>
   </div>
   <div class="footer"><p>© 2025 HVACAutomate · hvacautomate.com · <a href="{{unsubscribe}}" style="color:rgba(255,255,255,0.35);">Unsubscribe</a></p></div>
 </div>
@@ -131,7 +131,7 @@ export const sequence = [
     <p>Not because his customers were unhappy. Because nobody ever asked them.</p>
     <p>After every job, Mike and his techs moved on to the next one. The customer was satisfied. The job was closed. The review never came.</p>
     <p>Meanwhile, a competitor with a newer company and half the experience had 340 reviews and showed up first in every Google search.</p>
-    <p>Mike started using an automated review request — triggered 20 minutes after job close, sent via SMS with a direct link to his Google profile.</p>
+    <p>Mike started using an automated review request, triggered 20 minutes after job close, sent via SMS with a direct link to his Google profile.</p>
     <p>Four months later: 89 reviews. Showing up in searches he'd never ranked for before. Averaging 6 more inbound calls per week.</p>
     <p>He didn't get better at HVAC. He just stopped leaving the ask on the table.</p>
     <p>If you want to set up the same thing, I'll show you exactly how.</p>
@@ -182,7 +182,7 @@ export const sequence = [
     <p>"I used to think I'd need a VA or an operations manager to handle all this," she told me. "Turns out I just needed the right automations."</p>
     <p>HVACAutomate is running a 14-day free trial right now. No credit card.</p>
     <a href="https://hvacautomate.com/#pricing" class="cta-btn">Start Your Free Trial →</a>
-    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The trial starts with all 5 templates from your audit — pre-built, ready to connect to your existing tools. Most people are live the same day they sign up.</p>
+    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The trial starts with all 5 templates from your audit, pre-built, ready to connect to your existing tools. Most people are live the same day they sign up.</p>
   </div>
   <div class="footer"><p>© 2025 HVACAutomate · hvacautomate.com · <a href="{{unsubscribe}}" style="color:rgba(255,255,255,0.35);">Unsubscribe</a></p></div>
 </div>
@@ -222,7 +222,7 @@ export const sequence = [
     <p>HVACAutomate's 14-day free trial closes Friday.</p>
     <p>Here's what you get during the trial:</p>
     <div class="value-box">
-      <p>All 5 templates from your audit — appointment reminders, review requests, lead response, estimate follow-up, seasonal campaign — fully set up and running in your business. If you run 5 jobs in those 14 days, you'll have real data on what automated follow-up does for your show rate and review count.</p>
+      <p>All 5 templates from your audit, appointment reminders, review requests, lead response, estimate follow-up, seasonal campaign, fully set up and running in your business. If you run 5 jobs in those 14 days, you'll have real data on what automated follow-up does for your show rate and review count.</p>
     </div>
     <p>If it doesn't pay for itself, cancel. No charge.</p>
     <p>The math is simple. One recovered no-show pays for 5 months of HVACAutomate. One review request that turns into a referral pays for the year.</p>

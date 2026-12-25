@@ -15,9 +15,9 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'What is an AI receptionist for HVAC?', acceptedAnswer: { '@type': 'Answer', text: 'An AI receptionist for HVAC is software that answers calls when your team is unavailable — nights, weekends, peak season overflow — qualifies the job type, captures customer details, and creates a ticket or books an appointment automatically.' } },
-    { '@type': 'Question', name: 'Does the AI receptionist replace my office staff?', acceptedAnswer: { '@type': 'Answer', text: 'No. It handles the calls your staff cannot get to — missed calls, after-hours calls, and overflow when everyone is busy. Your team stays focused on the jobs and customers who need live attention.' } },
-    { '@type': 'Question', name: 'What happens when the AI answers a call?', acceptedAnswer: { '@type': 'Answer', text: 'The AI identifies the job type (AC repair, furnace repair, install quote, maintenance, emergency), captures the customer name, address, service type, urgency, preferred time, and callback number — then summarizes the intake and routes it to your CRM or on-call dispatcher.' } },
+    { '@type': 'Question', name: 'What is an AI receptionist for HVAC?', acceptedAnswer: { '@type': 'Answer', text: 'An AI receptionist for HVAC is software that answers calls when your team is unavailable, nights, weekends, peak season overflow, qualifies the job type, captures customer details, and creates a ticket or books an appointment automatically.' } },
+    { '@type': 'Question', name: 'Does the AI receptionist replace my office staff?', acceptedAnswer: { '@type': 'Answer', text: 'No. It handles the calls your staff cannot get to, missed calls, after-hours calls, and overflow when everyone is busy. Your team stays focused on the jobs and customers who need live attention.' } },
+    { '@type': 'Question', name: 'What happens when the AI answers a call?', acceptedAnswer: { '@type': 'Answer', text: 'The AI identifies the job type (AC repair, furnace repair, install quote, maintenance, emergency), captures the customer name, address, service type, urgency, preferred time, and callback number, then summarizes the intake and routes it to your CRM or on-call dispatcher.' } },
     { '@type': 'Question', name: 'Can it handle emergency calls?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The AI identifies emergency language (no heat in winter, AC out with elderly or children, carbon monoxide) and triggers an immediate escalation to your on-call tech via SMS or phone.' } },
     { '@type': 'Question', name: 'How does HVACAutomate compare to a live answering service?', acceptedAnswer: { '@type': 'Answer', text: 'A live answering service charges $200–600/month, uses generic scripts, and cannot update your CRM. HVACAutomate answers in under 10 seconds, qualifies the job, and writes the ticket automatically. See the full comparison at /vs-answering-service.' } },
   ],
@@ -25,8 +25,8 @@ const faqSchema = {
 ---
 
 <Layout
-  title="HVAC AI Receptionist | Answer Calls And Qualify Leads | HVAC Automate"
-  description="Never miss another HVAC call. HVACAutomate's AI receptionist answers missed, overflow, and after-hours calls 24/7 — qualifies the job, captures lead details, and creates the ticket automatically."
+  title="HVAC AI Receptionist | Never Lose a Job to Voicemail | HVACAutomate"
+  description="An HVAC AI receptionist that answers missed, overflow and after-hours calls 24/7, qualifies the job, captures the details and creates the ticket for you."
   canonical="https://hvacautomate.com/hvac-ai-receptionist"
   schema={[schema, faqSchema]}
 >
@@ -36,7 +36,6 @@ const faqSchema = {
   <div class="nav-inner">
     <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
     <div style="display:flex;gap:20px;align-items:center;">
-      <a href="tel:8000000000" style="font-weight:700;font-size:0.95rem;color:#fff;text-decoration:none;">(800) 000-0000</a>
       <a href="/trial" class="btn btn-primary" style="font-size:0.88rem;padding:8px 20px;">Start Free Trial</a>
     </div>
   </div>
@@ -49,14 +48,14 @@ const faqSchema = {
     <div style="max-width:760px;margin:0 auto;text-align:center;">
       <p class="section-label section-label--white">AI Receptionist for HVAC</p>
       <h1 style="color:var(--white);margin-bottom:20px;">
-        HVAC AI Receptionist — your phone gets answered<br/>
-        <span class="highlight">every time, automatically, 24/7.</span>
+        HVAC AI receptionist<br/>
+        <span class="highlight">Your phone gets answered, 24/7</span>
       </h1>
       <p style="color:rgba(255,255,255,0.72);font-size:clamp(1rem,2.5vw,1.2rem);max-width:54ch;margin:0 auto 36px;line-height:1.7;">
-        HVACAutomate's HVAC AI receptionist handles missed, overflow, and after-hours calls — qualifying each job, capturing every lead, and creating the CRM ticket automatically so no call ever dies in voicemail again.
+        An HVAC AI receptionist from HVACAutomate handles missed, overflow, and after-hours calls. It qualifies each job, captures every lead, and creates the CRM ticket automatically, so calls stop dying in voicemail.
       </p>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-        <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial — 14 Days Free</a>
+        <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial, 14 Days Free</a>
         <a href="#how-it-works" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">See How It Works</a>
       </div>
       <div style="display:flex;gap:24px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
@@ -102,11 +101,11 @@ const faqSchema = {
       <h2 style="margin-bottom:48px;">What happens when the AI answers</h2>
       <div style="display:flex;flex-direction:column;gap:0;">
         {[
-          { step: '01', title: 'Call comes in — you or your team can\'t answer', body: 'Whether it\'s an after-hours call, an overflow call during a busy stretch, or a missed call when everyone is on a job — HVACAutomate picks it up.' },
+          { step: '01', title: 'Call comes in, you or your team can\'t answer', body: 'Whether it\'s an after-hours call, an overflow call during a busy stretch, or a missed call when everyone is on a job, HVACAutomate picks it up.' },
           { step: '02', title: 'AI identifies the job type and urgency', body: 'It asks the right questions: Is this a repair, install quote, maintenance, or emergency? Is there no heat or no AC right now? Are there vulnerable people in the home?' },
-          { step: '03', title: 'Lead details captured automatically', body: 'Name, address, service type, urgency level, preferred appointment time, and callback number — all collected, structured, and recorded.' },
+          { step: '03', title: 'Lead details captured automatically', body: 'Name, address, service type, urgency level, preferred appointment time, and callback number, all collected, structured, and recorded.' },
           { step: '04', title: 'Ticket written and routed to your team', body: 'A clean summary is sent to your CRM, dispatcher, or on-call phone via SMS. Emergency jobs trigger an immediate escalation alert. Non-emergency jobs queue for morning callback.' },
-          { step: '05', title: 'Confirmation sent to the customer', body: 'The caller gets an SMS confirmation within seconds — their info was received, someone will follow up, and here\'s what to expect. No dead air. No uncertainty.' },
+          { step: '05', title: 'Confirmation sent to the customer', body: 'The caller gets an SMS confirmation within seconds, their info was received, someone will follow up, and here\'s what to expect. No dead air. No uncertainty.' },
         ].map((s, i) => (
           <div style={`display:flex;gap:32px;padding:32px 0;${i > 0 ? 'border-top:1px solid var(--border);' : ''}`}>
             <div style="flex-shrink:0;width:48px;height:48px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;">
@@ -128,7 +127,7 @@ const faqSchema = {
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
       <p class="section-label">What's Included</p>
-      <h2 style="margin-bottom:48px;">Everything your front desk handles — automated</h2>
+      <h2 style="margin-bottom:48px;">Everything your front desk handles, automated</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
         {[
           { icon: '📞', title: 'Missed Call Answering', body: 'Picks up calls you couldn\'t get to and captures every lead before they hang up.' },
@@ -155,7 +154,7 @@ const faqSchema = {
     <div style="max-width:700px;margin:0 auto;">
       <p class="section-label">Why Not Just Use an Answering Service?</p>
       <h2 style="margin-bottom:16px;">Traditional answering services have a ceiling</h2>
-      <p style="color:var(--muted);margin-bottom:32px;font-size:1.05rem;">A live answering service reads from a script and emails you a PDF. HVACAutomate qualifies the job, writes the CRM ticket, sends the customer a confirmation, and escalates emergencies — in under 60 seconds.</p>
+      <p style="color:var(--muted);margin-bottom:32px;font-size:1.05rem;">A live answering service reads from a script and emails you a PDF. HVACAutomate qualifies the job, writes the CRM ticket, sends the customer a confirmation, and escalates emergencies, in under 60 seconds.</p>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:0.92rem;">
           <thead>
@@ -168,7 +167,7 @@ const faqSchema = {
           <tbody>
             {[
               ['Answers in under 10 seconds', '✓', '✗ (hold time varies)'],
-              ['Works 24/7/365', '✓', 'Most — but with shift gaps'],
+              ['Works 24/7/365', '✓', 'Most, but with shift gaps'],
               ['Writes CRM ticket automatically', '✓', '✗ (email PDF only)'],
               ['Emergency escalation via SMS', '✓', '✗ (they call you)'],
               ['Sends customer SMS confirmation', '✓', '✗'],
@@ -197,9 +196,9 @@ const faqSchema = {
       <h2 style="margin-bottom:40px;">Common questions</h2>
       <div style="display:flex;flex-direction:column;gap:2px;">
         {[
-          { q: 'What is an AI receptionist for HVAC?', a: 'An AI receptionist for HVAC is software that answers calls when your team is unavailable — nights, weekends, peak season overflow — qualifies the job type, captures customer details, and creates a ticket or books an appointment automatically.' },
-          { q: 'Does the AI receptionist replace my office staff?', a: 'No. It handles the calls your staff cannot get to — missed calls, after-hours calls, and overflow when everyone is busy. Your team stays focused on the jobs and customers who need live attention.' },
-          { q: 'What happens when the AI answers a call?', a: 'It identifies the job type (AC repair, furnace repair, install quote, maintenance, emergency), captures the customer name, address, service type, urgency, preferred time, and callback number — then summarizes the intake and routes it to your CRM or on-call dispatcher.' },
+          { q: 'What is an AI receptionist for HVAC?', a: 'An AI receptionist for HVAC is software that answers calls when your team is unavailable, nights, weekends, peak season overflow, qualifies the job type, captures customer details, and creates a ticket or books an appointment automatically.' },
+          { q: 'Does the AI receptionist replace my office staff?', a: 'No. It handles the calls your staff cannot get to, missed calls, after-hours calls, and overflow when everyone is busy. Your team stays focused on the jobs and customers who need live attention.' },
+          { q: 'What happens when the AI answers a call?', a: 'It identifies the job type (AC repair, furnace repair, install quote, maintenance, emergency), captures the customer name, address, service type, urgency, preferred time, and callback number, then summarizes the intake and routes it to your CRM or on-call dispatcher.' },
           { q: 'Can it handle emergency calls?', a: 'Yes. The AI identifies emergency language (no heat in winter, AC out with elderly or children, carbon monoxide) and triggers an immediate escalation to your on-call tech via SMS or phone.' },
           { q: 'How does HVACAutomate compare to a live answering service?', a: 'A live answering service charges $200–600/month, uses generic scripts, and cannot update your CRM. HVACAutomate answers in under 10 seconds, qualifies the job, and writes the ticket automatically.' },
         ].map(({ q, a }) => (
@@ -223,7 +222,7 @@ const faqSchema = {
       <p style="color:rgba(255,255,255,0.7);margin-bottom:36px;font-size:1.05rem;line-height:1.7;">
         Every missed HVAC call is a job your competitor might book. Start your 14-day free trial and let the AI handle the phones.
       </p>
-      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial — No Credit Card</a>
+      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial, No Credit Card</a>
     </div>
   </div>
 </section>

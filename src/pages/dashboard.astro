@@ -1,15 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Static page — auth is checked client-side via /api/me on page load
+// Static page, auth is checked client-side via /api/me on page load
 // member/tier are populated by JS after auth check
-const tier = 'starter'; // placeholder — overridden by JS
+const tier = 'starter'; // placeholder, overridden by JS
 
-// Template library — all 5 core + Pro extras
+// Template library, all 5 core + Pro extras
 const templates = [
   {
     id: 'lead-response',
-    title: 'Lead Response — 60 Seconds',
+    title: 'Lead Response, 60 Seconds',
     category: 'Lead Generation',
     icon: '⚡',
     description: 'Auto-reply to every new inbound lead in under 60 seconds. Works while you\'re on a job, after hours, and on weekends.',
@@ -36,7 +36,7 @@ const templates = [
     title: 'Post-Job Review Request',
     category: 'Reputation',
     icon: '⭐',
-    description: 'Triggers 20 minutes after job close — the peak satisfaction moment. Direct link to your Google profile.',
+    description: 'Triggers 20 minutes after job close, the peak satisfaction moment. Direct link to your Google profile.',
     impact: 'Average 3× more reviews per month',
     time: '15 min setup',
     tiers: ['starter','pro','agency'],
@@ -117,7 +117,8 @@ const categoryColors: Record<string,string> = {
 };
 ---
 <Layout
-  title="Dashboard — HVACAutomate"
+  title="Dashboard | HVACAutomate"
+  noindex
   description="Your HVAC automation template library."
 >
 
@@ -163,7 +164,7 @@ const categoryColors: Record<string,string> = {
     <div style="background:var(--primary);border-radius:16px;padding:28px 32px;margin-bottom:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
       <div>
         <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Recommended first template</p>
-        <h3 style="color:#fff;margin-bottom:4px;">Start with Lead Response — 60 Seconds</h3>
+        <h3 style="color:#fff;margin-bottom:4px;">Start with Lead Response, 60 Seconds</h3>
         <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;">15 minutes to set up. Starts recovering leads immediately.</p>
       </div>
       <a href="#lead-response" class="btn btn-primary">Set It Up →</a>
@@ -298,7 +299,7 @@ const categoryColors: Record<string,string> = {
     const dashName = document.getElementById('dash-name');
     if (navEmail) navEmail.textContent = user.email;
     if (navTier)  {
-      navTier.textContent = user.trial ? `Trial — ${user.tier}` : user.tier;
+      navTier.textContent = user.trial ? `Trial, ${user.tier}` : user.tier;
       if (user.trial) {
         navTier.style.background = 'rgba(249,115,22,0.25)';
         navTier.style.border     = '1px solid rgba(249,115,22,0.5)';

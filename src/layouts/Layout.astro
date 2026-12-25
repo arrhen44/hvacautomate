@@ -4,8 +4,9 @@ interface Props {
   description: string;
   canonical?: string;
   schema?: object | object[];
+  noindex?: boolean;
 }
-const { title, description, canonical = 'https://hvacautomate.com', schema } = Astro.props;
+const { title, description, canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), 'https://hvacautomate.com').href, schema, noindex = false } = Astro.props;
 
 const siteSchema = [
   {
@@ -14,7 +15,7 @@ const siteSchema = [
     '@id': 'https://hvacautomate.com/#organization',
     name: 'HVACAutomate',
     url: 'https://hvacautomate.com',
-    logo: 'https://hvacautomate.com/logo.png',
+    logo: 'https://hvacautomate.com/favicon.svg',
     description: 'HVACAutomate provides a 24/7 AI front desk and revenue recovery system for HVAC companies.',
     foundingDate: '2025',
     contactPoint: {
@@ -22,7 +23,6 @@ const siteSchema = [
       email: 'hello@hvacautomate.com',
       contactType: 'customer support'
     },
-    sameAs: ['https://hvacautomate.com']
   },
   {
     '@context': 'https://schema.org',
@@ -96,7 +96,7 @@ const allSchema = schema
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -112,13 +112,6 @@ const allSchema = schema
   <meta name="twitter:description" content={description} />
   <meta name="twitter:site" content="@hvacautomate" />
 
-  <meta name="googlebot" content="index, follow" />
-  <meta name="bingbot" content="index, follow" />
-  <meta name="CCBot" content="index, follow" />
-  <meta name="GPTBot" content="index, follow" />
-  <meta name="anthropic-ai" content="index, follow" />
-  <meta name="Google-Extended" content="index, follow" />
-  <meta name="PerplexityBot" content="index, follow" />
 
   <title>{title}</title>
   <script type="application/ld+json" set:html={JSON.stringify(allSchema)} />

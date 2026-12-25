@@ -4,8 +4,9 @@ const isError  = Astro.url.searchParams.get('error') === '1';
 const isTrial  = Astro.url.searchParams.get('trial') === '1';
 ---
 <Layout
-  title="Check Your Inbox — HVACAutomate"
+  title="Check Your Inbox | HVACAutomate"
   description="Your HVAC Revenue Leak Audit is on its way."
+  noindex
 >
 
 <nav>
@@ -31,12 +32,12 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
 
         <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;">You're in</p>
 
-        <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;">Check your inbox — the audit is on its way.</h1>
+        <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;">Check your inbox, the audit is on its way.</h1>
 
         <p style="color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.75; font-size: 1.05rem;">
           {isTrial
-            ? 'Your trial access link is on its way. Check your inbox — it should arrive in under a minute. Click the link to open your dashboard and get your first automation running today.'
-            : 'Your HVAC Revenue Leak Audit and 5 copy-paste templates are heading to your inbox right now. Start with Section 1 — it takes 10 minutes and can be running tonight.'
+            ? 'Your trial access link is on its way. Check your inbox, it should arrive in under a minute. Click the link to open your dashboard and get your first automation running today.'
+            : 'Your HVAC Revenue Leak Audit and 5 copy-paste templates are heading to your inbox right now. Start with Section 1, it takes 10 minutes and can be running tonight.'
           }
         </p>
 
@@ -44,13 +45,13 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
           {isTrial ? (
             <div>
               <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Start here while you wait</p>
-              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px;">Once your email arrives, start with the <strong style="color: var(--accent);">Lead Response template</strong> — 15 minutes to set up, starts recovering leads the same day.</p>
+              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px;">Once your email arrives, start with the <strong style="color: var(--accent);">Lead Response template</strong>, 15 minutes to set up, starts recovering leads the same day.</p>
               <p style="color: rgba(255,255,255,0.7); font-size: 0.82rem; margin: 0;">14-day free trial · No credit card · We'll remind you before it ends</p>
             </div>
           ) : (
             <div>
               <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Want full dashboard access?</p>
-              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px;">Start a free 14-day trial — no credit card, instant access to all 5 templates.</p>
+              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px;">Start a free 14-day trial, no credit card, instant access to all 5 templates.</p>
               <a href="/trial" style="display: flex; align-items: center; justify-content: space-between; background: var(--accent-fill); color: var(--white); padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; margin-bottom: 10px;">
                 <span>Start Free 14-Day Trial</span>
                 <span>→</span>

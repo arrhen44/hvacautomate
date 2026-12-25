@@ -7,7 +7,7 @@ const schema = {
   name: 'HVACAutomate Missed Call Text Back',
   applicationCategory: 'BusinessApplication',
   url: 'https://hvacautomate.com/hvac-missed-call-text-back',
-  description: 'HVAC missed call text back automation. Sends an automatic SMS to every missed caller within 60 seconds — recovers leads before they book with a competitor.',
+  description: 'HVAC missed call text back automation. Sends an automatic SMS to every missed caller within 60 seconds, recovers leads before they book with a competitor.',
   offers: { '@type': 'Offer', price: '497', priceCurrency: 'USD' },
 };
 
@@ -15,18 +15,18 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'What is HVAC missed call text back?', acceptedAnswer: { '@type': 'Answer', text: 'Missed call text back is an automated SMS sent to every caller you miss — within 60 seconds of the missed call. It tells the customer you saw their call, you\'re getting back to them, and gives them a way to reach you or book online immediately.' } },
-    { '@type': 'Question', name: 'How fast does the text go out?', acceptedAnswer: { '@type': 'Answer', text: 'Within 60 seconds of the missed call. The window to recover a hot HVAC lead is under 5 minutes — after that, they\'ve already called the next company.' } },
+    { '@type': 'Question', name: 'What is HVAC missed call text back?', acceptedAnswer: { '@type': 'Answer', text: 'Missed call text back is an automated SMS sent to every caller you miss, within 60 seconds of the missed call. It tells the customer you saw their call, you\'re getting back to them, and gives them a way to reach you or book online immediately.' } },
+    { '@type': 'Question', name: 'How fast does the text go out?', acceptedAnswer: { '@type': 'Answer', text: 'Within 60 seconds of the missed call. The window to recover a hot HVAC lead is under 5 minutes, after that, they\'ve already called the next company.' } },
     { '@type': 'Question', name: 'Can I customize the message?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. You can set your own message text, include your booking link, add emergency routing instructions, and set different messages for business hours vs. after hours.' } },
     { '@type': 'Question', name: 'Does this work with my current phone system?', acceptedAnswer: { '@type': 'Answer', text: 'HVACAutomate works with most business phone systems and VoIP providers. Setup takes under 30 minutes.' } },
-    { '@type': 'Question', name: 'What happens if the customer responds to the text?', acceptedAnswer: { '@type': 'Answer', text: 'Their reply goes to your HVACAutomate inbox. You can respond manually or let the AI handle basic qualification questions — job type, address, urgency — before routing to your team.' } },
+    { '@type': 'Question', name: 'What happens if the customer responds to the text?', acceptedAnswer: { '@type': 'Answer', text: 'Their reply goes to your HVACAutomate inbox. You can respond manually or let the AI handle basic qualification questions, job type, address, urgency, before routing to your team.' } },
   ],
 };
 ---
 
 <Layout
-  title="HVAC Missed Call Text Back | Instant Response For New Leads | HVAC Automate"
-  description="Send an automatic SMS to every missed HVAC call within 60 seconds. HVACAutomate's missed call text back recovers hot leads before they book with your competitor."
+  title="HVAC Missed Call Text Back | Reply Before They Call a Competitor | HVACAutomate"
+  description="HVAC missed call text back sends an automatic text to every missed caller within 60 seconds, so hot leads hear from you before they book someone else."
   canonical="https://hvacautomate.com/hvac-missed-call-text-back"
   schema={[schema, faqSchema]}
 >
@@ -35,7 +35,6 @@ const faqSchema = {
   <div class="nav-inner">
     <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
     <div style="display:flex;gap:20px;align-items:center;">
-      <a href="tel:8000000000" style="font-weight:700;font-size:0.95rem;color:#fff;text-decoration:none;">(800) 000-0000</a>
       <a href="/trial" class="btn btn-primary" style="font-size:0.88rem;padding:8px 20px;">Start Free Trial</a>
     </div>
   </div>
@@ -48,11 +47,11 @@ const faqSchema = {
     <div style="max-width:760px;margin:0 auto;text-align:center;">
       <p class="section-label section-label--white">HVAC Missed Call Text Back</p>
       <h1 style="color:var(--white);margin-bottom:20px;">
-        HVAC missed call text back — every missed caller<br/>
-        <span class="highlight">gets a response in under 60 seconds.</span>
+        HVAC missed call text back<br/>
+        <span class="highlight">A reply in under 60 seconds</span>
       </h1>
       <p style="color:rgba(255,255,255,0.72);font-size:clamp(1rem,2.5vw,1.2rem);max-width:54ch;margin:0 auto 36px;line-height:1.7;">
-        HVAC missed call text back from HVACAutomate fires an automatic SMS to every missed caller within 60 seconds — before they hang up and call your competitor.
+        HVAC missed call text back from HVACAutomate sends an automatic SMS to every missed caller within 60 seconds, before they move on and call your competitor.
       </p>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
         <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial</a>
@@ -90,8 +89,8 @@ const faqSchema = {
         <div>
           {[
             { step: '1', t: 'Call comes in', b: 'You or your team is on a job, on another call, or it\'s 9pm on a Saturday.' },
-            { step: '2', t: 'Call goes unanswered', b: 'The caller gets voicemail — or just hangs up. Without a text back, they call the next number.' },
-            { step: '3', t: 'HVACAutomate fires an SMS', b: 'Within 60 seconds, the caller gets a personal-feeling text: "Hi, this is [Your Company]. We just missed your call — what can we help you with?"' },
+            { step: '2', t: 'Call goes unanswered', b: 'The caller gets voicemail, or just hangs up. Without a text back, they call the next number.' },
+            { step: '3', t: 'HVACAutomate fires an SMS', b: 'Within 60 seconds, the caller gets a personal-feeling text: "Hi, this is [Your Company]. We just missed your call, what can we help you with?"' },
             { step: '4', t: 'Conversation starts', b: 'They reply with their issue. Your AI handles basic qualification or routes the conversation to your team.' },
           ].map((s, i) => (
             <div style={`display:flex;gap:16px;padding:20px 0;${i > 0 ? 'border-top:1px solid var(--border);' : ''}`}>
@@ -110,7 +109,7 @@ const faqSchema = {
           <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:20px;">Example SMS</p>
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div style="background:#e2e8f0;border-radius:18px 18px 18px 4px;padding:14px 18px;max-width:85%;font-size:0.9rem;line-height:1.55;color:var(--text);">
-              Hi, this is Thompson H&C — we just missed your call. What can we help you with today? 👍
+              Hi, this is Thompson H&C, we just missed your call. What can we help you with today? 👍
             </div>
             <div style="text-align:right;">
               <div style="background:var(--accent-fill);border-radius:18px 18px 4px 18px;padding:14px 18px;max-width:75%;font-size:0.9rem;line-height:1.55;color:var(--white);display:inline-block;text-align:left;">
@@ -118,7 +117,7 @@ const faqSchema = {
               </div>
             </div>
             <div style="background:#e2e8f0;border-radius:18px 18px 18px 4px;padding:14px 18px;max-width:85%;font-size:0.9rem;line-height:1.55;color:var(--text);">
-              Got it — that's an urgent situation. Can I get your address and I'll flag this for our on-call tech right now?
+              Got it, that's an urgent situation. Can I get your address and I'll flag this for our on-call tech right now?
             </div>
           </div>
         </div>
@@ -135,10 +134,10 @@ const faqSchema = {
       <h2 style="margin-bottom:40px;">Texts that feel personal, not robotic</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
         {[
-          { label: 'Standard missed call', msg: '"Hi, this is [Company Name] — we just missed your call. What can we help you with? Reply here or call us back at [number]."' },
-          { label: 'After-hours call', msg: '"Hi, this is [Company Name]. We\'re currently closed but saw your call. We open at 8am — reply here or we\'ll call you first thing in the morning."' },
-          { label: 'Emergency (detected keywords)', msg: '"Hi, this is [Company Name]. We saw your call and this sounds urgent. I\'m flagging this for our on-call tech now — what\'s the issue and your address?"' },
-          { label: 'Booking link included', msg: '"Hi, this is [Company Name] — we just missed your call. You can book a time online at [link] or reply here and we\'ll get back to you ASAP."' },
+          { label: 'Standard missed call', msg: '"Hi, this is [Company Name], we just missed your call. What can we help you with? Reply here or call us back at [number]."' },
+          { label: 'After-hours call', msg: '"Hi, this is [Company Name]. We\'re currently closed but saw your call. We open at 8am, reply here or we\'ll call you first thing in the morning."' },
+          { label: 'Emergency (detected keywords)', msg: '"Hi, this is [Company Name]. We saw your call and this sounds urgent. I\'m flagging this for our on-call tech now, what\'s the issue and your address?"' },
+          { label: 'Booking link included', msg: '"Hi, this is [Company Name], we just missed your call. You can book a time online at [link] or reply here and we\'ll get back to you ASAP."' },
         ].map(t => (
           <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;">
             <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:10px;">{t.label}</p>
@@ -159,10 +158,10 @@ const faqSchema = {
       <h2 style="margin-bottom:40px;">Common questions</h2>
       <div style="display:flex;flex-direction:column;gap:8px;">
         {[
-          { q: 'What is HVAC missed call text back?', a: 'Missed call text back is an automated SMS sent to every caller you miss — within 60 seconds of the missed call. It tells the customer you saw their call, you\'re getting back to them, and gives them a way to reach you or book online immediately.' },
-          { q: 'How fast does the text go out?', a: 'Within 60 seconds of the missed call. The window to recover a hot HVAC lead is under 5 minutes — after that, they\'ve already called the next company.' },
+          { q: 'What is HVAC missed call text back?', a: 'Missed call text back is an automated SMS sent to every caller you miss, within 60 seconds of the missed call. It tells the customer you saw their call, you\'re getting back to them, and gives them a way to reach you or book online immediately.' },
+          { q: 'How fast does the text go out?', a: 'Within 60 seconds of the missed call. The window to recover a hot HVAC lead is under 5 minutes, after that, they\'ve already called the next company.' },
           { q: 'Can I customize the message?', a: 'Yes. You can set your own message text, include your booking link, add emergency routing instructions, and set different messages for business hours vs. after hours.' },
-          { q: 'What happens if the customer responds to the text?', a: 'Their reply goes to your HVACAutomate inbox. You can respond manually or let the AI handle basic qualification questions — job type, address, urgency — before routing to your team.' },
+          { q: 'What happens if the customer responds to the text?', a: 'Their reply goes to your HVACAutomate inbox. You can respond manually or let the AI handle basic qualification questions, job type, address, urgency, before routing to your team.' },
         ].map(({ q, a }) => (
           <details style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
             <summary style="cursor:pointer;padding:18px 20px;font-weight:700;font-size:0.97rem;list-style:none;display:flex;justify-content:space-between;align-items:center;">
@@ -182,7 +181,7 @@ const faqSchema = {
     <div style="max-width:580px;margin:0 auto;">
       <h2 style="color:var(--white);margin-bottom:16px;">Your next missed call is happening right now</h2>
       <p style="color:rgba(255,255,255,0.7);margin-bottom:36px;">Start your free trial and turn every missed call into a conversation before they hang up.</p>
-      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial — 14 Days Free</a>
+      <a href="/trial" class="btn btn-primary btn-lg">Start Free Trial, 14 Days Free</a>
       <p style="margin-top:12px;color:rgba(255,255,255,0.7);font-size:0.8rem;">No credit card · Cancel anytime</p>
     </div>
   </div>
