@@ -13,13 +13,13 @@ const t: Template | undefined = getTemplate(id);
 if (!t) return Astro.redirect('/dashboard');
 
 const categoryColors: Record<string,string> = {
-  'Lead Generation': '#f97316',
-  'Operations':      '#3b82f6',
-  'Reputation':      '#f59e0b',
-  'Sales':           '#10b981',
-  'Revenue':         '#8b5cf6',
+  'Lead Generation': '#fdba74',
+  'Operations':      '#93c5fd',
+  'Reputation':      '#fcd34d',
+  'Sales':           '#6ee7b7',
+  'Revenue':         '#c4b5fd',
 };
-const catColor = categoryColors[t.category] || '#f97316';
+const catColor = categoryColors[t.category] || '#fdba74';
 
 const tierLabel: Record<string,string> = {
   starter: 'Starter, Pro & Agency',
@@ -45,7 +45,7 @@ const howToSchema = {
     "position": i + 1,
     "name": step.title,
     "text": step.detail,
-    ...(step.tip ? { "tip": { "@type": "HowToTip", "text": step.tip } } : {})
+    ...(step.tip ? { "itemListElement": { "@type": "HowToTip", "text": step.tip } } : {})
   }))
 };
 ---
@@ -117,7 +117,7 @@ const howToSchema = {
         <a
           href={zapierUrl}
           target="_blank" rel="noopener"
-          style="display:inline-flex;align-items:center;gap:8px;background:#ff4a00;color:#fff;padding:10px 18px;border-radius:8px;font-size:0.85rem;font-weight:700;text-decoration:none;"
+          style="display:inline-flex;align-items:center;gap:8px;background:#c93a00;color:#fff;padding:10px 18px;border-radius:8px;font-size:0.85rem;font-weight:700;text-decoration:none;"
         >
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
           Build in Zapier

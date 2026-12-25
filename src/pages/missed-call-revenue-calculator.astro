@@ -8,6 +8,7 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   url: 'https://hvacautomate.com/missed-call-revenue-calculator',
   description: 'Free calculator that shows HVAC companies exactly how much revenue they\'re losing to missed calls every month.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 ---
 
@@ -27,6 +28,7 @@ const schema = {
   </div>
 </nav>
 
+<main>
 <!-- ── HERO ── -->
 <section class="section--dark" style="padding:clamp(4rem,8vw,6rem) 0 clamp(3rem,6vw,4rem);">
   <div class="container">
@@ -122,19 +124,19 @@ const schema = {
           </div>
 
           <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius-xl);padding:24px;">
-            <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#16a34a;margin-bottom:16px;">With HVACAutomate</p>
+            <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#15803d;margin-bottom:16px;">With HVACAutomate</p>
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #bbf7d0;">
                 <span style="font-size:0.88rem;color:#166534;">Calls recovered/mo</span>
-                <span id="res_recovered_mo" style="font-weight:800;font-size:1rem;color:#16a34a;">0</span>
+                <span id="res_recovered_mo" style="font-weight:800;font-size:1rem;color:#15803d;">0</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #bbf7d0;">
                 <span style="font-size:0.88rem;color:#166534;">Revenue recovered/mo</span>
-                <span id="res_recovered_rev" style="font-weight:800;font-size:1.1rem;color:#16a34a;">$0</span>
+                <span id="res_recovered_rev" style="font-weight:800;font-size:1.1rem;color:#15803d;">$0</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:0.88rem;color:#166534;">ROI on $497/mo plan</span>
-                <span id="res_roi" style="font-weight:900;font-size:1.2rem;color:#16a34a;">0×</span>
+                <span id="res_roi" style="font-weight:900;font-size:1.2rem;color:#15803d;">0×</span>
               </div>
             </div>
           </div>
@@ -191,6 +193,7 @@ const schema = {
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="footer-inner">

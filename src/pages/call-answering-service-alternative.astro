@@ -8,6 +8,7 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   url: 'https://hvacautomate.com/call-answering-service-alternative',
   description: 'A better alternative to HVAC call answering services. HVACAutomate answers calls in under 10 seconds, qualifies the job, writes the CRM ticket, and escalates emergencies — for less than most answering services charge.',
+  offers: { '@type': 'Offer', price: '1500', priceCurrency: 'USD' },
 };
 
 const faqSchema = {
@@ -38,6 +39,7 @@ const faqSchema = {
   </div>
 </nav>
 
+<main>
 <!-- ── HERO ── -->
 <section class="section--dark" style="padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);">
   <div class="container">
@@ -115,7 +117,7 @@ const faqSchema = {
             ].map(([feat, a, b], i) => (
               <tr style={`border-bottom:1px solid var(--border);${i % 2 === 1 ? 'background:var(--surface);' : 'background:var(--white);'}`}>
                 <td style="padding:13px 16px;color:var(--text);font-weight:500;">{feat}</td>
-                <td style="padding:13px 16px;text-align:center;color:#16a34a;font-weight:700;">{a}</td>
+                <td style="padding:13px 16px;text-align:center;color:#15803d;font-weight:700;">{a}</td>
                 <td style="padding:13px 16px;text-align:center;color:var(--muted);">{b}</td>
               </tr>
             ))}
@@ -161,6 +163,7 @@ const faqSchema = {
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="footer-inner">

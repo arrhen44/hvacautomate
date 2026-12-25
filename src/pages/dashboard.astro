@@ -109,7 +109,7 @@ const accessible = templates.filter(t => t.tiers.includes(tier));
 const locked      = templates.filter(t => !t.tiers.includes(tier));
 
 const categoryColors: Record<string,string> = {
-  'Lead Generation': '#f97316',
+  'Lead Generation': '#c2410c',
   'Operations':      '#3b82f6',
   'Reputation':      '#f59e0b',
   'Sales':           '#10b981',
@@ -126,9 +126,9 @@ const categoryColors: Record<string,string> = {
     <a href="/" class="nav-logo">HVAC<span>Automate</span></a>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
       <span id="nav-email" style="font-size:0.8rem;color:rgba(255,255,255,0.5);"></span>
-      <span id="nav-tier" style="background:var(--accent);color:#fff;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;"></span>
+      <span id="nav-tier" style="background:var(--accent-fill);color:#fff;padding:3px 10px;border-radius:99px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;"></span>
       <form method="POST" action="/api/auth/logout" style="margin:0;">
-        <button type="submit" style="background:none;border:none;color:rgba(255,255,255,0.35);font-size:0.78rem;cursor:pointer;padding:4px 8px;border-radius:4px;">Log out</button>
+        <button type="submit" style="background:none;border:none;color:rgba(255,255,255,0.7);font-size:0.78rem;cursor:pointer;padding:4px 8px;border-radius:4px;">Log out</button>
       </form>
     </div>
   </div>
