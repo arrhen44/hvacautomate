@@ -31,7 +31,6 @@ const schema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,6rem) 0 clamp(3rem,5vw,4rem);">
   <div class="container">
     <div style="max-width:720px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">Best HVAC Automation Software</p>
       <h1 style="color:var(--white);margin-bottom:16px;">
         The best HVAC automation software<br/>
         <span class="highlight">compared honestly</span>
@@ -47,19 +46,17 @@ const schema = {
 <section class="section">
   <div class="container">
     <div style="max-width:820px;margin:0 auto;">
-      <p class="section-label">What Actually Needs to Be Automated</p>
       <h2 style="margin-bottom:16px;">The 5 revenue leaks every HVAC company has</h2>
       <p style="color:var(--muted);max-width:58ch;margin-bottom:40px;font-size:1.05rem;">Before picking software, know what you're automating. The highest-ROI areas for HVAC automation are:</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
         {[
-          { n: '1', t: 'Missed call recovery', rev: 'High', icon: '📞' },
-          { n: '2', t: 'Lead follow-up speed', rev: 'High', icon: '⚡' },
-          { n: '3', t: 'Estimate follow-up', rev: 'High', icon: '💰' },
-          { n: '4', t: 'Appointment reminders', rev: 'Medium', icon: '📅' },
-          { n: '5', t: 'Review requests', rev: 'Medium', icon: '⭐' },
+          { n: '1', t: 'Missed call recovery', rev: 'High' },
+          { n: '2', t: 'Lead follow-up speed', rev: 'High' },
+          { n: '3', t: 'Estimate follow-up', rev: 'High' },
+          { n: '4', t: 'Appointment reminders', rev: 'Medium' },
+          { n: '5', t: 'Review requests', rev: 'Medium' },
         ].map(s => (
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;">
-            <div style="font-size:1.5rem;margin-bottom:8px;">{s.icon}</div>
             <p style="font-weight:800;font-size:0.92rem;margin-bottom:4px;">{s.t}</p>
             <span style={`font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:100px;${s.rev === 'High' ? 'background:#fef2f2;color:#b91c1c;' : 'background:#fef9c3;color:#854d0e;'}`}>
               {s.rev} ROI
@@ -75,14 +72,13 @@ const schema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
-      <p class="section-label">The Tools</p>
       <h2 style="margin-bottom:48px;">Best HVAC automation software in 2025</h2>
       <div style="display:flex;flex-direction:column;gap:28px;">
 
         <!-- HVACAutomate - Winner -->
         <div style="border:2px solid var(--accent);border-radius:var(--radius-xl);overflow:hidden;">
           <div style="background:var(--accent-fill);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#fff;">🏆 Best for Revenue Recovery</span>
+            <span style="font-size: 0.8125rem;font-weight:800;color:#fff;">Best for Revenue Recovery</span>
             <span style="font-size:0.78rem;font-weight:700;color:#fff;">$497/mo</span>
           </div>
           <div style="padding:28px 28px;background:var(--white);">
@@ -157,15 +153,15 @@ const schema = {
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;">
               <div>
-                <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#15803d;margin-bottom:6px;">Pros</p>
+                <p style="font-size: 0.8125rem;font-weight:700;color:#15803d;margin-bottom:6px;">Pros</p>
                 <ul style="display:flex;flex-direction:column;gap:4px;">
-                  {tool.pros.map(p => <li style="font-size:0.85rem;color:var(--muted);">✓ {p}</li>)}
+                  {tool.pros.map(p => <li style="font-size:0.85rem;color:var(--muted);">{p}</li>)}
                 </ul>
               </div>
               <div>
-                <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--red);margin-bottom:6px;">Cons</p>
+                <p style="font-size: 0.8125rem;font-weight:700;color:var(--red);margin-bottom:6px;">Cons</p>
                 <ul style="display:flex;flex-direction:column;gap:4px;">
-                  {tool.cons.map(c => <li style="font-size:0.85rem;color:var(--muted);">✗ {c}</li>)}
+                  {tool.cons.map(c => <li style="font-size:0.85rem;color:var(--muted);">{c}</li>)}
                 </ul>
               </div>
             </div>
@@ -182,19 +178,17 @@ const schema = {
 <section class="section">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;">
-      <p class="section-label">How We Evaluated</p>
       <h2 style="margin-bottom:40px;">What matters when choosing HVAC automation software</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
         {[
-          { icon: '⚡', t: 'Response speed', b: 'Does it respond to a missed call in under 60 seconds? Every minute costs conversion.' },
-          { icon: '🎯', t: 'HVAC specificity', b: 'Generic automation tools need heavy customization. HVAC-specific tools work out of the box.' },
-          { icon: '🔗', t: 'CRM integration', b: 'Does it write tickets to your existing system or create a new silo?' },
-          { icon: '💰', t: 'Flat pricing', b: 'Per-call or per-minute billing punishes you during peak HVAC season when you need it most.' },
-          { icon: '🚨', t: 'Emergency handling', b: 'HVAC emergencies happen at night. Does the tool know the difference between urgent and routine?' },
-          { icon: '📊', t: 'ROI tracking', b: 'Can you see exactly which automation touchpoints recovered revenue?' },
+          { t: 'Response speed', b: 'Does it respond to a missed call in under 60 seconds? Every minute costs conversion.' },
+          { t: 'HVAC specificity', b: 'Generic automation tools need heavy customization. HVAC-specific tools work out of the box.' },
+          { t: 'CRM integration', b: 'Does it write tickets to your existing system or create a new silo?' },
+          { t: 'Flat pricing', b: 'Per-call or per-minute billing punishes you during peak HVAC season when you need it most.' },
+          { t: 'Emergency handling', b: 'HVAC emergencies happen at night. Does the tool know the difference between urgent and routine?' },
+          { t: 'ROI tracking', b: 'Can you see exactly which automation touchpoints recovered revenue?' },
         ].map(f => (
           <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;">
-            <div style="font-size:1.6rem;margin-bottom:10px;">{f.icon}</div>
             <h3 style="margin-bottom:6px;font-size:1rem;">{f.t}</h3>
             <p style="color:var(--muted);font-size:0.88rem;line-height:1.6;">{f.b}</p>
           </div>

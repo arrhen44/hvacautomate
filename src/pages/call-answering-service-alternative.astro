@@ -44,7 +44,6 @@ const faqSchema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">HVAC Call Answering Service Alternative</p>
       <h1 style="color:var(--white);margin-bottom:20px;">
         HVAC call answering service alternative<br/>
         <span class="highlight">An AI that does more than take a message</span>
@@ -64,7 +63,6 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:800px;margin:0 auto;">
-      <p class="section-label">Why HVAC Companies Leave Answering Services</p>
       <h2 style="margin-bottom:40px;">The 5 problems with traditional answering services for HVAC</h2>
       <div style="display:flex;flex-direction:column;gap:0;">
         {[
@@ -75,7 +73,6 @@ const faqSchema = {
           { title: 'They can\'t escalate an emergency the way you need', body: 'When a homeowner says "my boiler just flooded the basement," the answering service takes a message. HVACAutomate immediately SMS\'s your on-call tech with the full intake.' },
         ].map((s, i) => (
           <div style={`display:flex;gap:20px;padding:28px 0;${i > 0 ? 'border-top:1px solid var(--border);' : ''}`}>
-            <span style="color:var(--red);font-size:1.3rem;flex-shrink:0;margin-top:2px;">✗</span>
             <div>
               <h3 style="margin-bottom:8px;font-size:1.05rem;">{s.title}</h3>
               <p style="color:var(--muted);font-size:0.93rem;line-height:1.65;">{s.body}</p>
@@ -91,7 +88,6 @@ const faqSchema = {
 <section id="comparison" class="section section--surface">
   <div class="container">
     <div style="max-width:800px;margin:0 auto;">
-      <p class="section-label">Side-by-Side Comparison</p>
       <h2 style="margin-bottom:40px;">HVACAutomate vs. traditional answering service</h2>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:0.93rem;">
@@ -105,15 +101,15 @@ const faqSchema = {
           <tbody>
             {[
               ['Response time', 'Under 10 seconds', '30–120 seconds hold'],
-              ['Qualifies job type', '✓ Always', 'Inconsistent / generic'],
-              ['Updates CRM automatically', '✓', '✗ (email PDF)'],
-              ['Emergency escalation via SMS', '✓', '✗ (calls you)'],
-              ['Sends customer confirmation SMS', '✓', '✗'],
-              ['Available 24/7/365', '✓ Always', 'Mostly, quality varies'],
+              ['Qualifies job type', 'Always', 'Inconsistent / generic'],
+              ['Updates CRM automatically', 'Yes', 'No (email PDF)'],
+              ['Emergency escalation via SMS', 'Yes', 'No (calls you)'],
+              ['Sends customer confirmation SMS', 'Yes', 'No'],
+              ['Available 24/7/365', 'Always', 'Mostly, quality varies'],
               ['Pricing', 'Flat $497/mo', '$200–600 + overage'],
-              ['No per-call fees', '✓', 'Often no'],
-              ['Seasonal / HVAC-specific scripts', '✓ Customizable', '✗ Generic'],
-              ['Works with ServiceTitan / HCP', '✓', '✗ (manual entry needed)'],
+              ['No per-call fees', 'Yes', 'Often no'],
+              ['Seasonal / HVAC-specific scripts', 'Customizable', 'Generic'],
+              ['Works with ServiceTitan / HCP', 'Yes', 'No (manual entry needed)'],
             ].map(([feat, a, b], i) => (
               <tr style={`border-bottom:1px solid var(--border);${i % 2 === 1 ? 'background:var(--surface);' : 'background:var(--white);'}`}>
                 <td style="padding:13px 16px;color:var(--text);font-weight:500;">{feat}</td>
@@ -132,7 +128,6 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:700px;margin:0 auto;">
-      <p class="section-label">FAQ</p>
       <h2 style="margin-bottom:40px;">Common questions</h2>
       <div style="display:flex;flex-direction:column;gap:8px;">
         {[

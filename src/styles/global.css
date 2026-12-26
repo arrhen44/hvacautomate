@@ -4,6 +4,7 @@
    ============================================= */
 
 :root {
+  --ck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E");
   --primary:      #0f2540;
   --primary-mid:  #1a3a5c;
   --primary-light:#1e4976;
@@ -21,9 +22,9 @@
   --radius:       8px;
   --radius-lg:    16px;
   --radius-xl:    24px;
-  --shadow:       0 4px 24px rgba(0,0,0,0.10);
-  --shadow-lg:    0 8px 48px rgba(0,0,0,0.18);
-  --shadow-xl:    0 16px 64px rgba(0,0,0,0.22);
+  --shadow:       0 1px 3px rgba(15,37,64,0.12);
+  --shadow-lg:    0 6px 18px rgba(15,37,64,0.14);
+  --shadow-xl:    0 8px 24px rgba(15,37,64,0.18);
 
   --max-w:        1120px;
   --section-v:    96px;
@@ -55,8 +56,8 @@ p  { font-size: clamp(0.95rem, 2vw, 1.05rem); line-height: 1.7; }
 
 .section-label {
   display: inline-block;
-  font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.8125rem; font-weight: 700;
+
   color: var(--accent); margin-bottom: 12px;
 }
 .section-label--white { color: rgba(255,255,255,0.92); }
@@ -140,8 +141,7 @@ p  { font-size: clamp(0.95rem, 2vw, 1.05rem); line-height: 1.7; }
 /* ---- Nav ---- */
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(15,37,64,0.97);
-  backdrop-filter: blur(12px);
+  background: var(--primary);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .nav-inner {
@@ -246,9 +246,6 @@ nav {
   background: var(--white); border-radius: var(--radius-lg);
   padding: 28px; box-shadow: var(--shadow);
 }
-.problem-card:nth-child(1) { border-top: 4px solid var(--red); }
-.problem-card:nth-child(2) { border-top: 4px solid var(--accent); }
-.problem-card:nth-child(3) { border-top: 4px solid var(--yellow); }
 .problem-icon { font-size: 2rem; margin-bottom: 12px; }
 .problem-card h3 { margin-bottom: 8px; }
 .problem-card p { color: var(--muted); font-size: 0.95rem; }
@@ -304,10 +301,10 @@ nav {
   position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
   background: var(--accent-fill); color: var(--white);
   padding: 4px 18px; border-radius: 99px;
-  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.8125rem; font-weight: 800;
   white-space: nowrap;
 }
-.pricing-name { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+.pricing-name { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
 .pricing-card--featured .pricing-name { color: rgba(255,255,255,0.6); }
 .pricing-price { font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
 .pricing-period { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
@@ -319,7 +316,7 @@ nav {
   display: flex; align-items: flex-start; gap: 10px;
   font-size: 0.9rem;
 }
-.pricing-feature::before { content: '✓'; color: var(--accent); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+.pricing-feature::before { content: ''; display: inline-block; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--ck) center / contain no-repeat; mask: var(--ck) center / contain no-repeat; color: var(--accent); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
 .pricing-card--featured .pricing-feature { color: rgba(255,255,255,0.9); }
 .pricing-roi { margin-top: 12px; padding: 10px 14px; background: rgba(249,115,22,0.1); border-radius: var(--radius); font-size: 0.8rem; color: var(--accent); font-weight: 600; }
 .pricing-card--featured .pricing-roi { background: rgba(249,115,22,0.2); }
@@ -333,7 +330,6 @@ nav {
 .testimonial-card {
   background: var(--white); border-radius: var(--radius-lg);
   padding: 32px; box-shadow: var(--shadow);
-  border-left: 4px solid var(--accent);
 }
 .testimonial-stars { color: var(--accent); font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
 .testimonial-quote { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 20px; font-style: italic; }
@@ -487,3 +483,6 @@ footer {
 [style*="background:var(--primary)"], [style*="background: var(--primary)"], [style*="background:#0f2540"] { --accent: #fb923c; }
 /* White cards sitting on navy go back to the deep shade */
 [style*="background:#fff"], [style*="background:var(--white)"], [style*="background: var(--white)"], .card, .form-card { --accent: #c2410c; }
+
+/* Check mark, drawn in the text color */
+.ck { display: inline-block; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--ck) center / contain no-repeat; mask: var(--ck) center / contain no-repeat; }

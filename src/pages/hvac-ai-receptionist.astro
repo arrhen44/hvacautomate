@@ -46,7 +46,6 @@ const faqSchema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">AI Receptionist for HVAC</p>
       <h1 style="color:var(--white);margin-bottom:20px;">
         HVAC AI receptionist<br/>
         <span class="highlight">Your phone gets answered, 24/7</span>
@@ -59,7 +58,7 @@ const faqSchema = {
         <a href="#how-it-works" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">See How It Works</a>
       </div>
       <div style="display:flex;gap:24px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
-        {['✓ No credit card', '✓ Answers in under 10 seconds', '✓ Works after hours & weekends'].map(b => (
+        {['No credit card', 'Answers in under 10 seconds', 'Works after hours & weekends'].map(b => (
           <span style="color:rgba(255,255,255,0.55);font-size:0.82rem;">{b}</span>
         ))}
       </div>
@@ -71,7 +70,6 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
-      <p class="section-label">The Problem</p>
       <h2 style="margin-bottom:16px;">Every missed call is a job you may never book</h2>
       <p style="color:var(--muted);max-width:58ch;margin-bottom:48px;font-size:1.05rem;line-height:1.75;">
         An HVAC customer without heat or AC will not leave a voicemail and wait. They call the next company on the list. The average HVAC job is worth $350–$2,400. How many calls does your team miss every week?
@@ -97,15 +95,14 @@ const faqSchema = {
 <section id="how-it-works" class="section section--surface">
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
-      <p class="section-label">How It Works</p>
       <h2 style="margin-bottom:48px;">What happens when the AI answers</h2>
       <div style="display:flex;flex-direction:column;gap:0;">
         {[
-          { step: '01', title: 'Call comes in, you or your team can\'t answer', body: 'Whether it\'s an after-hours call, an overflow call during a busy stretch, or a missed call when everyone is on a job, HVACAutomate picks it up.' },
-          { step: '02', title: 'AI identifies the job type and urgency', body: 'It asks the right questions: Is this a repair, install quote, maintenance, or emergency? Is there no heat or no AC right now? Are there vulnerable people in the home?' },
-          { step: '03', title: 'Lead details captured automatically', body: 'Name, address, service type, urgency level, preferred appointment time, and callback number, all collected, structured, and recorded.' },
-          { step: '04', title: 'Ticket written and routed to your team', body: 'A clean summary is sent to your CRM, dispatcher, or on-call phone via SMS. Emergency jobs trigger an immediate escalation alert. Non-emergency jobs queue for morning callback.' },
-          { step: '05', title: 'Confirmation sent to the customer', body: 'The caller gets an SMS confirmation within seconds, their info was received, someone will follow up, and here\'s what to expect. No dead air. No uncertainty.' },
+          { step: '1', title: 'Call comes in, you or your team can\'t answer', body: 'Whether it\'s an after-hours call, an overflow call during a busy stretch, or a missed call when everyone is on a job, HVACAutomate picks it up.' },
+          { step: '2', title: 'AI identifies the job type and urgency', body: 'It asks the right questions: Is this a repair, install quote, maintenance, or emergency? Is there no heat or no AC right now? Are there vulnerable people in the home?' },
+          { step: '3', title: 'Lead details captured automatically', body: 'Name, address, service type, urgency level, preferred appointment time, and callback number, all collected, structured, and recorded.' },
+          { step: '4', title: 'Ticket written and routed to your team', body: 'A clean summary is sent to your CRM, dispatcher, or on-call phone via SMS. Emergency jobs trigger an immediate escalation alert. Non-emergency jobs queue for morning callback.' },
+          { step: '5', title: 'Confirmation sent to the customer', body: 'The caller gets an SMS confirmation within seconds, their info was received, someone will follow up, and here\'s what to expect. No dead air. No uncertainty.' },
         ].map((s, i) => (
           <div style={`display:flex;gap:32px;padding:32px 0;${i > 0 ? 'border-top:1px solid var(--border);' : ''}`}>
             <div style="flex-shrink:0;width:48px;height:48px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;">
@@ -126,19 +123,17 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
-      <p class="section-label">What's Included</p>
       <h2 style="margin-bottom:48px;">Everything your front desk handles, automated</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
         {[
-          { icon: '📞', title: 'Missed Call Answering', body: 'Picks up calls you couldn\'t get to and captures every lead before they hang up.' },
-          { icon: '🌙', title: 'After-Hours Coverage', body: 'Handles 8pm emergency calls, weekend quotes, and holiday jobs without an on-call receptionist.' },
-          { icon: '🔥', title: 'Emergency Escalation', body: 'Identifies emergency HVAC situations and pages your on-call tech immediately via SMS.' },
-          { icon: '📋', title: 'Job Qualification', body: 'Asks about job type, urgency, property type, and timeline so your dispatcher has everything.' },
-          { icon: '📲', title: 'Instant CRM Ticket', body: 'Writes a clean intake summary to your CRM or dispatching tool automatically.' },
-          { icon: '💬', title: 'Customer Confirmation', body: 'Sends the caller an SMS confirmation so they know their request was received.' },
+          { title: 'Missed Call Answering', body: 'Picks up calls you couldn\'t get to and captures every lead before they hang up.' },
+          { title: 'After-Hours Coverage', body: 'Handles 8pm emergency calls, weekend quotes, and holiday jobs without an on-call receptionist.' },
+          { title: 'Emergency Escalation', body: 'Identifies emergency HVAC situations and pages your on-call tech immediately via SMS.' },
+          { title: 'Job Qualification', body: 'Asks about job type, urgency, property type, and timeline so your dispatcher has everything.' },
+          { title: 'Instant CRM Ticket', body: 'Writes a clean intake summary to your CRM or dispatching tool automatically.' },
+          { title: 'Customer Confirmation', body: 'Sends the caller an SMS confirmation so they know their request was received.' },
         ].map(f => (
           <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px;">
-            <div style="font-size:1.8rem;margin-bottom:14px;">{f.icon}</div>
             <h3 style="margin-bottom:8px;">{f.title}</h3>
             <p style="color:var(--muted);font-size:0.92rem;line-height:1.6;">{f.body}</p>
           </div>
@@ -152,7 +147,6 @@ const faqSchema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:700px;margin:0 auto;">
-      <p class="section-label">Why Not Just Use an Answering Service?</p>
       <h2 style="margin-bottom:16px;">Traditional answering services have a ceiling</h2>
       <p style="color:var(--muted);margin-bottom:32px;font-size:1.05rem;">A live answering service reads from a script and emails you a PDF. HVACAutomate qualifies the job, writes the CRM ticket, sends the customer a confirmation, and escalates emergencies, in under 60 seconds.</p>
       <div style="overflow-x:auto;">
@@ -166,12 +160,12 @@ const faqSchema = {
           </thead>
           <tbody>
             {[
-              ['Answers in under 10 seconds', '✓', '✗ (hold time varies)'],
-              ['Works 24/7/365', '✓', 'Most, but with shift gaps'],
-              ['Writes CRM ticket automatically', '✓', '✗ (email PDF only)'],
-              ['Emergency escalation via SMS', '✓', '✗ (they call you)'],
-              ['Sends customer SMS confirmation', '✓', '✗'],
-              ['Qualifies job type & urgency', '✓', 'Generic script only'],
+              ['Answers in under 10 seconds', 'Yes', 'No (hold time varies)'],
+              ['Works 24/7/365', 'Yes', 'Most, but with shift gaps'],
+              ['Writes CRM ticket automatically', 'Yes', 'No (email PDF only)'],
+              ['Emergency escalation via SMS', 'Yes', 'No (they call you)'],
+              ['Sends customer SMS confirmation', 'Yes', 'No'],
+              ['Qualifies job type & urgency', 'Yes', 'Generic script only'],
               ['Monthly cost', '$497/mo', '$200–$600/mo + overage'],
             ].map(([feat, a, b], i) => (
               <tr style={`border-bottom:1px solid var(--border);${i % 2 === 1 ? 'background:var(--surface);' : ''}`}>
@@ -192,7 +186,6 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:700px;margin:0 auto;">
-      <p class="section-label">FAQ</p>
       <h2 style="margin-bottom:40px;">Common questions</h2>
       <div style="display:flex;flex-direction:column;gap:2px;">
         {[

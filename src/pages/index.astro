@@ -163,7 +163,6 @@ const pricing = [
   <div class="container">
     <div class="grid-2 hero-grid">
       <div>
-        <p class="section-label section-label--white">AI workforce for HVAC customer operations</p>
         <h1>HVAC Automation Software That Books Jobs While You're On The Job</h1>
         <p class="hero-copy">
           HVACAutomate is HVAC automation software that answers calls, follows up with leads, books appointments, sends reminders, recovers unsold estimates, requests reviews, and reactivates old customers, all automatically, 24/7.
@@ -172,23 +171,14 @@ const pricing = [
           <a href="#ai-front-desk" class="btn btn-primary btn-lg">See The AI Front Desk In Action</a>
           <a href="#calculator" class="btn btn-outline-white btn-lg">Calculate Lost Revenue</a>
         </div>
-        <div class="trust-badges">
-          <div class="badge">AI call answering</div>
-          <div class="badge">Missed-call text-back</div>
-          <div class="badge">Estimate recovery</div>
-          <div class="badge">Review automation</div>
-          <div class="badge">Works with your CRM</div>
-        </div>
       </div>
 
       <div class="command-center" aria-label="HVACAutomate command center preview">
         <div class="command-top">
-          <span>Live AI Front Desk</span>
-          <strong>$14,800 recovered this month</strong>
+          <span>Example call</span>
         </div>
         <div class="call-card active">
           <div>
-            <span class="status-dot"></span>
             Incoming call
           </div>
           <strong>No AC - emergency</strong>
@@ -199,11 +189,6 @@ const pricing = [
           <div><span>Reminder</span><strong>Queued</strong></div>
           <div><span>Review</span><strong>Ready after job</strong></div>
           <div><span>Estimate</span><strong>Follow-up 1 of 6</strong></div>
-        </div>
-        <div class="activity-list">
-          <p><span>12:04 PM</span> Dispatch summary sent to office</p>
-          <p><span>12:06 PM</span> Customer confirmation text delivered</p>
-          <p><span>12:07 PM</span> CRM note created for technician</p>
         </div>
       </div>
     </div>
@@ -222,7 +207,6 @@ const pricing = [
 <section class="section section--surface" id="problem">
   <div class="container">
     <div class="section-header mb-48">
-      <p class="section-label">The revenue leak</p>
       <h2>Your HVAC Company Is Leaking Revenue Every Day</h2>
       <p>HVAC companies do not lose jobs because they are bad at HVAC. They lose jobs because calls get missed, leads wait too long, estimates go cold, reviews never get requested, and old customers never hear from them again.</p>
     </div>
@@ -236,7 +220,6 @@ const pricing = [
     </div>
     <div class="section-cta">
       <div>
-        <p class="section-label section-label--white">Find the leak</p>
         <h3>Most shops already paid for the leads. HVACAutomate helps recover the ones slipping away.</h3>
       </div>
       <a href="#calculator" class="btn btn-primary btn-lg">Find Where Revenue Is Leaking</a>
@@ -248,13 +231,11 @@ const pricing = [
   <div class="container">
     <div class="grid-2" style="gap: 64px; align-items: start;">
       <div>
-        <p class="section-label">Main product</p>
         <h2>Meet Your 24/7 AI HVAC Front Desk</h2>
         <p class="mt-16 text-muted">HVACAutomate connects to your phone, CRM, email, SMS, and review tools, then runs the customer operations work your team does not have time to chase manually.</p>
         <div class="voice-demo mt-32">
           <div class="voice-header">
             <span>Listen To The AI HVAC Receptionist</span>
-            <strong>3 live audio examples</strong>
           </div>
           <div class="voice-row">
             <div>
@@ -289,7 +270,6 @@ const pricing = [
       <div class="feature-list">
         {frontDeskFeatures.map(([title, copy]) => (
           <article class="feature-row">
-            <span></span>
             <div>
               <h3>{title}</h3>
               <p>{copy}</p>
@@ -304,38 +284,31 @@ const pricing = [
 <section class="section section--dark" id="revenue-recovery">
   <div class="container">
     <div class="section-header--center mb-48">
-      <p class="section-label section-label--white">Revenue recovery engine</p>
       <h2 style="color: var(--white);">Recover The Jobs Your Team Does Not Have Time To Chase</h2>
       <p style="color: rgba(255,255,255,0.68);">Turn missed calls, cold estimates, review opportunities, maintenance reminders, and financing decisions into automated follow-up sequences.</p>
     </div>
     <div class="recovery-grid">
       <article>
-        <span>Missed Call Recovery</span>
         <h3>Instant text-back when nobody answers</h3>
         <p>"Hey, this is Thompson Heating & Cooling. Sorry we missed you. Do you need AC, heat, maintenance, or an estimate?"</p>
       </article>
       <article>
-        <span>Estimate Follow-Up</span>
         <h3>Unsold quotes stop gathering dust</h3>
         <p>"Hey John, checking in on your furnace replacement estimate. Want us to help you get that scheduled before the cold front hits?"</p>
       </article>
       <article>
-        <span>Review Recovery</span>
         <h3>Ask at the peak satisfaction moment</h3>
         <p>Review requests go out after completed jobs while the customer still remembers the service experience.</p>
       </article>
       <article>
-        <span>Maintenance Reactivation</span>
         <h3>Old customers hear from you before the season</h3>
         <p>Reactivation campaigns text past customers before AC and furnace demand spikes.</p>
       </article>
       <article>
-        <span>Financing Follow-Up</span>
         <h3>Big-ticket replacements get nurtured</h3>
         <p>Homeowners who need financing get timely next steps before the decision goes cold.</p>
       </article>
       <article>
-        <span>Human Handoff</span>
         <h3>Your team sees what matters</h3>
         <p>Urgent, complex, or high-value opportunities get routed to humans with full context.</p>
       </article>
@@ -350,32 +323,14 @@ const pricing = [
   <div class="container">
     <div class="grid-2" style="gap: 64px;">
       <div>
-        <p class="section-label">Command center</p>
         <h2>One Command Center For HVAC Customer Operations</h2>
         <p class="mt-16 text-muted">HVACAutomate gives your team one place to see what the AI handled, what needs human attention, and where revenue is being recovered.</p>
-        <div class="tabs-preview mt-24">
-          {['Leads', 'Calls', 'Estimates', 'Appointments', 'Reviews', 'Reactivation', 'Dispatch', 'Reports'].map(tab => (
-            <span>{tab}</span>
-          ))}
-        </div>
       </div>
-      <div class="ops-grid">
-        {[
-          ['Calls answered', '184'],
-          ['Leads captured', '63'],
-          ['Jobs booked', '28'],
-          ['Estimates followed up', '91'],
-          ['Reviews requested', '44'],
-          ['No-shows prevented', '12'],
-          ['Customers reactivated', '37'],
-          ['Revenue recovered', '$14.8K']
-        ].map(([label, value]) => (
-          <div>
-            <span>{label}</span>
-            <strong>{value}</strong>
-          </div>
+      <ul class="ops-list">
+        {['Calls answered', 'Leads captured', 'Jobs booked', 'Estimates followed up', 'Reviews requested', 'No-shows prevented', 'Customers reactivated', 'Revenue recovered'].map((label) => (
+          <li>{label}</li>
         ))}
-      </div>
+      </ul>
     </div>
   </div>
 </section>
@@ -384,7 +339,6 @@ const pricing = [
   <div class="container">
     <div class="grid-2" style="gap: 56px; align-items: start;">
       <div>
-        <p class="section-label">Lost revenue calculator</p>
         <h2>How Much HVAC Revenue Are You Losing To Missed Calls And Slow Follow-Up?</h2>
         <p class="mt-16 text-muted">Use rough numbers. The goal is not accounting precision. It is to show how quickly missed calls, slow lead response, and unsold estimates turn into real money.</p>
       </div>
@@ -408,7 +362,6 @@ const pricing = [
 <section class="section" id="playbooks">
   <div class="container">
     <div class="section-header--center mb-48">
-      <p class="section-label">AI playbooks</p>
       <h2>AI Playbooks Built For HVAC Revenue</h2>
       <p class="mt-12 text-muted">The old template library becomes the operating playbook behind your AI workforce.</p>
     </div>
@@ -426,7 +379,6 @@ const pricing = [
 <section class="section section--surface" id="pricing">
   <div class="container">
     <div class="section-header--center mb-48">
-      <p class="section-label">Pricing</p>
       <h2>Packages Built Around Recovered Revenue</h2>
       <p class="mt-12 text-muted">Start with follow-up recovery, then add AI call answering and the full HVAC operating system as your team grows.</p>
     </div>
@@ -451,7 +403,6 @@ const pricing = [
   <div class="container">
     <div class="grid-2" style="gap: 56px;">
       <div>
-        <p class="section-label section-label--white">For agencies</p>
         <h2 style="color: var(--white);">White-Label AI Infrastructure For HVAC Marketing Agencies</h2>
         <p style="color: rgba(255,255,255,0.7); margin-top: 16px;">Add AI receptionist, missed-call recovery, estimate follow-up, review automation, and customer reactivation to every HVAC client under your own brand.</p>
       </div>
@@ -466,9 +417,9 @@ const pricing = [
 <section class="section" id="roadmap">
   <div class="container">
     <div class="section-header--center mb-48">
-      <p class="section-label">Coming soon for beta partners</p>
       <h2>Dispatch Intelligence</h2>
       <p class="mt-12 text-muted">The next layer helps larger HVAC teams prioritize emergency calls, route jobs by location, flag high-ticket opportunities, predict seasonal demand, track technician performance, and optimize maintenance routes.</p>
+      <p class="mt-12"><strong>Coming soon for beta partners</strong></p>
     </div>
   </div>
 </section>
@@ -476,7 +427,6 @@ const pricing = [
 <section class="section section--surface" id="faq">
   <div class="container" style="max-width: 760px;">
     <div class="section-header--center mb-48">
-      <p class="section-label">FAQ</p>
       <h2>Common Questions</h2>
     </div>
     <div class="faq-list">
@@ -498,7 +448,6 @@ const pricing = [
 
 <section class="section--accent">
   <div class="container cta-strip">
-    <p class="section-label" style="color: rgba(255,255,255,0.92);">Ready to recover more calls?</p>
     <h2>Deploy A 24/7 AI Workforce For Your HVAC Office</h2>
     <p>Start with missed-call recovery and AI receptionist. Add estimate follow-up, reviews, reactivation, and operations intelligence as you grow.</p>
     <div class="cta-buttons">
@@ -511,7 +460,6 @@ const pricing = [
 <section class="section section--dark" id="contact">
   <div class="container" style="max-width: 720px;">
     <div class="section-header--center mb-48" style="color: var(--white);">
-      <p class="section-label section-label--white">Book a demo</p>
       <h2 style="color: var(--white);">See The AI Front Desk For Your HVAC Company</h2>
       <p style="color: rgba(255,255,255,0.65);">Tell us where calls, estimates, or follow-up are slipping through. We will show how HVACAutomate would recover them.</p>
     </div>
@@ -572,67 +520,56 @@ const pricing = [
       <a href="/call-answering-service-alternative">Answering service alternative</a>
     </nav>
     <div class="footer-copy">
-      © {new Date().getFullYear()} HVACAutomate. AI customer operations for HVAC companies. All rights reserved.
+      © {new Date().getFullYear()} HVACAutomate. All rights reserved.
     </div>
   </div>
 </footer>
 
 <style is:global>
   h1, h2, h3 { letter-spacing: 0; }
-  .hero-ai { padding: 86px 0 42px; background: radial-gradient(circle at 80% 20%, rgba(249,115,22,0.22), transparent 34%), linear-gradient(135deg, #071827 0%, #0f2540 58%, #163f3b 100%); }
+  .hero-ai { padding: 86px 0 42px; background: #0f2540; }
   .hero-grid { gap: 72px; align-items: center; }
   .hero-copy { color: rgba(255,255,255,0.82); font-size: 1.15rem; margin-top: 20px; max-width: 650px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .command-center { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-xl); backdrop-filter: blur(16px); }
+  .command-center { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 22px; }
   .command-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; color: rgba(255,255,255,0.72); font-size: 0.8rem; }
-  .command-top strong { color: #4ade80; }
   .call-card { background: #ffffff; color: var(--text); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 14px; }
-  .call-card > div { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .call-card > div { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
   .call-card strong { display: block; font-size: 1.45rem; margin-top: 8px; }
   .call-card p { color: var(--muted); margin-top: 6px; font-size: 0.92rem; }
-  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 6px rgba(34,197,94,0.14); }
   .pipeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pipeline-grid div, .ops-grid div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 14px; }
-  .pipeline-grid span, .ops-grid span { display: block; color: rgba(255,255,255,0.56); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-  .pipeline-grid strong, .ops-grid strong { display: block; color: var(--white); margin-top: 4px; font-size: 0.95rem; }
-  .activity-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .activity-list p { color: rgba(255,255,255,0.78); font-size: 0.83rem; background: rgba(0,0,0,0.16); border-radius: var(--radius); padding: 8px 10px; }
-  .activity-list span { color: var(--accent); font-weight: 800; margin-right: 8px; }
+  .pipeline-grid div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 14px; }
+  .pipeline-grid span { display: block; color: rgba(255,255,255,0.56); font-size: 0.8125rem; font-weight: 700; }
+  .pipeline-grid strong { display: block; color: var(--white); margin-top: 4px; font-size: 0.95rem; }
   .integration-bar { margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
   .integration-bar p { color: rgba(255,255,255,0.58); font-size: 0.9rem; font-weight: 700; }
   .leak-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .leak-card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); }
+  .leak-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); }
   .leak-card h3 { font-size: 1.02rem; }
   .leak-card p { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
   .section-cta { background: var(--primary); color: var(--white); border-radius: var(--radius-xl); padding: 34px; margin-top: 42px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .section-cta h3 { color: var(--white); max-width: 720px; }
   .voice-demo { border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
   .voice-header { display: flex; justify-content: space-between; gap: 16px; background: var(--primary); color: var(--white); padding: 14px 18px; font-size: 0.86rem; font-weight: 800; }
-  .voice-header strong { color: var(--accent); }
   .voice-row { display: block; padding: 16px 18px; border-bottom: 1px solid var(--border); }
   .voice-row:last-child { border-bottom: none; }
   .voice-row p { color: var(--muted); font-size: 0.88rem; }
   .voice-row audio { width: 100%; margin-top: 10px; display: block; }
   .feature-list { display: grid; gap: 14px; }
-  .feature-row { display: grid; grid-template-columns: 14px 1fr; gap: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; background: var(--white); }
-  .feature-row > span { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); margin-top: 7px; }
+  .feature-row { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; background: var(--white); }
   .feature-row p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
   .recovery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .recovery-grid article { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 24px; }
-  .recovery-grid span { color: var(--accent); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
-  .recovery-grid h3 { color: var(--white); margin-top: 10px; }
+  .recovery-grid h3 { color: var(--white); }
   .recovery-grid p { color: rgba(255,255,255,0.68); font-size: 0.9rem; margin-top: 8px; }
-  .tabs-preview { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tabs-preview span { background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 8px 13px; font-size: 0.82rem; font-weight: 800; color: var(--primary); }
-  .ops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .ops-grid div { background: var(--primary); }
-  .ops-grid strong { color: var(--accent); font-size: 1.5rem; }
+  .ops-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; }
+  .ops-list li { padding: 14px 0; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--primary); }
   .calculator-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); padding: 28px; display: grid; gap: 14px; }
   .calculator-card label { display: grid; gap: 6px; color: var(--text); font-weight: 800; font-size: 0.86rem; }
   .calculator-card input { border: 2px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font: inherit; }
   .calculator-card input:focus { outline: none; border-color: var(--accent); }
   .calculator-output { background: var(--primary); border-radius: var(--radius-lg); color: var(--white); padding: 20px; margin-top: 4px; }
-  .calculator-output span { color: rgba(255,255,255,0.68); display: block; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .calculator-output span { color: rgba(255,255,255,0.68); display: block; font-weight: 800; font-size: 0.8rem; }
   .calculator-output strong { display: block; color: var(--accent); font-size: 2.4rem; line-height: 1; margin-top: 8px; }
   .playbook-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
   .playbook-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: var(--white); }
@@ -654,7 +591,7 @@ const pricing = [
     .hero-actions, .section-cta, .voice-header { flex-direction: column; align-items: stretch; }
     .hero-actions .btn { width: 100%; white-space: normal; text-align: center; }
     .command-center { padding: 16px; }
-    .leak-grid, .recovery-grid, .playbook-grid, .high-ticket, .ops-grid { grid-template-columns: 1fr; }
+    .leak-grid, .recovery-grid, .playbook-grid, .high-ticket, .ops-list { grid-template-columns: 1fr; }
     .pipeline-grid { grid-template-columns: 1fr; }
     .section-cta { padding: 24px; }
   }

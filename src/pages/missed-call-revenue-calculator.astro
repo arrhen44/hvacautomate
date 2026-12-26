@@ -33,7 +33,6 @@ const schema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,6rem) 0 clamp(3rem,6vw,4rem);">
   <div class="container">
     <div style="max-width:680px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">HVAC Missed Call Revenue Calculator</p>
       <h1 style="color:var(--white);margin-bottom:16px;">
         HVAC missed call revenue calculator<br/>
         <span class="highlight">What are missed calls costing you?</span>
@@ -96,13 +95,13 @@ const schema = {
         <!-- Results -->
         <div style="display:flex;flex-direction:column;gap:16px;">
           <div style="background:var(--primary);border-radius:var(--radius-xl);padding:32px;text-align:center;">
-            <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Monthly Revenue Leak</p>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:700;margin-bottom:8px;">Monthly Revenue Leak</p>
             <div id="monthly_leak" style="font-size:clamp(2.5rem,6vw,3.8rem);font-weight:900;color:var(--accent);line-height:1;">$0</div>
             <p style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-top:8px;">Lost to missed calls every month</p>
           </div>
 
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:24px;">
-            <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:16px;">Breakdown</p>
+            <p style="font-size: 0.8125rem;font-weight:700;color:var(--muted);margin-bottom:16px;">Breakdown</p>
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);">
                 <span style="font-size:0.88rem;color:var(--muted);">Missed calls per week</span>
@@ -124,7 +123,7 @@ const schema = {
           </div>
 
           <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--radius-xl);padding:24px;">
-            <p style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#15803d;margin-bottom:16px;">With HVACAutomate</p>
+            <p style="font-size: 0.8125rem;font-weight:700;color:#15803d;margin-bottom:16px;">With HVACAutomate</p>
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #bbf7d0;">
                 <span style="font-size:0.88rem;color:#166534;">Calls recovered/mo</span>
@@ -144,7 +143,7 @@ const schema = {
           <a href="/trial" class="btn btn-primary btn-lg btn-full" style="text-align:center;">
             Recover This Revenue, Start Free Trial →
           </a>
-          <p style="text-align:center;font-size:0.78rem;color:var(--muted);">14-day free trial · No credit card</p>
+          <p style="text-align:center;font-size:0.78rem;color:var(--muted);">14-day free trial, No credit card</p>
         </div>
 
       </div>
@@ -163,17 +162,15 @@ const schema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;">
-      <p class="section-label">Understanding Your Leak</p>
       <h2 style="margin-bottom:40px;">Where missed call revenue actually goes</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
         {[
-          { icon: '📵', t: 'To voicemail', b: '62% of missed callers hang up without leaving a voicemail. They never call back.' },
-          { icon: '📞', t: 'To your competitor', b: '78% of HVAC customers book with the first company that responds. After a missed call, they dial the next result on Google.' },
-          { icon: '⏳', t: 'To "I\'ll figure it out later"', b: 'Non-emergency calls (tune-ups, estimates) often just get forgotten. The job happens, but not with you.' },
-          { icon: '💸', t: 'Gone forever', b: 'Unlike a lead in your CRM, a missed call with no follow-up is completely invisible. You don\'t know what you lost.' },
+          { t: 'To voicemail', b: '62% of missed callers hang up without leaving a voicemail. They never call back.' },
+          { t: 'To your competitor', b: '78% of HVAC customers book with the first company that responds. After a missed call, they dial the next result on Google.' },
+          { t: 'To "I\'ll figure it out later"', b: 'Non-emergency calls (tune-ups, estimates) often just get forgotten. The job happens, but not with you.' },
+          { t: 'Gone forever', b: 'Unlike a lead in your CRM, a missed call with no follow-up is completely invisible. You don\'t know what you lost.' },
         ].map(s => (
           <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;background:var(--white);">
-            <div style="font-size:1.8rem;margin-bottom:12px;">{s.icon}</div>
             <h3 style="margin-bottom:8px;font-size:1.02rem;">{s.t}</h3>
             <p style="color:var(--muted);font-size:0.88rem;line-height:1.6;">{s.b}</p>
           </div>

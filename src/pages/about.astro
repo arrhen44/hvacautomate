@@ -31,7 +31,6 @@ const aboutSchema = {
 
     <!-- Hero -->
     <div style="margin-bottom:56px;">
-      <p class="section-label">About HVACAutomate</p>
       <h1 style="font-size:clamp(2rem,5vw,2.8rem);font-weight:900;color:var(--primary);margin-bottom:16px;line-height:1.15;">
         An HVAC automation company<br/>built only for HVAC businesses
       </h1>
@@ -88,14 +87,14 @@ const aboutSchema = {
           </thead>
           <tbody>
             {[
-              ['Built for HVAC', '✓', '✗', '✗'],
-              ['No-code setup', '✓', '✓', '✓'],
-              ['HVAC-specific templates', '✓', '✗', '✗'],
+              ['Built for HVAC', 'Yes', 'No', 'No'],
+              ['No-code setup', 'Yes', 'Yes', 'Yes'],
+              ['HVAC-specific templates', 'Yes', 'No', 'No'],
               ['Setup time', '2 hours', '2–8 hours', '1–4 weeks'],
               ['Monthly cost', '$99–$299', '$20–$100+', '$97–$297'],
-              ['Seasonal logic built in', '✓', 'Manual build', '✗'],
-              ['Integrates with ServiceTitan', '✓', '✓', '✓'],
-              ['White-label for agencies', '✓ (Agency plan)', '✗', '✓'],
+              ['Seasonal logic built in', 'Yes', 'Manual build', 'No'],
+              ['Integrates with ServiceTitan', 'Yes', 'Yes', 'Yes'],
+              ['White-label for agencies', 'Yes (Agency plan)', 'No', 'Yes'],
             ].map((row, i) => (
               <tr style={`background:${i % 2 === 0 ? 'var(--surface)' : '#fff'};`}>
                 {row.map((cell, j) => (

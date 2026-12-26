@@ -44,7 +44,6 @@ const faqSchema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">HVAC Estimate Follow-Up Automation</p>
       <h1 style="color:var(--white);margin-bottom:20px;">
         HVAC estimate follow-up software<br/>
         <span class="highlight">Win back quotes that went quiet</span>
@@ -61,7 +60,6 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:800px;margin:0 auto;">
-      <p class="section-label">The Estimate Problem</p>
       <h2 style="margin-bottom:16px;">Most unsold estimates just expire, not because the customer said no</h2>
       <p style="color:var(--muted);max-width:60ch;margin-bottom:48px;font-size:1.05rem;line-height:1.75;">
         When a homeowner gets an HVAC estimate, they often need time to think, get a second quote, or talk to a spouse. They're not saying no, they're just busy. The company that follows up wins. Most don't.
@@ -87,7 +85,6 @@ const faqSchema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:800px;margin:0 auto;">
-      <p class="section-label">The Follow-Up Sequence</p>
       <h2 style="margin-bottom:12px;">3 touches. 10 days. Fully automated.</h2>
       <p style="color:var(--muted);margin-bottom:40px;font-size:1rem;">Every unsold estimate gets this sequence automatically. Your team does nothing until a customer responds.</p>
       <div style="display:flex;flex-direction:column;gap:0;">
@@ -135,19 +132,17 @@ const faqSchema = {
 <section class="section">
   <div class="container">
     <div style="max-width:800px;margin:0 auto;">
-      <p class="section-label">Features</p>
       <h2 style="margin-bottom:40px;">Everything you need to stop leaving money on the table</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
         {[
-          { icon: '🔗', t: 'CRM Integration', b: 'Pulls unsold estimates from ServiceTitan, Housecall Pro, or any CRM automatically.' },
-          { icon: '⏱️', t: 'Timed Sequences', b: 'Set exact follow-up timing: Day 2, Day 5, Day 10, or customize to your sales cycle.' },
-          { icon: '🛑', t: 'Auto-Stop on Win', b: 'Sequence stops automatically when a customer books, responds yes, or marks won in CRM.' },
-          { icon: '🌡️', t: 'Seasonal Urgency', b: 'Customize follow-up templates with seasonal angles, pre-summer AC, pre-winter heat.' },
-          { icon: '💳', t: 'Financing Mention', b: 'Include financing options in Day 5 email to remove the cost objection.' },
-          { icon: '📊', t: 'Recovery Tracking', b: 'See which estimates were recovered, which sequence step closed them, and total recovered revenue.' },
+          { t: 'CRM Integration', b: 'Pulls unsold estimates from ServiceTitan, Housecall Pro, or any CRM automatically.' },
+          { t: 'Timed Sequences', b: 'Set exact follow-up timing: Day 2, Day 5, Day 10, or customize to your sales cycle.' },
+          { t: 'Auto-Stop on Win', b: 'Sequence stops automatically when a customer books, responds yes, or marks won in CRM.' },
+          { t: 'Seasonal Urgency', b: 'Customize follow-up templates with seasonal angles, pre-summer AC, pre-winter heat.' },
+          { t: 'Financing Mention', b: 'Include financing options in Day 5 email to remove the cost objection.' },
+          { t: 'Recovery Tracking', b: 'See which estimates were recovered, which sequence step closed them, and total recovered revenue.' },
         ].map(f => (
           <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
-            <div style="font-size:1.7rem;margin-bottom:12px;">{f.icon}</div>
             <h3 style="margin-bottom:6px;font-size:1.05rem;">{f.t}</h3>
             <p style="color:var(--muted);font-size:0.88rem;line-height:1.6;">{f.b}</p>
           </div>
@@ -161,7 +156,6 @@ const faqSchema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:700px;margin:0 auto;">
-      <p class="section-label">FAQ</p>
       <h2 style="margin-bottom:40px;">Common questions</h2>
       <div style="display:flex;flex-direction:column;gap:8px;">
         {[

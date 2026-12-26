@@ -31,7 +31,6 @@ const schema = {
 <section class="section--dark" style="padding:clamp(4rem,8vw,6rem) 0 clamp(3rem,5vw,4rem);">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;text-align:center;">
-      <p class="section-label section-label--white">HVACAutomate vs. Answering Service</p>
       <h1 style="color:var(--white);margin-bottom:16px;">
         HVACAutomate vs answering service<br/>
         <span class="highlight">One takes a message, one works the job</span>
@@ -48,12 +47,12 @@ const schema = {
   <div class="container">
     <div style="max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center;">
       <div style="text-align:center;">
-        <p style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#fff;margin-bottom:6px;">Answering Service</p>
+        <p style="font-size: 0.8125rem;font-weight:800;color:#fff;margin-bottom:6px;">Answering Service</p>
         <p style="font-size:1.05rem;font-weight:700;color:#fff;">"Got it, we'll email you the intake."</p>
       </div>
       <div style="text-align:center;font-size:1.5rem;color:#fff;font-weight:900;">VS</div>
       <div style="text-align:center;">
-        <p style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#fff;margin-bottom:6px;">HVACAutomate</p>
+        <p style="font-size: 0.8125rem;font-weight:800;color:#fff;margin-bottom:6px;">HVACAutomate</p>
         <p style="font-size:1.05rem;font-weight:700;color:#fff;">"Ticket written. Customer confirmed. Emergency escalated."</p>
       </div>
     </div>
@@ -64,7 +63,6 @@ const schema = {
 <section class="section">
   <div class="container">
     <div style="max-width:860px;margin:0 auto;">
-      <p class="section-label">Head-to-Head</p>
       <h2 style="margin-bottom:40px;">Every dimension that matters</h2>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:0.92rem;">
@@ -78,20 +76,20 @@ const schema = {
           <tbody>
             {[
               ['Response time', '< 10 seconds', '30–120 sec hold'],
-              ['Available 24/7/365', '✓ Always', 'Usually, quality varies'],
-              ['Qualifies job type', '✓ Every call', 'Generic script only'],
-              ['Identifies emergency', '✓ Detects key phrases', 'Usually, if trained'],
-              ['Emergency escalation', '✓ SMS to on-call tech', '✓ Calls you (usually)'],
-              ['Updates CRM automatically', '✓', '✗ (email PDF)'],
-              ['Sends customer SMS confirmation', '✓', '✗'],
-              ['Estimate follow-up automation', '✓', '✗'],
-              ['Review request automation', '✓', '✗'],
-              ['Seasonal reactivation', '✓', '✗'],
-              ['Missed call text-back', '✓', '✗'],
-              ['Consistent quality on holidays', '✓ Always identical', 'Varies by staff'],
-              ['HVAC-specific scripts', '✓ Customizable', '✗ Generic'],
+              ['Available 24/7/365', 'Always', 'Usually, quality varies'],
+              ['Qualifies job type', 'Every call', 'Generic script only'],
+              ['Identifies emergency', 'Detects key phrases', 'Usually, if trained'],
+              ['Emergency escalation', 'SMS to on-call tech', 'Calls you (usually)'],
+              ['Updates CRM automatically', 'Yes', 'No (email PDF)'],
+              ['Sends customer SMS confirmation', 'Yes', 'No'],
+              ['Estimate follow-up automation', 'Yes', 'No'],
+              ['Review request automation', 'Yes', 'No'],
+              ['Seasonal reactivation', 'Yes', 'No'],
+              ['Missed call text-back', 'Yes', 'No'],
+              ['Consistent quality on holidays', 'Always identical', 'Varies by staff'],
+              ['HVAC-specific scripts', 'Customizable', 'Generic'],
               ['Pricing model', 'Flat $497/mo', '$200–600 + overage'],
-              ['Per-call / per-minute fees', '✗ None', '✓ Common'],
+              ['Per-call / per-minute fees', 'None', 'Common'],
               ['Setup time', '< 30 minutes', '1–2 weeks onboarding'],
             ].map(([feat, a, b], i) => (
               <tr style={`border-bottom:1px solid var(--border);${i % 2 === 0 ? '' : 'background:var(--surface);'}`}>
@@ -111,7 +109,6 @@ const schema = {
 <section class="section section--surface">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;">
-      <p class="section-label">The Real Cost</p>
       <h2 style="margin-bottom:40px;">What an answering service actually costs at HVAC volume</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
         <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;">
@@ -162,7 +159,6 @@ const schema = {
 <section class="section">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;">
-      <p class="section-label">Be Honest With Yourself</p>
       <h2 style="margin-bottom:40px;">When to choose each option</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
         <div style="border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px;">
@@ -186,7 +182,7 @@ const schema = {
               'You need CRM integration, not email PDFs',
               'You want review, estimate, and reactivation automation in one tool',
               'You want to know exactly how much revenue automation is recovering',
-            ].map(i => <li style="display:flex;gap:10px;font-size:0.88rem;color:var(--text);line-height:1.55;"><span style="color:var(--accent);font-weight:800;flex-shrink:0;margin-top:2px;">✓</span><span>{i}</span></li>)}
+            ].map(i => <li style="display:flex;gap:10px;font-size:0.88rem;color:var(--text);line-height:1.55;"><span style="color:var(--accent);font-weight:800;flex-shrink:0;margin-top:2px;"><span class="ck"></span></span><span>{i}</span></li>)}
           </ul>
         </div>
       </div>

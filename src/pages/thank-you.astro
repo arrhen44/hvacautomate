@@ -21,16 +21,15 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
 
     {isError ? (
       <div>
-        <div style="font-size: 3rem; margin-bottom: 24px;">⚠️</div>
         <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.4rem);">Something went wrong</h1>
         <p style="color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.7;">We couldn't process your request. Please try again or email us directly.</p>
         <a href="/#get-templates" class="btn btn-primary btn-lg">Try Again</a>
       </div>
     ) : (
       <div>
-        <div style="width: 80px; height: 80px; background: rgba(249,115,22,0.15); border: 2px solid rgba(249,115,22,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 2rem;">✓</div>
+        <div style="width: 80px; height: 80px; background: rgba(249,115,22,0.15); border: 2px solid rgba(249,115,22,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 2rem;"><span class="ck"></span></div>
 
-        <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;">You're in</p>
+        <p style="font-size: 0.8125rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">You're in</p>
 
         <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;">Check your inbox, the audit is on its way.</h1>
 
@@ -44,19 +43,19 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
         <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; margin-bottom: 40px; text-align: left;">
           {isTrial ? (
             <div>
-              <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Start here while you wait</p>
+              <p style="font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Start here while you wait</p>
               <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px;">Once your email arrives, start with the <strong style="color: var(--accent);">Lead Response template</strong>, 15 minutes to set up, starts recovering leads the same day.</p>
-              <p style="color: rgba(255,255,255,0.7); font-size: 0.82rem; margin: 0;">14-day free trial · No credit card · We'll remind you before it ends</p>
+              <p style="color: rgba(255,255,255,0.7); font-size: 0.82rem; margin: 0;">14-day free trial, No credit card, We'll remind you before it ends</p>
             </div>
           ) : (
             <div>
-              <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Want full dashboard access?</p>
+              <p style="font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Want full dashboard access?</p>
               <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px;">Start a free 14-day trial, no credit card, instant access to all 5 templates.</p>
               <a href="/trial" style="display: flex; align-items: center; justify-content: space-between; background: var(--accent-fill); color: var(--white); padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; margin-bottom: 10px;">
                 <span>Start Free 14-Day Trial</span>
                 <span>→</span>
               </a>
-              <p style="color: rgba(255,255,255,0.7); font-size: 0.78rem; margin: 0; text-align: center;">No credit card · Cancel anytime</p>
+              <p style="color: rgba(255,255,255,0.7); font-size: 0.8125rem; margin: 0; text-align: center;">No credit card, Cancel anytime</p>
             </div>
           )}
         </div>
