@@ -8,7 +8,7 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   url: 'https://hvacautomate.com/hvac-ai-receptionist',
   description: 'AI receptionist for HVAC companies. Answers missed, overflow, and after-hours calls, qualifies the job, captures lead details, and books appointments 24/7.',
-  offers: { '@type': 'Offer', price: '497', priceCurrency: 'USD' },
+  offers: { '@type': 'Offer', price: '1500', priceCurrency: 'USD' },
 };
 
 const faqSchema = {
@@ -166,7 +166,7 @@ const faqSchema = {
               ['Emergency escalation via SMS', 'Yes', 'No (they call you)'],
               ['Sends customer SMS confirmation', 'Yes', 'No'],
               ['Qualifies job type & urgency', 'Yes', 'Generic script only'],
-              ['Monthly cost', '$497/mo', '$200–$600/mo + overage'],
+              ['Monthly cost', 'From $1,500/mo', '$200–$600/mo + overage'],
             ].map(([feat, a, b], i) => (
               <tr style={`border-bottom:1px solid var(--border);${i % 2 === 1 ? 'background:var(--surface);' : ''}`}>
                 <td style="padding:12px 16px;color:var(--text);">{feat}</td>

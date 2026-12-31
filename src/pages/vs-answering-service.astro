@@ -88,7 +88,7 @@ const schema = {
               ['Missed call text-back', 'Yes', 'No'],
               ['Consistent quality on holidays', 'Always identical', 'Varies by staff'],
               ['HVAC-specific scripts', 'Customizable', 'Generic'],
-              ['Pricing model', 'Flat $497/mo', '$200–600 + overage'],
+              ['Pricing model', 'From $1,500/mo', '$200–600 + overage'],
               ['Per-call / per-minute fees', 'None', 'Common'],
               ['Setup time', '< 30 minutes', '1–2 weeks onboarding'],
             ].map(([feat, a, b], i) => (
@@ -134,7 +134,7 @@ const schema = {
         <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:var(--radius-xl);padding:28px;">
           <h3 style="margin-bottom:20px;font-size:1.05rem;color:#15803d;">HVACAutomate</h3>
           {[
-            ['Flat monthly plan', '$497'],
+            ['AI Front Desk plan', 'From $1,500'],
             ['Per-call / per-minute fees', '$0'],
             ['Setup fee', '$0'],
             ['CRM integration (automatic)', '$0'],
@@ -147,7 +147,7 @@ const schema = {
           ))}
           <div style="display:flex;justify-content:space-between;padding:14px 0;margin-top:4px;">
             <span style="font-weight:800;color:#15803d;">Total monthly cost</span>
-            <span style="font-weight:900;font-size:1.1rem;color:#15803d;">$497</span>
+            <span style="font-weight:900;font-size:1.1rem;color:#15803d;">From $1,500</span>
           </div>
         </div>
       </div>
@@ -168,7 +168,7 @@ const schema = {
               'Your customers specifically expect to speak with a human voice on first contact',
               'You handle complex commercial jobs that require extended triage',
               'You have zero tech setup tolerance and need a fully human-managed solution',
-              'Your call volume is under 10 calls/week (answering service may be cheaper at low volume)',
+              'You only need messages taken (an answering service usually costs less)',
             ].map(i => <li style="display:flex;gap:10px;font-size:0.88rem;color:var(--muted);line-height:1.55;"><span style="color:var(--muted);flex-shrink:0;margin-top:2px;">•</span><span>{i}</span></li>)}
           </ul>
         </div>

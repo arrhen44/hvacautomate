@@ -7,7 +7,7 @@ const schema = {
   name: 'HVACAutomate, HVAC Call Answering Service Alternative',
   applicationCategory: 'BusinessApplication',
   url: 'https://hvacautomate.com/call-answering-service-alternative',
-  description: 'A better alternative to HVAC call answering services. HVACAutomate answers calls in under 10 seconds, qualifies the job, writes the CRM ticket, and escalates emergencies, for less than most answering services charge.',
+  description: 'A better alternative to HVAC call answering services. HVACAutomate answers calls in under 10 seconds, qualifies the job, writes the CRM ticket, and escalates emergencies, with no per-call fees.',
   offers: { '@type': 'Offer', price: '1500', priceCurrency: 'USD' },
 };
 
@@ -16,7 +16,7 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: 'What\'s the problem with traditional HVAC answering services?', acceptedAnswer: { '@type': 'Answer', text: 'Traditional answering services use generic scripts, high per-minute billing, inconsistent quality, and send you an email PDF. They can\'t update your CRM, qualify job type, or escalate emergencies via SMS. And their quality drops at 2am or on holidays.' } },
-    { '@type': 'Question', name: 'Is HVACAutomate cheaper than an answering service?', acceptedAnswer: { '@type': 'Answer', text: 'Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate is $497/month flat, with no overage, no per-call fees, and it does far more than just answer calls.' } },
+    { '@type': 'Question', name: 'Is HVACAutomate cheaper than an answering service?', acceptedAnswer: { '@type': 'Answer', text: 'Usually not on price alone. Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate call answering starts at $1,500/month with no per-call fees, and it also qualifies the job, writes the CRM ticket, and follows up on leads and estimates. If you only need follow-up, without call answering, that plan is $199/month.' } },
     { '@type': 'Question', name: 'Can HVACAutomate update my CRM automatically?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Unlike answering services that email you a PDF, HVACAutomate writes a structured intake ticket directly to your CRM, ServiceTitan, Housecall Pro, or any tool you use.' } },
     { '@type': 'Question', name: 'What happens to emergency calls?', acceptedAnswer: { '@type': 'Answer', text: 'HVACAutomate identifies emergency language (no heat, no AC, gas leak, carbon monoxide) and immediately pages your on-call tech via SMS, rather than just taking a message.' } },
   ],
@@ -106,7 +106,7 @@ const faqSchema = {
               ['Emergency escalation via SMS', 'Yes', 'No (calls you)'],
               ['Sends customer confirmation SMS', 'Yes', 'No'],
               ['Available 24/7/365', 'Always', 'Mostly, quality varies'],
-              ['Pricing', 'Flat $497/mo', '$200–600 + overage'],
+              ['Pricing', 'From $1,500/mo', '$200–600 + overage'],
               ['No per-call fees', 'Yes', 'Often no'],
               ['Seasonal / HVAC-specific scripts', 'Customizable', 'Generic'],
               ['Works with ServiceTitan / HCP', 'Yes', 'No (manual entry needed)'],
@@ -132,7 +132,7 @@ const faqSchema = {
       <div style="display:flex;flex-direction:column;gap:8px;">
         {[
           { q: 'What\'s the problem with traditional HVAC answering services?', a: 'Traditional answering services use generic scripts, high per-minute billing, inconsistent quality, and send you an email PDF. They can\'t update your CRM, qualify job type, or escalate emergencies via SMS. Quality also drops on nights and holidays, exactly when HVAC emergencies happen.' },
-          { q: 'Is HVACAutomate cheaper than an answering service?', a: 'Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate is $497/month flat, with no overage, no per-call fees, and it does far more than just answer calls.' },
+          { q: 'Is HVACAutomate cheaper than an answering service?', a: 'Usually not on price alone. Most HVAC answering services run $200–$600/month plus per-minute or per-call overage fees. HVACAutomate call answering starts at $1,500/month with no per-call fees, and it also qualifies the job, writes the CRM ticket, and follows up on leads and estimates. If you only need follow-up, without call answering, that plan is $199/month.' },
           { q: 'Can HVACAutomate update my CRM automatically?', a: 'Yes. Unlike answering services that email you a PDF, HVACAutomate writes a structured intake ticket directly to your CRM, ServiceTitan, Housecall Pro, or any tool you use.' },
           { q: 'What happens to emergency calls?', a: 'HVACAutomate identifies emergency language (no heat, no AC, gas leak, carbon monoxide) and immediately pages your on-call tech via SMS, rather than just taking a message and hoping they see it.' },
         ].map(({ q, a }) => (
