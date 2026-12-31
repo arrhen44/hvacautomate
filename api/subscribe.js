@@ -134,7 +134,7 @@ const emails = {
       <p>HVACAutomate's 14-day free trial closes Friday.</p>
       <p>Here's what you get during the trial: all 5 templates from your audit running in your business. If you run 5 jobs in those 14 days, you'll have real data on what automated follow-up does for your show rate and review count.</p>
       <p>If it doesn't pay for itself, cancel. No charge.</p>
-      <p>The math is simple. One recovered no-show pays for 5 months of HVACAutomate. One review request that turns into a referral pays for the year.</p>
+      <p>The math is simple. One recovered job can pay for a month of HVACAutomate. One review request that turns into a referral pays for the year.</p>
       <p>You've already read the audit. You know where your business is leaking.</p>
       <p>HVACAutomate closes those leaks automatically, without you touching a thing.</p>
       <a href="https://hvacautomate.com/#pricing" class="btn">Start the 14-Day Free Trial →</a>

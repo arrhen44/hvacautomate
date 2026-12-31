@@ -43,7 +43,7 @@ const errorMessages: Record<string, string> = {
           <a href="/trial" style="display:inline-block;background:var(--accent-fill);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">Start Free Trial →</a>
         )}
         {(error === 'trial_expired' || error === 'no_subscription') && (
-          <a href="/#pricing" style="display:inline-block;background:var(--accent-fill);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">View Plans →</a>
+          <a href="/api/checkout" style="display:inline-block;background:var(--accent-fill);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">Subscribe for $199/mo →</a>
         )}
       </div>
     ))}

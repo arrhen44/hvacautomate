@@ -225,7 +225,7 @@ export const sequence = [
       <p>All 5 templates from your audit, appointment reminders, review requests, lead response, estimate follow-up, seasonal campaign, fully set up and running in your business. If you run 5 jobs in those 14 days, you'll have real data on what automated follow-up does for your show rate and review count.</p>
     </div>
     <p>If it doesn't pay for itself, cancel. No charge.</p>
-    <p>The math is simple. One recovered no-show pays for 5 months of HVACAutomate. One review request that turns into a referral pays for the year.</p>
+    <p>The math is simple. One recovered job can pay for a month of HVACAutomate. One review request that turns into a referral pays for the year.</p>
     <p>You've already read the audit. You know where your business is leaking.</p>
     <p>HVACAutomate closes those leaks automatically, without you touching a thing.</p>
     <a href="https://hvacautomate.com/#pricing" class="cta-btn">Start the 14-Day Free Trial →</a>

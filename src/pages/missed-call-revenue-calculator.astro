@@ -134,7 +134,7 @@ const schema = {
                 <span id="res_recovered_rev" style="font-weight:800;font-size:1.1rem;color:#15803d;">$0</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:0.88rem;color:#166534;">ROI on $497/mo plan</span>
+                <span style="font-size:0.88rem;color:#166534;">ROI on $199/mo plan</span>
                 <span id="res_roi" style="font-weight:900;font-size:1.2rem;color:#15803d;">0×</span>
               </div>
             </div>
@@ -228,7 +228,7 @@ const schema = {
 
     const recoveredCallsPerMonth = missedPerWeek * 4.33 * recoveryRate;
     const recoveredRevenuePerMonth = recoveredCallsPerMonth * bookRate * avgJob;
-    const roi = recoveredRevenuePerMonth / 497;
+    const roi = recoveredRevenuePerMonth / 199;
 
     (document.getElementById('monthly_leak') as HTMLElement).textContent = fmt(lostRevenuePerMonth);
     (document.getElementById('res_missed_week') as HTMLElement).textContent = Math.round(missedPerWeek).toString();

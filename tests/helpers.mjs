@@ -17,9 +17,9 @@ export const PRICES = {
   other: 'price_another_product',
 };
 
-export const db = { customers: [], subs: [], emails: [], resendDown: false, stripeDown: false };
+export const db = { customers: [], subs: [], emails: [], checkouts: [], resendDown: false, stripeDown: false };
 export function reset() {
-  Object.assign(db, { customers: [], subs: [], emails: [], resendDown: false, stripeDown: false });
+  Object.assign(db, { customers: [], subs: [], emails: [], checkouts: [], resendDown: false, stripeDown: false });
 }
 let nextId = 1;
 export function addCustomer(fields) {
@@ -53,6 +53,14 @@ class FakeStripe {
       Object.assign(c.metadata, metadata);
       return c;
     }),
+  };
+  checkout = {
+    sessions: {
+      create: up(params => {
+        db.checkouts.push(params);
+        return { url: 'https://checkout.stripe.com/test' };
+      }),
+    },
   };
   subscriptions = {
     list: up(({ customer }) => ({ data: db.subs.filter(s => s.customer === customer) })),

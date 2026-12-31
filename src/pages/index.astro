@@ -98,11 +98,12 @@ const playbooks = [
 const pricing = [
   {
     name: 'Follow-Up Autopilot',
-    price: '$497',
+    price: '$199',
     period: '/mo',
     note: 'For small HVAC shops ready to recover missed opportunities.',
     cta: 'Start Follow-Up Autopilot',
     href: '/trial',
+    buyHref: '/api/checkout',
     features: ['Missed-call text-back', 'Lead auto-response', 'Appointment reminders', 'Review requests', 'Estimate follow-up', 'Basic dashboard', 'Email and SMS workflows']
   },
   {
@@ -393,6 +394,7 @@ const pricing = [
             {plan.features.map(feature => <li class="pricing-feature">{feature}</li>)}
           </ul>
           <a href={plan.href} class:list={['btn', plan.featured ? 'btn-primary' : 'btn-outline', 'btn-full']}>{plan.cta}</a>
+          {plan.buyHref && <a href={plan.buyHref} rel="nofollow" style="display:block;margin-top:12px;text-align:center;font-size:0.85rem;color:var(--muted);text-decoration:underline;">Skip the trial and subscribe</a>}
         </article>
       ))}
     </div>

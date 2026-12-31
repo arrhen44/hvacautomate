@@ -1,11 +1,10 @@
 // GET /api/me — returns current user from session cookie, or 401/403
-import { findCustomers, resolveAccess, verifyToken } from './_lib/access.js';
+import { findCustomers, resolveAccess, sessionToken, verifyToken } from './_lib/access.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
-  const cookies = parseCookies(req.headers.cookie || '');
-  const token   = cookies['ha_session'] || cookies['ha_token']; // support legacy
+  const token = sessionToken(req);
   if (!token) return res.status(401).json({ error: 'no_session' });
 
   let session;
@@ -34,13 +33,4 @@ export default async function handler(req, res) {
     trial:       access.trial,
     customer_id: access.customerId,
   });
-}
-
-function parseCookies(str) {
-  return Object.fromEntries(
-    str.split(';').map(c => {
-      const [k, ...v] = c.trim().split('=');
-      return [k, v.join('=')];
-    }).filter(([k]) => k)
-  );
 }

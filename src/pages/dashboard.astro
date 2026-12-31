@@ -236,8 +236,8 @@ const categoryColors: Record<string,string> = {
             </div>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;margin-bottom:16px;">{t.description}</p>
-          <a data-upgrade href="https://buy.stripe.com/9B6eVdfe44DZc4MafLcjS04" class="btn btn-outline btn-full" style="text-align:center;">
-            Upgrade to Pro to Unlock →
+          <a href="/api/checkout" class="btn btn-outline btn-full" style="text-align:center;">
+            Unlock for $199/mo →
           </a>
         </div>
       ))}
@@ -264,7 +264,7 @@ const categoryColors: Record<string,string> = {
     <div class="footer-logo">HVAC<span>Automate</span></div>
     <nav class="footer-links">
       <a href="/">Home</a>
-      <a href="/#pricing">Upgrade Plan</a>
+      <a href="/api/checkout">Upgrade Plan</a>
       <a href="mailto:hello@hvacautomate.com">Support</a>
     </nav>
     <div class="footer-copy">© 2025 HVACAutomate. Automation built for HVAC pros.</div>
@@ -325,11 +325,6 @@ const categoryColors: Record<string,string> = {
       card.style.display = card.dataset.lockedFor!.split(' ').includes(user.tier) ? 'none' : 'block';
     });
     document.getElementById('dash-count')!.textContent = String(count);
-
-    // Keep the same email at checkout so the subscription matches this account
-    document.querySelectorAll<HTMLAnchorElement>('[data-upgrade]').forEach(link => {
-      link.href += `?prefilled_email=${encodeURIComponent(user.email)}`;
-    });
 
     // Show dashboard, hide loading
     const loading = document.getElementById('dash-loading');

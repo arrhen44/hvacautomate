@@ -34,7 +34,7 @@ export default async function handler(req, res) {
 
 async function sendLoginEmail(to, name, dashboardUrl, isTrial, daysLeft) {
   const trialNote = isTrial
-    ? `<p style="color:#94a3b8;font-size:13px;margin-top:16px;">Your trial has <strong style="color:#f97316;">${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong> remaining. <a href="https://hvacautomate.com/#pricing" style="color:#f97316;">Upgrade to keep access →</a></p>`
+    ? `<p style="color:#94a3b8;font-size:13px;margin-top:16px;">Your trial has <strong style="color:#f97316;">${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong> remaining. <a href="https://hvacautomate.com/api/checkout" style="color:#f97316;">Upgrade to keep access →</a></p>`
     : `<p style="color:#94a3b8;font-size:13px;margin-top:16px;">This link expires in 1 hour.</p>`;
 
   await sendEmail({

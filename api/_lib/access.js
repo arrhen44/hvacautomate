@@ -16,6 +16,9 @@ const PRICE_TIERS = {
   'price_1TXYAyEGdlEwtdrz1iD4T1pW': 'pro',     // $199/mo
   'price_1TXYAzEGdlEwtdrzKH9LfP2Z': 'agency',  // $299/mo
 };
+/** The plan sold on the site: $199/mo. */
+export const PLAN_PRICE = 'price_1TXYAyEGdlEwtdrz1iD4T1pW';
+
 const TIER_RANK = ['starter', 'pro', 'agency'];
 
 // past_due keeps access while Stripe retries the card.
@@ -92,6 +95,17 @@ export function signToken(payload, expiresIn = '365d') {
     .setIssuedAt()
     .setExpirationTime(expiresIn)
     .sign(secret());
+}
+
+/** Session token from the request's cookies. ha_token is the old cookie name. */
+export function sessionToken(req) {
+  const cookies = Object.fromEntries(
+    (req.headers.cookie || '').split(';').map(c => {
+      const [k, ...v] = c.trim().split('=');
+      return [k, v.join('=')];
+    }).filter(([k]) => k)
+  );
+  return cookies.ha_session || cookies.ha_token || '';
 }
 
 export async function verifyToken(token) {

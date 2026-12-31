@@ -127,3 +127,30 @@ test('sessions: none, invalid, bad link, Stripe outage', async () => {
   db.stripeDown = true;
   assert.equal((await me(session)).status, 200);
 });
+
+test('checkout sells the $199 plan on the same account, once', async () => {
+  const start = session => fetch(`${base}/api/checkout`, { headers: { cookie: session }, redirect: 'manual' });
+
+  assert.equal(where(await start('')), 'https://checkout.stripe.com/test');
+  assert.equal(db.checkouts[0].line_items[0].price, PRICES.pro);
+  assert.equal(db.checkouts[0].customer, undefined);
+  assert.equal(where(await start('ha_session=junk')), 'https://checkout.stripe.com/test');
+
+  // live trial, then expired trial
+  const session = cookie(await post('/api/auth/signup', MIKE));
+  await start(session);
+  assert.equal(db.checkouts.at(-1).customer, db.customers[0].id);
+  db.customers[0].metadata.trial_end = '1';
+  await start(session);
+  assert.equal(db.checkouts.at(-1).customer, db.customers[0].id);
+
+  // paid: no second subscription
+  const count = db.checkouts.length;
+  addSub(db.customers[0], PRICES.pro);
+  assert.equal((await (await me(session)).json()).tier, 'pro');
+  assert.equal(where(await start(session)), '/dashboard');
+  assert.equal(db.checkouts.length, count);
+
+  db.stripeDown = true;
+  assert.match(where(await start('')), /error=server/);
+});

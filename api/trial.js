@@ -146,12 +146,12 @@ export default async function handler(req, res) {
   <div class="bdy">
     <p>Hi ${firstName},</p>
     <p>Your HVACAutomate trial ends in 2 days.</p>
-    <p>If the templates have been working for you, keep your access going with a Starter plan at $99/month. One recovered no-show pays for 5 months.</p>
-    <a href="${BASE_URL}/#pricing" class="btn">Keep My Access — $99/mo →</a>
+    <p>If the templates have been working for you, keep your access going for $199/month. One recovered job can pay for the month.</p>
+    <a href="${BASE_URL}/api/checkout" class="btn">Keep My Access — $199/mo →</a>
     <p>If you decide not to continue, your access will stop automatically in 2 days. No charges. No hassle.</p>
     <p>If you have questions or want to talk through whether it's right for your business — just reply to this email.</p>
     <p>Thanks for trying HVACAutomate.</p>
-    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The Pro plan at $199/mo gives you 8 templates total including Invoice Nudge and Missed Call Text-Back. Worth it once you've got the first 5 running.</p>
+    <p style="font-size:13px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:16px;margin-top:8px;">P.S. The paid plan gives you 8 templates total, including Invoice Nudge and Missed Call Text-Back.</p>
   </div>
   <div class="ftr"><p>© 2025 HVACAutomate · hvacautomate.com</p></div>
 </div></body></html>`,
