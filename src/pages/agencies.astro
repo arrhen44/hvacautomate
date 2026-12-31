@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SpamCheck from '../components/SpamCheck.astro';
 
 const description = 'White-label AI receptionist, missed-call recovery, estimate follow-up, review automation, and customer reactivation infrastructure for HVAC marketing agencies.';
 ---
@@ -169,6 +170,7 @@ const description = 'White-label AI receptionist, missed-call recovery, estimate
     </div>
     <form name="agency-contact" method="POST" action="/api/agency-contact" class="agency-form">
       <input type="hidden" name="source" value="agency" />
+      <SpamCheck />
       <div class="form-grid">
         <div class="form-group">
           <label for="first">First Name</label>

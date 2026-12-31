@@ -1,10 +1,18 @@
 import { NOTIFY_EMAIL, esc, sendEmail, trySendEmail } from './_lib/email.js';
+import { spamReason } from './_lib/spam.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const { first_name, last_name, agency_name, phone, email, message, source } = req.body || {};
   if (!email || !first_name) return res.redirect(302, '/thank-you?error=1');
+
+  // No emails for spam. The error page shows our address in case it was a person.
+  const spam = spamReason(req.body);
+  if (spam) {
+    console.warn('Contact form blocked:', spam);
+    return res.redirect(302, '/thank-you?error=1');
+  }
 
   const firstName = first_name.trim();
   const lastName  = (last_name   || '').trim();

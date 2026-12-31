@@ -1,0 +1,15 @@
+---
+// Hidden fields checked by api/_lib/spam.js. Put this inside a contact form.
+---
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+  <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+</div>
+<input type="hidden" name="elapsed" />
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[name="elapsed"]').forEach(input => {
+    input.form!.addEventListener('submit', () => {
+      input.value = String(Math.round(performance.now()));
+    });
+  });
+</script>

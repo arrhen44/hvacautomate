@@ -111,7 +111,7 @@ test('webhook asks Stripe to retry when onboarding fails, and rejects bad signat
 });
 
 test('contact form confirms, escapes input, and reports failure', async () => {
-  const form = { first_name: '<b>Mike</b>', email: 'mike@example.com', source: 'demo' };
+  const form = { first_name: '<b>Mike</b>', email: 'mike@example.com', source: 'demo', elapsed: '20000' };
   assert.equal(where(await post('/api/agency-contact', form)), '/thank-you?contact=1');
   assert.match(db.emails[0].subject, /Demo request/);
   assert.ok(db.emails.every(e => !e.html.includes('<b>Mike</b>')));
@@ -154,4 +154,31 @@ test('checkout sells the $199 plan on the same account, once', async () => {
 
   db.stripeDown = true;
   assert.match(where(await start('')), /error=server/);
+});
+
+test('contact form blocks bots without emailing anyone', async () => {
+  const lead = {
+    first_name: 'Mike', last_name: 'Thompson', agency_name: 'Thompson Heating', phone: '555-010-0000',
+    email: 'mike@example.com', message: 'We miss calls after hours.', source: 'agency', elapsed: '20000',
+  };
+  const bots = [
+    { first_name: 'qxvplkdjwz', last_name: 'mzrtgbnhqk', message: 'zkvqpwmxnrtyhgfdslkjqwzxcvbnmp' },
+    { first_name: 'BuyNowGS', last_name: 'BuyNowGS' },
+    { website: 'http://spam.example' },
+    { elapsed: '400' },
+    { elapsed: '' },
+  ];
+  for (const bot of bots) {
+    assert.equal(where(await post('/api/agency-contact', { ...lead, ...bot })), '/thank-you?error=1', JSON.stringify(bot));
+  }
+  assert.equal(db.emails.length, 0);
+
+  const people = [
+    {}, { message: '' }, { message: 'About twelve' }, { message: 'https://thompsonheatingandcooling.com' },
+    { first_name: 'Ng', last_name: 'Nguyễn' },
+  ];
+  for (const person of people) {
+    assert.equal(where(await post('/api/agency-contact', { ...lead, ...person })), '/thank-you?contact=1', JSON.stringify(person));
+  }
+  assert.equal(db.emails.length, people.length * 2);
 });

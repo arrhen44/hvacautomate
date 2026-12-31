@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SpamCheck from '../components/SpamCheck.astro';
 
 const pageDescription = 'HVACAutomate is a 24/7 AI front desk and revenue recovery system for HVAC companies. Automate call answering, lead follow-up, appointment reminders, estimate recovery, review requests, and customer reactivation.';
 
@@ -467,6 +468,7 @@ const pricing = [
     </div>
     <form name="ai-front-desk-demo" method="POST" action="/api/agency-contact" class="demo-form">
       <input type="hidden" name="source" value="demo" />
+      <SpamCheck />
       <div class="form-grid">
         <div class="form-group">
           <label for="first" style="color: rgba(255,255,255,0.8);">First Name</label>
