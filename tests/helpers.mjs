@@ -6,7 +6,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import RealStripe from 'stripe';
 
-process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+// STRIPE_SANDBOX=1 uses a real Stripe sandbox instead (tests/sandbox.mjs)
+const useSandbox = process.env.STRIPE_SANDBOX === '1';
+if (!useSandbox) process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
 process.env.STRIPE_WEBHOOK_SECRET = 'whsec_fake';
 process.env.RESEND_API_KEY = 're_fake';
 process.env.JWT_SECRET = 'test-secret-test-secret-test-secret';
@@ -67,7 +69,8 @@ class FakeStripe {
     retrieve: up(id => db.subs.find(s => s.id === id)),
   };
 }
-mock.module('stripe', { defaultExport: FakeStripe });
+export const sandbox = useSandbox ? await (await import('./sandbox-stripe.mjs')).sandboxStripe() : null;
+mock.module('stripe', { defaultExport: sandbox ? function () { return sandbox.stripe; } : FakeStripe });
 
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
