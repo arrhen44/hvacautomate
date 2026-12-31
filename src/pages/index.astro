@@ -578,7 +578,9 @@ const pricing = [
   .playbook-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: var(--white); }
   .playbook-card h3 { font-size: 0.98rem; }
   .playbook-card p { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
-  .high-ticket { grid-template-columns: repeat(4, 1fr); }
+  .high-ticket { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .high-ticket .pricing-price { font-size: 2.4rem; }
+  .high-ticket .btn { white-space: normal; text-align: center; padding-inline: 12px; }
   .high-ticket .pricing-card { padding: 30px 22px; }
   .pricing-price span { font-size: 1rem; font-weight: 700; }
   .agency-panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius-xl); padding: 32px; }
