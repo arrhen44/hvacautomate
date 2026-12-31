@@ -6,7 +6,7 @@ async function sendOnboardingEmail(email, firstName, tier, token) {
 
   const tierDetails = {
     starter: { name: 'Starter', templates: '5 core HVAC templates', price: '$99/mo' },
-    pro:     { name: 'Pro',     templates: 'All 8 HVAC templates + custom requests', price: '$199/mo' },
+    pro:     { name: 'Follow-Up Autopilot', templates: 'All 8 HVAC templates + custom requests', price: '$199/mo' },
     agency:  { name: 'Agency',  templates: 'Full library + white-label dashboard', price: '$299/mo' },
   };
   const plan = tierDetails[tier] || tierDetails.starter;

@@ -4,6 +4,9 @@
 import { PLAN_PRICE, findCustomers, resolveAccess, sessionToken, stripe, verifyToken } from './_lib/access.js';
 import { BASE_URL } from './_lib/email.js';
 
+// branding_settings needs a newer API version than the installed library uses
+const BRANDING_API_VERSION = '2025-09-30.clover';
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end();
   res.setHeader('Cache-Control', 'no-store');
@@ -25,8 +28,10 @@ export default async function handler(req, res) {
       line_items: [{ price: PLAN_PRICE, quantity: 1 }],
       success_url: `${BASE_URL}/thank-you`,
       cancel_url: `${BASE_URL}/#pricing`,
+      // The Stripe account is shared and shows its own name by default
+      branding_settings: { display_name: 'HVACAutomate' },
       ...(customer && { customer }),
-    });
+    }, { apiVersion: BRANDING_API_VERSION });
     return res.redirect(302, checkout.url);
   } catch (err) {
     console.error('Checkout error:', err);

@@ -134,6 +134,7 @@ test('checkout sells the $199 plan on the same account, once', async () => {
   assert.equal(where(await start('')), 'https://checkout.stripe.com/test');
   assert.equal(db.checkouts[0].line_items[0].price, PRICES.pro);
   assert.equal(db.checkouts[0].customer, undefined);
+  assert.equal(db.checkouts[0].branding_settings.display_name, 'HVACAutomate');
   assert.equal(where(await start('ha_session=junk')), 'https://checkout.stripe.com/test');
 
   // live trial, then expired trial
