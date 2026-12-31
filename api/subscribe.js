@@ -193,7 +193,7 @@ export default async function handler(req, res) {
 
     await Promise.all(sends);
 
-    return res.redirect(302, '/thank-you');
+    return res.redirect(302, '/thank-you?audit=1');
   } catch (err) {
     console.error('Subscribe error:', err);
     return res.redirect(302, '/thank-you?error=1');

@@ -1,0 +1,16 @@
+---
+// Pages are prerendered, so query parameters only exist in the browser.
+// Reveals [data-when="name=value"] for the parameter in the URL. An unknown
+// ?error= shows [data-when="error=server"]; with no match, [data-when="default"].
+---
+<script is:inline>
+(() => {
+  const find = when => document.querySelector(`[data-when="${CSS.escape(when)}"]`);
+  const params = new URLSearchParams(location.search);
+  let block = null;
+  for (const [name, value] of params) block = block || find(`${name}=${value}`);
+  if (!block && params.has('error')) block = find('error=server');
+  block = block || find('default');
+  if (block) block.hidden = false;
+})();
+</script>

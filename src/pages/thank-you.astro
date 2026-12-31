@@ -1,11 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const isError  = Astro.url.searchParams.get('error') === '1';
-const isTrial  = Astro.url.searchParams.get('trial') === '1';
+import ShowQueryMessage from '../components/ShowQueryMessage.astro';
+
+// Stripe sends buyers here after checkout with no parameters, so that is the default.
+const messages = [
+  {
+    when: 'default',
+    label: "You're in",
+    title: 'Check your inbox for your access link.',
+    copy: "Thanks for joining HVACAutomate. Your dashboard link is on its way and should arrive in a few minutes. If it doesn't, check spam or get a new link from the login page.",
+    cta: { href: '/login', text: 'Go To Login' },
+  },
+  {
+    when: 'contact=1',
+    label: 'Message received',
+    title: "Thanks, we'll be in touch.",
+    copy: 'Someone from HVACAutomate will contact you within 1 business day.',
+    cta: { href: '/missed-call-revenue-calculator', text: 'Calculate Your Missed Call Losses' },
+  },
+  {
+    when: 'trial=1',
+    label: "You're in",
+    title: 'Check your inbox for your trial link.',
+    copy: 'It should arrive in under a minute. Open it to reach your dashboard, then start with the Lead Response template.',
+    cta: { href: '/login', text: 'Go To Login' },
+  },
+  {
+    when: 'audit=1',
+    label: "You're in",
+    title: 'Check your inbox, the audit is on its way.',
+    copy: 'Your HVAC Revenue Leak Audit and 5 copy-paste templates are heading to your inbox right now. Start with Section 1, it takes 10 minutes.',
+    cta: { href: '/trial', text: 'Start Free 14-Day Trial' },
+  },
+];
 ---
 <Layout
-  title="Check Your Inbox | HVACAutomate"
-  description="Your HVAC Revenue Leak Audit is on its way."
+  title="Thank You | HVACAutomate"
+  description="Your request to HVACAutomate was received."
   noindex
 >
 
@@ -19,50 +50,22 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
 <section style="min-height: calc(100vh - 68px); background: var(--primary); display: flex; align-items: center; justify-content: center; padding: 64px 24px;">
   <div style="max-width: 560px; text-align: center;">
 
-    {isError ? (
-      <div>
-        <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.4rem);">Something went wrong</h1>
-        <p style="color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.7;">We couldn't process your request. Please try again or email us directly.</p>
-        <a href="/#get-templates" class="btn btn-primary btn-lg">Try Again</a>
-      </div>
-    ) : (
-      <div>
+    <div hidden data-when="error=server" role="alert">
+      <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.4rem);">Something went wrong</h1>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.7;">We couldn't process your request. Please try again, or email <a href="mailto:hello@hvacautomate.com" style="color: #fff; text-decoration: underline;">hello@hvacautomate.com</a>.</p>
+      <a href="/#contact" class="btn btn-primary btn-lg">Try Again</a>
+    </div>
+
+    {messages.map(m => (
+      <div hidden data-when={m.when}>
         <div style="width: 80px; height: 80px; background: rgba(249,115,22,0.15); border: 2px solid rgba(249,115,22,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; font-size: 2rem;"><span class="ck"></span></div>
-
-        <p style="font-size: 0.8125rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">You're in</p>
-
-        <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;">Check your inbox, the audit is on its way.</h1>
-
-        <p style="color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.75; font-size: 1.05rem;">
-          {isTrial
-            ? 'Your trial access link is on its way. Check your inbox, it should arrive in under a minute. Click the link to open your dashboard and get your first automation running today.'
-            : 'Your HVAC Revenue Leak Audit and 5 copy-paste templates are heading to your inbox right now. Start with Section 1, it takes 10 minutes and can be running tonight.'
-          }
-        </p>
-
-        <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; margin-bottom: 40px; text-align: left;">
-          {isTrial ? (
-            <div>
-              <p style="font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Start here while you wait</p>
-              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px;">Once your email arrives, start with the <strong style="color: var(--accent);">Lead Response template</strong>, 15 minutes to set up, starts recovering leads the same day.</p>
-              <p style="color: rgba(255,255,255,0.7); font-size: 0.82rem; margin: 0;">14-day free trial, No credit card, We'll remind you before it ends</p>
-            </div>
-          ) : (
-            <div>
-              <p style="font-size: 0.8125rem; font-weight: 700; color: rgba(255,255,255,0.7); margin-bottom: 12px;">Want full dashboard access?</p>
-              <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px;">Start a free 14-day trial, no credit card, instant access to all 5 templates.</p>
-              <a href="/trial" style="display: flex; align-items: center; justify-content: space-between; background: var(--accent-fill); color: var(--white); padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; margin-bottom: 10px;">
-                <span>Start Free 14-Day Trial</span>
-                <span>→</span>
-              </a>
-              <p style="color: rgba(255,255,255,0.7); font-size: 0.8125rem; margin: 0; text-align: center;">No credit card, Cancel anytime</p>
-            </div>
-          )}
-        </div>
-
-        <a href="/" style="color: rgba(255,255,255,0.7); font-size: 0.85rem;">← Back to HVACAutomate</a>
+        <p style="font-size: 0.8125rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">{m.label}</p>
+        <h1 style="color: var(--white); margin-bottom: 16px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15;">{m.title}</h1>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 32px; line-height: 1.75; font-size: 1.05rem;">{m.copy}</p>
+        <a href={m.cta.href} class="btn btn-primary btn-lg">{m.cta.text}</a>
+        <p style="margin-top: 28px;"><a href="/" style="color: rgba(255,255,255,0.7); font-size: 0.85rem;">← Back to HVACAutomate</a></p>
       </div>
-    )}
+    ))}
 
   </div>
 </section>
@@ -78,5 +81,5 @@ const isTrial  = Astro.url.searchParams.get('trial') === '1';
 <style>
   @import '/src/styles/global.css';
 </style>
-
+<ShowQueryMessage />
 </Layout>

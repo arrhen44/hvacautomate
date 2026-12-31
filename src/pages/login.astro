@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const error = Astro.url.searchParams.get('error');
+import ShowQueryMessage from '../components/ShowQueryMessage.astro';
 const errorMessages: Record<string, string> = {
   not_found:       "No account found with that email. Start a free trial to create one.",
-  wrong_password:  "Incorrect password. Try again or contact hello@hvacautomate.com.",
-  no_password:     "Your account was created with a magic link. Email hello@hvacautomate.com to set a password.",
+  wrong_password:  "Incorrect password. Try again, or get a login link by email below.",
+  no_password:     "Your account doesn't have a password. Get a login link by email below.",
   trial_expired:   "Your 14-day trial has ended. Upgrade to keep your automations running.",
   no_subscription: "Your account doesn't have an active plan.",
   missing:         "Please enter your email and password.",
+  missing_email:   "Please enter your email.",
+  bad_link:        "That login link has expired. Get a new one below.",
   server:          "Something went wrong. Try again or email hello@hvacautomate.com.",
 };
 ---
@@ -34,9 +36,9 @@ const errorMessages: Record<string, string> = {
       <p style="color:rgba(255,255,255,0.55);font-size:0.92rem;">Enter your email and password.</p>
     </div>
 
-    {error && (
-      <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:14px 18px;margin-bottom:24px;">
-        <p style="color:#fca5a5;font-size:0.88rem;margin:0 0 8px;">{errorMessages[error] || 'Something went wrong.'}</p>
+    {Object.entries(errorMessages).map(([error, message]) => (
+      <div hidden data-when={`error=${error}`} role="alert" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:14px 18px;margin-bottom:24px;">
+        <p style="color:#fca5a5;font-size:0.88rem;margin:0 0 8px;">{message}</p>
         {(error === 'not_found') && (
           <a href="/trial" style="display:inline-block;background:var(--accent-fill);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">Start Free Trial →</a>
         )}
@@ -44,7 +46,10 @@ const errorMessages: Record<string, string> = {
           <a href="/#pricing" style="display:inline-block;background:var(--accent-fill);color:#fff;padding:7px 14px;border-radius:6px;font-size:0.8rem;font-weight:700;text-decoration:none;">View Plans →</a>
         )}
       </div>
-    )}
+    ))}
+    <div hidden data-when="sent=1" role="status" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:14px 18px;margin-bottom:24px;">
+      <p style="color:#86efac;font-size:0.88rem;margin:0;">Check your inbox. Your login link works for 1 hour.</p>
+    </div>
 
     <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px;">
       <form method="POST" action="/api/auth/login" style="display:flex;flex-direction:column;gap:14px;">
@@ -70,13 +75,26 @@ const errorMessages: Record<string, string> = {
           Log In →
         </button>
       </form>
+
+      <form method="POST" action="/api/login" style="display:flex;flex-direction:column;gap:14px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);">
+        <div class="form-group">
+          <label for="link_email" style="color:rgba(255,255,255,0.8);">Forgot your password, or never set one?</label>
+          <input
+            type="email" id="link_email" name="email"
+            placeholder="you@yourhvacbusiness.com"
+            required
+            style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:var(--white);"
+          />
+        </div>
+        <button type="submit" class="btn btn-outline-white btn-full">Email Me a Login Link</button>
+      </form>
     </div>
 
     <p style="text-align:center;color:rgba(255,255,255,0.75);font-size:0.82rem;margin-top:20px;">
       Don't have an account? <a href="/trial" style="color:var(--accent);font-weight:600;">Start free trial →</a>
     </p>
     <p style="text-align:center;color:rgba(255,255,255,0.75);font-size:0.78rem;margin-top:8px;">
-      Forgot your password? Email <a href="mailto:hello@hvacautomate.com" style="color:#fff;text-decoration:underline;">hello@hvacautomate.com</a>
+      Need help? Email <a href="mailto:hello@hvacautomate.com" style="color:#fff;text-decoration:underline;">hello@hvacautomate.com</a>
     </p>
 
   </div>
@@ -95,5 +113,5 @@ const errorMessages: Record<string, string> = {
   input::placeholder { color: rgba(255,255,255,0.3) !important; }
   input:focus { border-color: var(--accent) !important; background: rgba(255,255,255,0.12) !important; }
 </style>
-
+<ShowQueryMessage />
 </Layout>

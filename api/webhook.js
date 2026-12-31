@@ -1,42 +1,17 @@
-import Stripe from 'stripe';
-import { Resend } from 'resend';
-import { SignJWT } from 'jose';
-
-const stripe  = new Stripe(process.env.STRIPE_SECRET_KEY);
-const resend  = new Resend(process.env.RESEND_API_KEY);
-
-const FROM_EMAIL    = 'HVACAutomate <hello@hvacautomate.com>';
-const NOTIFY_EMAIL  = 'arrhen44@gmail.com';
-const BASE_URL      = 'https://hvacautomate.com';
-
-// Map Stripe price IDs → tiers
-const PRICE_TIERS = {
-  'price_1TXYAyEGdlEwtdrzU6J5fbvV': 'starter',   // $99/mo
-  'price_1TXYAyEGdlEwtdrz1iD4T1pW': 'pro',        // $199/mo
-  'price_1TXYAzEGdlEwtdrzKH9LfP2Z': 'agency',     // $299/mo
-};
-
-async function generateAccessToken(payload) {
-  const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-  return new SignJWT(payload)
-    .setProtectedHeader({ alg: 'HS256' })
-    .setIssuedAt()
-    .setExpirationTime('365d')
-    .sign(secret);
-}
+import { signToken, stripe, subscriptionTier } from './_lib/access.js';
+import { BASE_URL, NOTIFY_EMAIL, esc, sendEmail, trySendEmail } from './_lib/email.js';
 
 async function sendOnboardingEmail(email, firstName, tier, token) {
-  const dashboardUrl = `${BASE_URL}/dashboard?token=${token}`;
+  const dashboardUrl = `${BASE_URL}/api/auth/session?token=${token}`;
 
   const tierDetails = {
     starter: { name: 'Starter', templates: '5 core HVAC templates', price: '$99/mo' },
-    pro:     { name: 'Pro',     templates: '20+ HVAC templates + custom requests', price: '$199/mo' },
+    pro:     { name: 'Pro',     templates: 'All 8 HVAC templates + custom requests', price: '$199/mo' },
     agency:  { name: 'Agency',  templates: 'Full library + white-label dashboard', price: '$299/mo' },
   };
   const plan = tierDetails[tier] || tierDetails.starter;
 
-  await resend.emails.send({
-    from: FROM_EMAIL,
+  await sendEmail({
     to: email,
     subject: `you're in — here's your HVACAutomate access link`,
     html: `
@@ -70,7 +45,7 @@ async function sendOnboardingEmail(email, firstName, tier, token) {
 <div class="wrap">
   <div class="header"><div class="logo">HVAC<span>Automate</span></div></div>
   <div class="body">
-    <p>Hi ${firstName || 'there'},</p>
+    <p>Hi ${esc(firstName || 'there')},</p>
     <p>Your HVACAutomate account is ready. Click below to access your template library and get your first automation running today.</p>
 
     <a href="${dashboardUrl}" class="cta-btn">Access Your Dashboard →</a>
@@ -139,56 +114,58 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: `Webhook Error: ${err.message}` });
   }
 
-  if (event.type === 'checkout.session.completed') {
-    const session = event.data.object;
-    const email   = session.customer_details?.email || session.customer_email;
-    const name    = session.customer_details?.name || '';
-    const firstName = name.split(' ')[0] || 'there';
-    const customerId = session.customer;
-
-    // Get subscription to determine tier
-    let tier = 'starter';
-    if (session.subscription) {
-      const sub = await stripe.subscriptions.retrieve(session.subscription);
-      const priceId = sub.items.data[0]?.price.id;
-      tier = PRICE_TIERS[priceId] || 'starter';
+  // The Stripe account is shared, so this endpoint also receives events for
+  // other products. Ignore anything that is not an HVACAutomate price.
+  try {
+    if (event.type === 'checkout.session.completed') {
+      await onCheckout(event.data.object);
+    } else if (event.type === 'customer.subscription.deleted') {
+      await onCancelled(event.data.object);
     }
-
-    try {
-      const token = await generateAccessToken({
-        email,
-        tier,
-        customer_id: customerId,
-        name: firstName,
-      });
-
-      await sendOnboardingEmail(email, firstName, tier, token);
-
-      // Notify owner
-      await resend.emails.send({
-        from: FROM_EMAIL,
-        to: NOTIFY_EMAIL,
-        subject: `New paying customer: ${name} — ${tier} plan`,
-        html: `<p><strong>New HVACAutomate subscriber</strong></p>
-               <p>Name: ${name}<br/>Email: ${email}<br/>Plan: ${tier}<br/>Stripe Customer: ${customerId}</p>`,
-      });
-
-      console.log(`Onboarded: ${email} on ${tier}`);
-    } catch (err) {
-      console.error('Onboarding error:', err);
-    }
+  } catch (err) {
+    // A 500 makes Stripe retry, so a customer never pays and hears nothing
+    console.error('Webhook handler error:', err);
+    return res.status(500).json({ error: 'handler_failed' });
   }
 
-  if (event.type === 'customer.subscription.deleted') {
-    const sub   = event.data.object;
-    const email = (await stripe.customers.retrieve(sub.customer)).email;
-    await resend.emails.send({
-      from: FROM_EMAIL,
-      to: email,
-      subject: 'your HVACAutomate subscription has been cancelled',
-      html: `<p>Hi, your subscription has been cancelled. Your access will remain active until the end of your current billing period. If this was a mistake, reply to this email and I'll sort it out.</p>`,
-    });
-  }
+  return res.status(200).json({ received: true });
+}
 
-  res.status(200).json({ received: true });
+async function onCheckout(session) {
+  if (!session.subscription) return;
+  const tier = subscriptionTier(await stripe.subscriptions.retrieve(session.subscription));
+  if (!tier) return;
+
+  const rawEmail   = session.customer_details?.email || session.customer_email;
+  const email      = rawEmail.trim().toLowerCase();
+  const name       = session.customer_details?.name || '';
+  const firstName  = name.split(' ')[0] || 'there';
+  const customerId = session.customer;
+
+  // Login looks customers up by lowercase email and Stripe matches case exactly
+  if (rawEmail !== email) await stripe.customers.update(customerId, { email });
+
+  const token = await signToken({ email, tier, customer_id: customerId, name: firstName });
+  await sendOnboardingEmail(email, firstName, tier, token);
+
+  await trySendEmail({
+    to: NOTIFY_EMAIL,
+    subject: `New paying customer: ${name} — ${tier} plan`,
+    html: `<p><strong>New HVACAutomate subscriber</strong></p>
+           <p>Name: ${esc(name)}<br/>Email: ${esc(email)}<br/>Plan: ${tier}<br/>Stripe Customer: ${customerId}</p>`,
+  });
+  console.log(`Onboarded: ${customerId} on ${tier}`);
+}
+
+// Stripe sends this when the subscription actually ends, not when the customer
+// asks to cancel, so access is already over.
+async function onCancelled(sub) {
+  if (!subscriptionTier(sub)) return;
+  const customer = await stripe.customers.retrieve(sub.customer);
+  if (customer.deleted || !customer.email) return;
+  await sendEmail({
+    to: customer.email,
+    subject: 'your HVACAutomate subscription has ended',
+    html: `<p>Hi, your subscription has ended and your dashboard access is now off. If this was a mistake, reply to this email and I'll sort it out.</p>`,
+  });
 }

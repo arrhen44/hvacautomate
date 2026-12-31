@@ -168,6 +168,7 @@ const description = 'White-label AI receptionist, missed-call recovery, estimate
       <p class="mt-12 text-muted">Tell us about your agency, how many HVAC clients you serve, and what you want to add to your offer.</p>
     </div>
     <form name="agency-contact" method="POST" action="/api/agency-contact" class="agency-form">
+      <input type="hidden" name="source" value="agency" />
       <div class="form-grid">
         <div class="form-group">
           <label for="first">First Name</label>

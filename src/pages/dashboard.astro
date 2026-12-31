@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 
 // Static page, auth is checked client-side via /api/me on page load
-// member/tier are populated by JS after auth check
-const tier = 'starter'; // placeholder, overridden by JS
+// The page is prerendered once for everyone: each template gets an unlocked card,
+// plus a locked one when Starter lacks it. JS shows the right card for the tier.
 
 // Template library, all 5 core + Pro extras
 const templates = [
@@ -105,8 +105,7 @@ const templates = [
   },
 ];
 
-const accessible = templates.filter(t => t.tiers.includes(tier));
-const locked      = templates.filter(t => !t.tiers.includes(tier));
+const locked = templates.filter(t => !t.tiers.includes('starter'));
 
 const categoryColors: Record<string,string> = {
   'Lead Generation': '#c2410c',
@@ -156,7 +155,7 @@ const categoryColors: Record<string,string> = {
         Welcome back<span id="dash-name"></span>.
       </h1>
       <p style="color:var(--muted);">
-        {accessible.length} templates ready to deploy. Pick one and be live in under 30 minutes.
+        <span id="dash-count">{templates.length}</span> templates ready to deploy. Pick one and be live in under 30 minutes.
       </p>
     </div>
 
@@ -173,8 +172,8 @@ const categoryColors: Record<string,string> = {
     <!-- Template grid -->
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;">
 
-      {accessible.map(t => (
-        <div id={t.id} style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.08);border:1px solid var(--border);display:flex;flex-direction:column;">
+      {templates.map(t => (
+        <div id={t.id} data-tiers={t.tiers.join(' ')} style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.08);border:1px solid var(--border);display:flex;flex-direction:column;">
 
           <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
@@ -227,7 +226,7 @@ const categoryColors: Record<string,string> = {
 
       <!-- Locked templates (upgrade prompt) -->
       {locked.map(t => (
-        <div style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.05);border:1px dashed var(--border);opacity:0.6;position:relative;overflow:hidden;">
+        <div data-locked-for={t.tiers.join(' ')} style="background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.05);border:1px dashed var(--border);opacity:0.6;position:relative;overflow:hidden;">
           <div style="position:absolute;top:12px;right:12px;background:var(--muted);color:#fff;padding:3px 10px;border-radius:99px;font-size:0.7rem;font-weight:700;">PRO</div>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
             <div style="width:44px;height:44px;border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.3rem;filter:grayscale(1);">{t.icon}</div>
@@ -237,7 +236,7 @@ const categoryColors: Record<string,string> = {
             </div>
           </div>
           <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;margin-bottom:16px;">{t.description}</p>
-          <a href="https://buy.stripe.com/9B6eVdfe44DZc4MafLcjS04" class="btn btn-outline btn-full" style="text-align:center;">
+          <a data-upgrade href="https://buy.stripe.com/9B6eVdfe44DZc4MafLcjS04" class="btn btn-outline btn-full" style="text-align:center;">
             Upgrade to Pro to Unlock →
           </a>
         </div>
@@ -283,6 +282,13 @@ const categoryColors: Record<string,string> = {
 
 <script>
 (async () => {
+  // Access links in older emails point here with ?token=
+  const token = new URLSearchParams(location.search).get('token');
+  if (token) {
+    location.replace(`/api/auth/session?token=${encodeURIComponent(token)}`);
+    return;
+  }
+
   try {
     const res  = await fetch('/api/me');
     if (res.status === 401) { location.href = '/login'; return; }
@@ -291,6 +297,7 @@ const categoryColors: Record<string,string> = {
       location.href = `/login?error=${error}`;
       return;
     }
+    if (!res.ok) throw new Error(`/api/me returned ${res.status}`);
     const user = await res.json();
 
     // Populate nav
@@ -307,16 +314,21 @@ const categoryColors: Record<string,string> = {
     }
     if (dashName && user.name) dashName.textContent = `, ${user.name}`;
 
-    // Show/hide locked templates based on tier
-    const tier = user.tier;
-    document.querySelectorAll('[data-tier]').forEach(el => {
-      const required = el.getAttribute('data-tier');
-      const tiers = ['starter','pro','agency'];
-      const userIdx  = tiers.indexOf(tier);
-      const reqIdx   = tiers.indexOf(required);
-      if (userIdx < reqIdx) {
-        el.classList.add('locked-template');
-      }
+    // Show the unlocked or locked card for this tier
+    let count = 0;
+    document.querySelectorAll<HTMLElement>('[data-tiers]').forEach(card => {
+      const unlocked = card.dataset.tiers!.split(' ').includes(user.tier);
+      card.style.display = unlocked ? 'flex' : 'none';
+      if (unlocked) count++;
+    });
+    document.querySelectorAll<HTMLElement>('[data-locked-for]').forEach(card => {
+      card.style.display = card.dataset.lockedFor!.split(' ').includes(user.tier) ? 'none' : 'block';
+    });
+    document.getElementById('dash-count')!.textContent = String(count);
+
+    // Keep the same email at checkout so the subscription matches this account
+    document.querySelectorAll<HTMLAnchorElement>('[data-upgrade]').forEach(link => {
+      link.href += `?prefilled_email=${encodeURIComponent(user.email)}`;
     });
 
     // Show dashboard, hide loading
@@ -326,7 +338,7 @@ const categoryColors: Record<string,string> = {
     if (content) content.style.display = 'block';
 
   } catch (e) {
-    location.href = '/login';
+    location.href = '/login?error=server';
   }
 })();
 </script>
